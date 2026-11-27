@@ -87,6 +87,7 @@
   }
   .marke { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; }
   .marke svg { flex: none; }
+  .marke .logo { display: block; height: 53px; width: auto; }
   .marke small { font-weight: 500; color: var(--text-2); font-size: 14px; }
   .schritte { display: flex; gap: 6px; margin-left: auto; list-style: none; padding: 0; margin-top: 0; margin-bottom: 0; }
   .schritte li {
@@ -246,6 +247,122 @@
     .ampel .farbe { font-size: 21px; }
     .knopfreihe > .knopf { flex-basis: 100%; }
   }
+
+  /* =========================================================
+     Arbeitsplatz-Layout: EKG im Mittelpunkt, Werkzeuge im Fokus
+     ========================================================= */
+  :root {
+    --papier: #fff8f7;
+    --gitter-fein: rgba(226, 84, 84, .10);
+    --gitter-grob: rgba(226, 84, 84, .24);
+    --betrachter: #0c1116;
+    --glas: rgba(255, 255, 255, .86);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --papier: #1b1517;
+      --gitter-fein: rgba(255, 120, 120, .07);
+      --gitter-grob: rgba(255, 120, 120, .16);
+      --betrachter: #06090c;
+      --glas: rgba(23, 32, 38, .86);
+    }
+  }
+
+  .leiste-innen, main, footer { max-width: 1240px; }
+  .leiste-innen { padding-top: 6px; padding-bottom: 6px; }
+  main { gap: 16px; padding-top: 16px; }
+
+  /* Karten kompakter */
+  .karte { padding: 16px 18px; }
+  .karte-kopf { align-items: center; gap: 10px; margin-bottom: 12px; }
+  .karte-kopf > div { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; flex: 1; }
+  .karte-kopf h2 { font-size: 18px; }
+  .karte-kopf p { margin: 0; font-size: 14px; }
+  .nr { width: 26px; height: 26px; font-size: 13px; transform: none; }
+  .kopf-knopf { margin-left: auto; min-height: 36px; }
+
+  /* EKG-Papier */
+  .papier {
+    background-color: var(--papier);
+    background-image:
+      linear-gradient(var(--gitter-grob) 1px, transparent 1px),
+      linear-gradient(90deg, var(--gitter-grob) 1px, transparent 1px),
+      linear-gradient(var(--gitter-fein) 1px, transparent 1px),
+      linear-gradient(90deg, var(--gitter-fein) 1px, transparent 1px);
+    background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
+  }
+
+  /* Leerzustand: großes Upload-Feld */
+  .waehlen { min-height: 300px; border: 2px dashed rgba(226, 84, 84, .45); color: var(--text); gap: 6px; transition: transform .15s, box-shadow .15s; }
+  .waehlen:hover { box-shadow: 0 0 0 4px var(--akzent-hell); }
+  .waehlen.drueber { transform: scale(1.01); box-shadow: 0 0 0 4px var(--akzent); }
+  .waehlen-kurve { width: min(340px, 80%); height: auto; color: #e2445a; margin-bottom: 10px; }
+  .waehlen strong { font-size: 22px; }
+  .waehlen span { font-size: 15px; }
+  .tipp-zeile { margin: 10px 0 0; text-align: center; color: var(--text-2); font-size: 14px; }
+  .beispiele { justify-content: center; margin-top: 12px; }
+  .beispiele .knopf.klein { min-height: 36px; border-radius: 999px; font-size: 14px; }
+
+  /* Werkzeugleiste über dem Bild */
+  .werkzeugleiste {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 8px 8px 8px 12px; margin-bottom: 10px;
+    background: var(--akzent-hell); border: 1px solid var(--linie); border-radius: 12px;
+  }
+  .werkzeug-ic { flex: none; color: var(--akzent); }
+  .anleitung { flex: 1 1 260px; font-size: 15px; font-weight: 600; color: var(--akzent); }
+  .werkzeugleiste .knopf.klein { min-height: 38px; background: var(--flaeche); }
+
+  /* Großer Bildbetrachter */
+  .bildrahmen {
+    background: var(--betrachter); border: none; border-radius: 14px; padding: 10px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06), var(--schatten);
+  }
+  #vorschau { border-radius: 6px; }
+  .bildhinweis { left: 20px; top: 20px; right: 20px; box-shadow: 0 4px 14px rgba(0, 0, 0, .3); }
+
+  /* Schwebende Aktionsleisten */
+  .aktionsleiste, .pruefung {
+    position: sticky; bottom: 12px; z-index: 10;
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    margin-top: 12px; padding: 10px;
+    background: var(--glas); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border: 1px solid var(--linie); border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(16, 32, 48, .16);
+  }
+  .aktionsleiste .meta { flex: 1 1 220px; margin: 0 6px; font-size: 13px; }
+  .aktionsleiste .knopf { min-height: 50px; }
+  .aktionsleiste .knopf.haupt { padding: 0 28px; }
+  .pruefung p { margin: 0 6px; flex: 1 1 220px; }
+  .pruefung .knopfreihe { flex: 0 1 auto; }
+  .pruefung .knopfreihe > .knopf { flex: 0 1 auto; min-height: 50px; }
+
+  /* Kurve prüfen: erst zeigen, wenn eine Ableitung gewählt ist */
+  #karteKurve:has(#kurveErgebnis[hidden]) { display: none; }
+  .werte { margin: 0 0 12px; }
+  .wert { font-variant-numeric: tabular-nums; }
+  .ansichten { margin-top: 0; gap: 14px; }
+  .ansicht h3 { font-size: 15px; flex-wrap: wrap; }
+  .legende { font-weight: 500; font-size: 13px; color: var(--text-2); }
+  .leinwand { border-radius: 10px; }
+
+  /* Sitzung: schmale Leiste */
+  .karte.stat { padding: 10px 16px; box-shadow: none; }
+  .statistik { gap: 8px 14px; }
+  .statistik h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-2); }
+  .statistik .satz { font-size: 15px; }
+  .statistik .knopf.klein { min-height: 34px; }
+  .stat-info { margin: 4px 0 0; font-size: 12px; }
+  footer { font-size: 12px; opacity: .8; }
+
+  @media (max-width: 680px) {
+    .waehlen { min-height: 220px; }
+    .aktionsleiste .meta { display: none; }
+    .aktionsleiste { flex-wrap: nowrap; }
+    .aktionsleiste .knopf, .aktionsleiste .knopf.haupt, .pruefung .knopfreihe > .knopf { flex: 1 1 0; padding: 0 10px; font-size: 16px; }
+    .pruefung .knopfreihe { flex: 1 1 100%; flex-wrap: nowrap; }
+    .bildrahmen { padding: 6px; }
+  }
 </style>
 </head>
 <body>
@@ -255,8 +372,7 @@
   <div class="leiste">
     <div class="leiste-innen">
       <div class="marke">
-        <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0b5f73"/><path d="M3 18h6l2-5 3 11 3-17 3 11h9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>EKG-AI <small>· Präklinik</small></span>
+        <img class="logo" src="logo.svg" alt="EKaiG – EKG · KI-Assistenz" width="138" height="53">
       </div>
       <ol class="schritte" aria-label="Ablauf">
         <li id="s1" class="aktiv">1 · Bild</li>
@@ -273,38 +389,41 @@
   <section class="karte" id="karteBild" aria-labelledby="h1">
     <div class="karte-kopf">
       <span class="nr">1</span>
-      <div><h2 id="h1">EKG-Bild</h2><p>Foto aufnehmen oder Datei wählen. Das Bild wird nicht gespeichert.</p></div>
+      <div><h2 id="h1">EKG-Bild</h2><p>Wird nicht gespeichert.</p></div>
     </div>
 
     <div id="leer">
-      <label class="waehlen" id="waehlen">
+      <label class="waehlen papier" id="waehlen">
         <input type="file" id="datei" accept="image/*" capture="environment">
-        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
-        <strong>EKG fotografieren / Bild wählen</strong>
-        <span>oder Bilddatei hierher ziehen</span>
+        <svg class="waehlen-kurve" viewBox="0 0 300 60" aria-hidden="true"><path d="M0 34h70l8-8 8 8h20l6 6 10-38 10 50 7-18h25l10-10 12 10h114" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <strong>EKG fotografieren oder Bild wählen</strong>
+        <span>oder hierher ziehen</span>
       </label>
-      <ul class="tipps">
-        <li><span class="ic" aria-hidden="true">💡</span><div><b>Gut beleuchtet</b>Keine Schatten, kein Blitz-Spiegeln.</div></li>
-        <li><span class="ic" aria-hidden="true">📐</span><div><b>Gerade von oben</b>Handy parallel zum Papier halten.</div></li>
-        <li><span class="ic" aria-hidden="true">🖼️</span><div><b>Ganzes EKG im Bild</b>Alle Ableitungen, nichts abgeschnitten.</div></li>
-      </ul>
+      <p class="tipp-zeile">Gut beleuchtet · gerade von oben · alle Ableitungen im Bild</p>
       <div class="beispiele" id="beispiele" hidden>
-        <span class="leise">Testbild laden:</span>
+        <span class="leise">Testbild:</span>
       </div>
     </div>
 
     <div id="mitBild" hidden>
+      <div class="werkzeugleiste">
+        <svg class="werkzeug-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6M4 4v6M20 20h-6M20 20v-6"/><rect x="7" y="7" width="10" height="10" rx="1.5" stroke-dasharray="3 2.5"/></svg>
+        <div class="anleitung" id="kurveAnleitung">Ziehen Sie im Bild ein Rechteck um <u>eine</u> Ableitung, z.&nbsp;B. den Rhythmusstreifen II ganz unten.</div>
+        <button class="knopf klein" id="rasterHand">Raster von Hand festlegen</button>
+        <button class="knopf klein" id="rasterAuto" hidden>Raster wieder automatisch</button>
+      </div>
+      <div id="kurveFehler" class="meldung fehler" role="alert" hidden></div>
       <div class="bildrahmen">
         <canvas id="vorschau" aria-label="Vorschau des EKG-Bildes"></canvas>
         <div class="bildhinweis" id="bildhinweis" hidden></div>
       </div>
-      <div class="meta" id="bildmeta"></div>
-      <div class="knopfreihe">
+      <div class="aktionsleiste">
+        <div class="meta" id="bildmeta"></div>
+        <button class="knopf" id="anderesBild">Anderes Bild</button>
         <button class="knopf haupt" id="analysieren">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l2-5 4 10 3-7 2 2h5"/></svg>
           Analysieren
         </button>
-        <button class="knopf" id="anderesBild">Anderes Bild</button>
       </div>
     </div>
     <div id="bildFehler" class="meldung fehler" role="alert" hidden></div>
@@ -314,31 +433,21 @@
   <section class="karte" id="karteKurve" aria-labelledby="h2" hidden>
     <div class="karte-kopf">
       <span class="nr">2</span>
-      <div><h2 id="h2">Kurve prüfen</h2><p>Wurde das EKG richtig gelesen? Die Kurve wird ohne KI aus dem Bild gemessen.</p></div>
+      <div><h2 id="h2">Kurve prüfen</h2><p>Ohne KI aus dem Bild gemessen.</p></div>
+      <button class="knopf klein kopf-knopf" id="csv">CSV</button>
     </div>
-
-    <div class="meldung info" id="kurveAnleitung">Ziehen Sie oben im Bild ein Rechteck um <u>eine</u> Ableitung, z.&nbsp;B. den Rhythmusstreifen II ganz unten.</div>
-    <div class="knopfreihe" style="margin-top:12px">
-      <button class="knopf klein" id="rasterHand">Raster von Hand festlegen</button>
-      <button class="knopf klein" id="rasterAuto" hidden>Raster wieder automatisch</button>
-    </div>
-    <div id="kurveFehler" class="meldung fehler" role="alert" hidden></div>
 
     <div id="kurveErgebnis" hidden>
       <div class="werte" id="kurveWerte"></div>
       <div class="ansichten">
         <div class="ansicht">
-          <h3><span class="punkt" style="background:#0aa2c0"></span>Überlagerung: erkannte Kurve auf dem Originalfoto</h3>
+          <h3><span class="punkt" style="background:#0aa2c0"></span>Auf dem Foto <span class="legende">blau = gelesene Kurve · gestrichelt = 5-mm-Kästchen</span></h3>
           <div class="leinwand"><canvas id="overlay"></canvas></div>
-          <p class="leise" style="margin:6px 0 0">Blaue Linie = gelesene Kurve. Gestrichelte Linien = erkannte große Kästchen (5&nbsp;mm). Beides muss auf dem Foto liegen.</p>
         </div>
         <div class="ansicht">
-          <h3><span class="punkt" style="background:#111"></span>Neu gezeichnet auf Standardraster · 25&nbsp;mm/s · 10&nbsp;mm/mV</h3>
+          <h3><span class="punkt" style="background:#111"></span>Neu gezeichnet <span class="legende">25&nbsp;mm/s · 10&nbsp;mm/mV</span></h3>
           <div class="leinwand"><canvas id="neu"></canvas></div>
         </div>
-      </div>
-      <div class="knopfreihe" style="margin-top:12px">
-        <button class="knopf klein" id="csv">Zahlenreihe als CSV herunterladen</button>
       </div>
       <div class="pruefung">
         <p>Stimmt die gelesene Kurve mit dem Foto überein?</p>
@@ -372,13 +481,13 @@
   </section>
 
   <!-- ========== Statistik ========== -->
-  <section class="karte" aria-labelledby="hs">
-    <h2 id="hs" style="font-size:17px;margin-bottom:10px">Auswertung dieser Sitzung</h2>
+  <section class="karte stat" aria-labelledby="hs">
     <div class="statistik">
+      <h2 id="hs">Sitzung</h2>
       <div class="satz" id="statSatz">Noch kein Fall geprüft.</div>
-      <button class="knopf klein" id="statReset">Zähler zurücksetzen</button>
+      <button class="knopf klein" id="statReset">Zurücksetzen</button>
     </div>
-    <p class="leise" style="margin:10px 0 0">Scanfehler = Kurve falsch gelesen. KI-Fehler = Kurve richtig, Befund falsch. Zähler liegen nur im Arbeitsspeicher und verschwinden beim Neuladen.</p>
+    <p class="leise stat-info">Scanfehler = Kurve falsch gelesen · KI-Fehler = Kurve richtig, Befund falsch · nur im Arbeitsspeicher</p>
   </section>
 </main>
 
@@ -1452,7 +1561,7 @@
     auswahl = null; kurve = null; letzteMessung = null;
     el.kurveErgebnis.hidden = true;
     el.karteBefund.hidden = true;
-    el.kurveAnleitung.innerHTML = 'Ziehen Sie oben im Bild ein Rechteck um <u>eine</u> Ableitung, z.&nbsp;B. den Rhythmusstreifen II ganz unten.';
+    el.kurveAnleitung.innerHTML = 'Ziehen Sie im Bild ein Rechteck um <u>eine</u> Ableitung, z.&nbsp;B. den Rhythmusstreifen II ganz unten.';
     el.rasterAuto.hidden = true;
     zeigeKurveFehler('');
     setzeWahl('kurve', null);
