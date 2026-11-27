@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 175" role="img" aria-label="EKaiG">
+  <title>EKaiG</title>
+  <defs>
+    <!-- Buchstaben: dunkles Blau mit sanftem Verlauf -->
+    <linearGradient id="tinte" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#26406A"/>
+      <stop offset="1" stop-color="#0E1A2E"/>
+    </linearGradient>
+    <!-- EKG-Linie: Koralle zu Rot zu Pink -->
+    <linearGradient id="puls" gradientUnits="userSpaceOnUse" x1="160" y1="0" x2="330" y2="0">
+      <stop offset="0" stop-color="#FF7A59"/>
+      <stop offset=".55" stop-color="#E8344E"/>
+      <stop offset="1" stop-color="#C2185B"/>
+    </linearGradient>
+    <radialGradient id="punktFarbe" cx=".35" cy=".35" r=".75">
+      <stop offset="0" stop-color="#FF8A7A"/>
+      <stop offset="1" stop-color="#D81B4A"/>
+    </radialGradient>
+    <!-- weiches Leuchten unter der Linie -->
+    <filter id="leuchten" x="-20%" y="-50%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="schatten" x="-10%" y="-20%" width="120%" height="150%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0E1A2E" flood-opacity=".18"/>
+    </filter>
+  </defs>
+
+  <style>
+    .buchstabe { font-family: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; font-size: 100px; letter-spacing: -2px; fill: url(#tinte); filter: url(#schatten); }
+    .kurve, .glanz { fill: none; stroke: url(#puls); stroke-linecap: round; stroke-linejoin: round;
+             stroke-dasharray: 900; stroke-dashoffset: 900; animation: zeichnen 1.6s ease-out .2s forwards; }
+    .kurve { stroke-width: 9; }
+    .glanz { stroke-width: 12; opacity: .45; filter: url(#leuchten); }
+    .punkt { fill: url(#punktFarbe); transform-origin: 252px 34px; opacity: 0; animation: erscheinen .3s ease-out 1.5s forwards, puls 1.2s ease-in-out 1.8s infinite; }
+    .ring { fill: none; stroke: #E8344E; stroke-width: 2.5; transform-origin: 252px 34px; opacity: 0; animation: welle 1.2s ease-out 1.8s infinite; }
+    .unter { font-family: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 5px; fill: #6B7A90; }
+    .strich { stroke: #E8344E; stroke-width: 2; stroke-linecap: round; opacity: .7; }
+    @keyframes zeichnen { to { stroke-dashoffset: 0; } }
+    @keyframes erscheinen { to { opacity: 1; } }
+    @keyframes puls { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.35); } 30% { transform: scale(1); } }
+    @keyframes welle { 0% { transform: scale(1); opacity: .7; } 60%, 100% { transform: scale(2.6); opacity: 0; } }
+    @media (prefers-color-scheme: dark) {
+      .buchstabe { fill: #EEF3FA; filter: none; }
+      .unter { fill: #A9B6C8; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .kurve, .glanz { animation: none; stroke-dashoffset: 0; }
+      .punkt { animation: none; opacity: 1; }
+      .ring { animation: none; }
+    }
+  </style>
+
+  <!-- E und K -->
+  <text class="buchstabe" x="14" y="120">EK</text>
+
+  <!-- "a" und "i" als EKG-Linie: Bauch des a, dann R-Zacke als i, dann T-Welle -->
+  <g>
+    <path class="glanz" d="M162 120 H219 V97 A23 23 0 1 0 173 97 A23 23 0 1 0 219 97 V72 V120 H236 L242 128 L252 56 L262 138 L270 120 H284 Q298 98 312 120 H326"/>
+    <path class="kurve" d="M162 120 H219 V97 A23 23 0 1 0 173 97 A23 23 0 1 0 219 97 V72 V120 H236 L242 128 L252 56 L262 138 L270 120 H284 Q298 98 312 120 H326"/>
+  </g>
+
+  <!-- i-Punkt: pulsiert wie ein Herzschlag, mit Welle -->
+  <circle class="ring" cx="252" cy="34" r="8"/>
+  <circle class="punkt" cx="252" cy="34" r="8"/>
+
+  <!-- G -->
+  <text class="buchstabe" x="326" y="120">G</text>
+
+  <!-- Unterzeile -->
+  <line class="strich" x1="18" y1="157" x2="40" y2="157"/>
+  <text class="unter" x="50" y="162">EKG · KI-ASSISTENZ</text>
+</svg>
