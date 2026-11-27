@@ -10,3 +10,4 @@ Lies zuerst `README.md`. Dort steht, was in diesem Projekt gebaut wird.
 - **Medizinische Inhalte** (Systemprompt, Ampel-Definitionen, Schwellenwerte, Algorithmen) niemals eigenmächtig ändern oder ergänzen. Nur wortgetreu übernehmen oder auf ausdrückliche Anweisung ändern.
 - **Arbeitsweise:** Vor größeren Änderungen kurz sagen, was du vorhast. Nach Änderungen die App selbst starten und prüfen, ob sie läuft.
 - **Hinweis in der App:** Jederzeit sichtbar muss stehen: „Prototyp – nur Testdaten. Kein Ersatz für ärztliche Beurteilung.“
+- **Kontrollgrafik:** Beim Bau des Prototyps zusätzlich `entwurf.md` beachten (EKG-Bild → Zahlenkurve → Kontrollgrafik, damit Ärztinnen prüfen können, was gelesen wurde). Dort steht, wann welcher Teil eingebaut wird.

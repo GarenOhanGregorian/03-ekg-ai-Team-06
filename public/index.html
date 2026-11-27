@@ -1,0 +1,1517 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>EKG-AI · Prototyp</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5f73'/%3E%3Cpath d='M3 18h6l2-5 3 11 3-17 3 11h9' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f3f5f7;
+    --flaeche: #ffffff;
+    --flaeche-2: #f7f9fa;
+    --text: #15202b;
+    --text-2: #4b5b68;
+    --linie: #dde3e8;
+    --akzent: #0b5f73;
+    --akzent-hell: #e3f1f4;
+    --akzent-text: #ffffff;
+    --hinweis-bg: #fff4d6;
+    --hinweis-text: #5c4100;
+    --hinweis-linie: #f0d48a;
+    --rot: #c62828;
+    --gelb: #f2b705;
+    --gruen: #2e7d32;
+    --grau: #6b7680;
+    --fehler-bg: #fdecea;
+    --fehler-text: #8a1c1c;
+    --schatten: 0 1px 2px rgba(16, 32, 48, .06), 0 4px 16px rgba(16, 32, 48, .06);
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1418;
+      --flaeche: #172026;
+      --flaeche-2: #1d272e;
+      --text: #e8eef2;
+      --text-2: #a3b1bb;
+      --linie: #2b3841;
+      --akzent: #4fb3c9;
+      --akzent-hell: #16343d;
+      --akzent-text: #06222a;
+      --hinweis-bg: #3a2e0c;
+      --hinweis-text: #ffe3a1;
+      --hinweis-linie: #5c4a14;
+      --rot: #ef5350;
+      --gelb: #f6c445;
+      --gruen: #4caf50;
+      --grau: #8f9ba5;
+      --fehler-bg: #3b1717;
+      --fehler-text: #ffb4ab;
+      --schatten: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 16px rgba(0, 0, 0, .25);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  h1, h2, h3 { line-height: 1.25; margin: 0; }
+  button { font: inherit; }
+  [hidden] { display: none !important; }
+
+  /* ---------- Kopf ---------- */
+  .kopf { position: sticky; top: 0; z-index: 20; }
+  .prototyp {
+    background: var(--hinweis-bg);
+    color: var(--hinweis-text);
+    border-bottom: 1px solid var(--hinweis-linie);
+    padding: 8px 16px;
+    font-weight: 600;
+    font-size: 15px;
+    text-align: center;
+  }
+  .prototyp .symbol { margin-right: 6px; }
+  .leiste {
+    background: var(--flaeche);
+    border-bottom: 1px solid var(--linie);
+  }
+  .leiste-innen {
+    max-width: 980px; margin: 0 auto; padding: 10px 16px;
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .marke { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; }
+  .marke svg { flex: none; }
+  .marke small { font-weight: 500; color: var(--text-2); font-size: 14px; }
+  .schritte { display: flex; gap: 6px; margin-left: auto; list-style: none; padding: 0; margin-top: 0; margin-bottom: 0; }
+  .schritte li {
+    font-size: 13px; font-weight: 600; color: var(--text-2);
+    padding: 4px 10px; border-radius: 999px; background: var(--flaeche-2); border: 1px solid var(--linie);
+    white-space: nowrap;
+  }
+  .schritte li.aktiv { background: var(--akzent); color: var(--akzent-text); border-color: var(--akzent); }
+  .schritte li.fertig { color: var(--akzent); border-color: var(--akzent); }
+  .demo-band {
+    background: var(--akzent-hell); color: var(--akzent); text-align: center; font-size: 14px; font-weight: 600; padding: 6px 16px;
+    border-bottom: 1px solid var(--linie);
+  }
+
+  /* ---------- Inhalt ---------- */
+  main { max-width: 980px; margin: 0 auto; padding: 20px 16px 48px; display: grid; gap: 20px; }
+  .karte {
+    background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--radius);
+    box-shadow: var(--schatten); padding: 20px; scroll-margin-top: 130px;
+  }
+  .karte-kopf { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+  .nr {
+    flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--akzent); color: var(--akzent-text); font-weight: 700; font-size: 15px; transform: translateY(5px);
+  }
+  .karte-kopf h2 { font-size: 21px; }
+  .karte-kopf p { margin: 2px 0 0; color: var(--text-2); font-size: 15px; }
+  .leise { color: var(--text-2); font-size: 15px; }
+
+  /* Buttons */
+  .knopf {
+    min-height: 60px; padding: 0 22px; border-radius: 12px; border: 2px solid var(--akzent);
+    background: var(--flaeche); color: var(--akzent); font-weight: 700; font-size: 17px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none;
+  }
+  .knopf:hover { background: var(--akzent-hell); }
+  .knopf.haupt { background: var(--akzent); color: var(--akzent-text); }
+  .knopf.haupt:hover { filter: brightness(1.08); }
+  .knopf:disabled { opacity: .5; cursor: not-allowed; }
+  .knopf.klein { min-height: 44px; font-size: 15px; padding: 0 14px; border-width: 1.5px; }
+  .knopf:focus-visible, .waehlen:focus-within { outline: 3px solid var(--akzent); outline-offset: 2px; }
+  .knopfreihe { display: flex; gap: 12px; flex-wrap: wrap; }
+  .knopfreihe > .knopf { flex: 1 1 200px; }
+
+  /* Auswahl-Feld */
+  .waehlen {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    min-height: 190px; border: 2px dashed var(--akzent); border-radius: var(--radius);
+    background: var(--akzent-hell); color: var(--akzent); cursor: pointer; text-align: center; padding: 24px;
+  }
+  .waehlen strong { font-size: 21px; }
+  .waehlen span { color: var(--text-2); font-size: 15px; }
+  .waehlen input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .waehlen.drueber { background: var(--flaeche-2); }
+
+  .tipps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
+  .tipps li {
+    background: var(--flaeche-2); border: 1px solid var(--linie); border-radius: 10px; padding: 10px 12px;
+    font-size: 15px; display: flex; gap: 8px; align-items: flex-start;
+  }
+  .tipps b { display: block; }
+  .tipps .ic { font-size: 20px; line-height: 1.2; }
+
+  .beispiele { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+  /* Vorschau / Auswahl */
+  .bildrahmen { position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--linie); background: #fff; }
+  #vorschau { display: block; width: 100%; height: auto; touch-action: none; cursor: crosshair; }
+  .bildhinweis {
+    position: absolute; left: 10px; top: 10px; right: 10px; pointer-events: none;
+    background: rgba(11, 95, 115, .92); color: #fff; font-size: 14px; font-weight: 600; padding: 8px 12px; border-radius: 8px;
+  }
+  .meta { margin: 10px 0 16px; font-size: 14px; color: var(--text-2); }
+
+  /* Meldungen */
+  .meldung { border-radius: 10px; padding: 12px 14px; font-weight: 600; margin-top: 14px; }
+  .meldung.fehler { background: var(--fehler-bg); color: var(--fehler-text); }
+  .meldung.info { background: var(--akzent-hell); color: var(--akzent); }
+  .meldung .knopf { margin-top: 10px; }
+
+  /* Kurve */
+  main > *, .ansichten > * { min-width: 0; }
+  .ansichten { display: grid; gap: 16px; margin-top: 16px; }
+  .ansicht h3 { font-size: 16px; margin-bottom: 6px; display: flex; gap: 8px; align-items: center; }
+  .ansicht h3 .punkt { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .leinwand { border: 1px solid var(--linie); border-radius: 10px; overflow-x: auto; background: #fff; }
+  .leinwand canvas { display: block; }
+  #overlay { width: 100%; height: auto; }
+  .werte { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+  .wert { background: var(--flaeche-2); border: 1px solid var(--linie); border-radius: 8px; padding: 6px 10px; font-size: 14px; }
+  .wert b { font-variant-numeric: tabular-nums; }
+  .pruefung {
+    margin-top: 16px; padding: 14px; border-radius: 12px; background: var(--flaeche-2); border: 1px solid var(--linie);
+  }
+  .pruefung p { margin: 0 0 10px; font-weight: 700; }
+  .knopf.ja.gewaehlt { background: var(--gruen); border-color: var(--gruen); color: #fff; }
+  .knopf.nein.gewaehlt { background: var(--rot); border-color: var(--rot); color: #fff; }
+
+  /* Laden */
+  .laden { display: flex; align-items: center; gap: 14px; padding: 18px; border-radius: 12px; background: var(--akzent-hell); color: var(--akzent); font-weight: 700; }
+  .kreisel { width: 28px; height: 28px; border-radius: 50%; border: 4px solid currentColor; border-right-color: transparent; animation: dreh 0.9s linear infinite; }
+  @keyframes dreh { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .kreisel { animation: none; } }
+
+  /* Befund */
+  .ampel {
+    display: flex; align-items: center; gap: 16px; border-radius: 12px; padding: 16px 18px; color: #fff; margin-bottom: 18px;
+  }
+  .ampel .zeichen {
+    flex: none; width: 52px; height: 52px; border-radius: 50%; background: rgba(255,255,255,.22);
+    display: grid; place-items: center; font-size: 30px; font-weight: 900; line-height: 1;
+  }
+  .ampel .farbe { font-size: 24px; font-weight: 800; letter-spacing: .02em; }
+  .ampel .bedeutung { font-size: 16px; font-weight: 600; opacity: .95; }
+  .ampel.ROT { background: var(--rot); }
+  .ampel.GELB { background: var(--gelb); color: #2b2100; }
+  .ampel.GELB .zeichen { background: rgba(0,0,0,.12); }
+  .ampel.GRÜN { background: var(--gruen); }
+  .ampel.GRAU { background: var(--grau); }
+  .hauptbefund { font-size: 21px; font-weight: 700; margin: 0 0 4px; }
+  .konfidenz { font-size: 14px; color: var(--text-2); margin-bottom: 16px; }
+  .block { margin-top: 18px; }
+  .block h3 { font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-2); margin-bottom: 8px; }
+  .block ul { margin: 0; padding-left: 20px; }
+  .block li { margin: 3px 0; }
+  .handlung { background: var(--akzent-hell); border-left: 5px solid var(--akzent); padding: 12px 14px; border-radius: 8px; font-weight: 600; }
+  table.param { width: 100%; border-collapse: collapse; font-size: 16px; }
+  table.param th, table.param td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--linie); vertical-align: top; }
+  table.param th { width: 38%; color: var(--text-2); font-weight: 600; }
+  table.param td { font-variant-numeric: tabular-nums; }
+  .ableitung { display: inline-block; font-size: 13px; font-weight: 700; padding: 1px 7px; margin: 0 3px 3px 0; border-radius: 6px; background: var(--flaeche-2); border: 1px solid var(--linie); }
+  ul.regeln { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  ul.regeln li { padding: 8px 10px; border-radius: 8px; background: var(--flaeche-2); border: 1px solid var(--linie); }
+  .pille { display: inline-block; font-size: 12px; font-weight: 800; color: #fff; padding: 1px 8px; border-radius: 6px; margin-right: 8px; }
+  .quelle { display: inline-block; font-size: 12px; color: var(--text-2); margin-left: 4px; }
+  .tabelle-scroll { overflow-x: auto; }
+  table.ableitungen th, table.ableitungen td { width: auto; white-space: nowrap; padding: 6px 10px; }
+  table.ableitungen thead th { font-size: 13px; }
+  table.ableitungen tr.markiert { background: var(--hinweis-bg); }
+  table.ableitungen tr.markiert th { color: var(--hinweis-text); }
+  .demo-marke { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--hinweis-bg); color: var(--hinweis-text); margin-bottom: 10px; }
+
+  /* Statistik */
+  .statistik { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .statistik .satz { font-size: 18px; font-weight: 700; flex: 1 1 260px; }
+  .zaehler { display: flex; gap: 8px; flex-wrap: wrap; }
+  .zaehler span { font-size: 14px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--linie); background: var(--flaeche-2); }
+
+  footer { max-width: 980px; margin: 0 auto; padding: 0 16px 40px; color: var(--text-2); font-size: 13px; }
+  footer a { color: inherit; }
+
+  @media (max-width: 680px) {
+    body { font-size: 16px; }
+    .schritte { display: none; }
+    .tipps { grid-template-columns: 1fr; }
+    .karte { padding: 16px; }
+    .ampel .farbe { font-size: 21px; }
+    .knopfreihe > .knopf { flex-basis: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="kopf">
+  <div class="prototyp" role="note"><span class="symbol" aria-hidden="true">⚠</span>Prototyp – nur Testdaten. Kein Ersatz für ärztliche Beurteilung.</div>
+  <div class="leiste">
+    <div class="leiste-innen">
+      <div class="marke">
+        <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0b5f73"/><path d="M3 18h6l2-5 3 11 3-17 3 11h9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>EKG-AI <small>· Präklinik</small></span>
+      </div>
+      <ol class="schritte" aria-label="Ablauf">
+        <li id="s1" class="aktiv">1 · Bild</li>
+        <li id="s2">2 · Kurve prüfen</li>
+        <li id="s3">3 · Befund</li>
+      </ol>
+    </div>
+  </div>
+  <div class="demo-band" id="demoBand" hidden>Demo-Modus: Es werden feste, erfundene Beispielbefunde gezeigt. Keine Verbindung zur KI.</div>
+</header>
+
+<main>
+  <!-- ========== 1 · Bild ========== -->
+  <section class="karte" id="karteBild" aria-labelledby="h1">
+    <div class="karte-kopf">
+      <span class="nr">1</span>
+      <div><h2 id="h1">EKG-Bild</h2><p>Foto aufnehmen oder Datei wählen. Das Bild wird nicht gespeichert.</p></div>
+    </div>
+
+    <div id="leer">
+      <label class="waehlen" id="waehlen">
+        <input type="file" id="datei" accept="image/*" capture="environment">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        <strong>EKG fotografieren / Bild wählen</strong>
+        <span>oder Bilddatei hierher ziehen</span>
+      </label>
+      <ul class="tipps">
+        <li><span class="ic" aria-hidden="true">💡</span><div><b>Gut beleuchtet</b>Keine Schatten, kein Blitz-Spiegeln.</div></li>
+        <li><span class="ic" aria-hidden="true">📐</span><div><b>Gerade von oben</b>Handy parallel zum Papier halten.</div></li>
+        <li><span class="ic" aria-hidden="true">🖼️</span><div><b>Ganzes EKG im Bild</b>Alle Ableitungen, nichts abgeschnitten.</div></li>
+      </ul>
+      <div class="beispiele" id="beispiele" hidden>
+        <span class="leise">Testbild laden:</span>
+      </div>
+    </div>
+
+    <div id="mitBild" hidden>
+      <div class="bildrahmen">
+        <canvas id="vorschau" aria-label="Vorschau des EKG-Bildes"></canvas>
+        <div class="bildhinweis" id="bildhinweis" hidden></div>
+      </div>
+      <div class="meta" id="bildmeta"></div>
+      <div class="knopfreihe">
+        <button class="knopf haupt" id="analysieren">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l2-5 4 10 3-7 2 2h5"/></svg>
+          Analysieren
+        </button>
+        <button class="knopf" id="anderesBild">Anderes Bild</button>
+      </div>
+    </div>
+    <div id="bildFehler" class="meldung fehler" role="alert" hidden></div>
+  </section>
+
+  <!-- ========== 2 · Kurve prüfen ========== -->
+  <section class="karte" id="karteKurve" aria-labelledby="h2" hidden>
+    <div class="karte-kopf">
+      <span class="nr">2</span>
+      <div><h2 id="h2">Kurve prüfen</h2><p>Wurde das EKG richtig gelesen? Die Kurve wird ohne KI aus dem Bild gemessen.</p></div>
+    </div>
+
+    <div class="meldung info" id="kurveAnleitung">Ziehen Sie oben im Bild ein Rechteck um <u>eine</u> Ableitung, z.&nbsp;B. den Rhythmusstreifen II ganz unten.</div>
+    <div class="knopfreihe" style="margin-top:12px">
+      <button class="knopf klein" id="rasterHand">Raster von Hand festlegen</button>
+      <button class="knopf klein" id="rasterAuto" hidden>Raster wieder automatisch</button>
+    </div>
+    <div id="kurveFehler" class="meldung fehler" role="alert" hidden></div>
+
+    <div id="kurveErgebnis" hidden>
+      <div class="werte" id="kurveWerte"></div>
+      <div class="ansichten">
+        <div class="ansicht">
+          <h3><span class="punkt" style="background:#0aa2c0"></span>Überlagerung: erkannte Kurve auf dem Originalfoto</h3>
+          <div class="leinwand"><canvas id="overlay"></canvas></div>
+          <p class="leise" style="margin:6px 0 0">Blaue Linie = gelesene Kurve. Gestrichelte Linien = erkannte große Kästchen (5&nbsp;mm). Beides muss auf dem Foto liegen.</p>
+        </div>
+        <div class="ansicht">
+          <h3><span class="punkt" style="background:#111"></span>Neu gezeichnet auf Standardraster · 25&nbsp;mm/s · 10&nbsp;mm/mV</h3>
+          <div class="leinwand"><canvas id="neu"></canvas></div>
+        </div>
+      </div>
+      <div class="knopfreihe" style="margin-top:12px">
+        <button class="knopf klein" id="csv">Zahlenreihe als CSV herunterladen</button>
+      </div>
+      <div class="pruefung">
+        <p>Stimmt die gelesene Kurve mit dem Foto überein?</p>
+        <div class="knopfreihe">
+          <button class="knopf ja" id="kurveOk">✓ Kurve stimmt</button>
+          <button class="knopf nein" id="kurveFalsch">✗ Kurve stimmt nicht</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 3 · Befund ========== -->
+  <section class="karte" id="karteBefund" aria-labelledby="h3" hidden>
+    <div class="karte-kopf">
+      <span class="nr">3</span>
+      <div><h2 id="h3">Befund</h2><p>Die KI misst nur. Die Ampel vergibt die App lokal nach den Regeln aus spec.md – immer ärztlich prüfen.</p></div>
+    </div>
+    <div id="laden" class="laden" hidden><div class="kreisel" aria-hidden="true"></div><div>KI misst das EKG aus … <span id="sekunden">0</span>&nbsp;s</div></div>
+    <div id="befundFehler" class="meldung fehler" role="alert" hidden>
+      <div id="befundFehlerText"></div>
+      <button class="knopf klein" id="erneut">Erneut versuchen</button>
+    </div>
+    <div id="befund" hidden></div>
+    <div class="pruefung" id="befundPruefung" hidden>
+      <p>Stimmt der Befund?</p>
+      <div class="knopfreihe">
+        <button class="knopf ja" id="befundOk">✓ Befund stimmt</button>
+        <button class="knopf nein" id="befundFalsch">✗ Befund stimmt nicht</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Statistik ========== -->
+  <section class="karte" aria-labelledby="hs">
+    <h2 id="hs" style="font-size:17px;margin-bottom:10px">Auswertung dieser Sitzung</h2>
+    <div class="statistik">
+      <div class="satz" id="statSatz">Noch kein Fall geprüft.</div>
+      <button class="knopf klein" id="statReset">Zähler zurücksetzen</button>
+    </div>
+    <p class="leise" style="margin:10px 0 0">Scanfehler = Kurve falsch gelesen. KI-Fehler = Kurve richtig, Befund falsch. Zähler liegen nur im Arbeitsspeicher und verschwinden beim Neuladen.</p>
+  </section>
+</main>
+
+<footer>
+  Daten: Khan AH, Hussain M. ECG Images dataset of Cardiac Patients. Mendeley Data V2, 2021 (CC BY 4.0) ·
+  Beispielbilder: ECG-Image-Kit / PTB-XL, Wagner P et al., Sci Data 7, 154 (2020) · AKKI Hackathon 2026
+</footer>
+
+<script>
+(() => {
+  'use strict';
+
+  // ================= Grundeinstellungen =================
+  const MAX_KANTE = 1600;
+  const MIN_KANTE = 500;
+  const MIN_HELLIGKEIT = 60;
+  const DEMO = new URLSearchParams(location.search).get('demo') === '1';
+
+  const $ = (id) => document.getElementById(id);
+  const el = {
+    datei: $('datei'), waehlen: $('waehlen'), leer: $('leer'), mitBild: $('mitBild'),
+    vorschau: $('vorschau'), bildhinweis: $('bildhinweis'), bildmeta: $('bildmeta'), bildFehler: $('bildFehler'),
+    analysieren: $('analysieren'), anderesBild: $('anderesBild'), beispiele: $('beispiele'),
+    karteKurve: $('karteKurve'), kurveAnleitung: $('kurveAnleitung'), kurveFehler: $('kurveFehler'),
+    kurveErgebnis: $('kurveErgebnis'), kurveWerte: $('kurveWerte'), overlay: $('overlay'), neu: $('neu'),
+    rasterHand: $('rasterHand'), rasterAuto: $('rasterAuto'), csv: $('csv'),
+    kurveOk: $('kurveOk'), kurveFalsch: $('kurveFalsch'),
+    karteBefund: $('karteBefund'), laden: $('laden'), sekunden: $('sekunden'),
+    befundFehler: $('befundFehler'), befundFehlerText: $('befundFehlerText'), erneut: $('erneut'),
+    befund: $('befund'), befundPruefung: $('befundPruefung'), befundOk: $('befundOk'), befundFalsch: $('befundFalsch'),
+    statSatz: $('statSatz'), statReset: $('statReset'),
+  };
+
+  // Zustand (nur im Arbeitsspeicher)
+  let bildCanvas = null;     // verkleinertes Arbeitsbild
+  let bildDaten = null;      // ImageData des Arbeitsbildes
+  let bildDataUrl = null;    // JPEG für die KI
+  let raster = null;         // { pxProMm, offsetX, offsetY, quelle }
+  let auswahl = null;        // { x0, y0, x1, y1 } in Bildpixeln
+  let kurve = null;          // Ergebnis der Digitalisierung
+  let modus = 'auswahl';     // 'auswahl' | 'raster'
+  let rasterKlicks = [];
+  let ziehen = null;
+  let analyseLaeuft = false;
+  let demoIndex = 0;
+  const fall = { kurve: null, befund: null };
+  const archiv = { ok: 0, scan: 0, ki: 0, ungeprueft: 0 };
+
+  if (DEMO) $('demoBand').hidden = false;
+
+  // ================= Schritte oben =================
+  function schritt(n) {
+    [1, 2, 3].forEach((i) => {
+      const li = $('s' + i);
+      li.classList.toggle('aktiv', i === n);
+      li.classList.toggle('fertig', i < n);
+    });
+  }
+
+  // ================= Bild laden =================
+  el.datei.addEventListener('change', () => {
+    const f = el.datei.files && el.datei.files[0];
+    if (f) ladeDatei(f);
+    el.datei.value = '';
+  });
+  ['dragenter', 'dragover'].forEach((t) => el.waehlen.addEventListener(t, (e) => { e.preventDefault(); el.waehlen.classList.add('drueber'); }));
+  ['dragleave', 'drop'].forEach((t) => el.waehlen.addEventListener(t, (e) => { e.preventDefault(); el.waehlen.classList.remove('drueber'); }));
+  el.waehlen.addEventListener('drop', (e) => {
+    const f = e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) ladeDatei(f);
+  });
+
+  function zeigeBildFehler(text) {
+    el.bildFehler.textContent = text;
+    el.bildFehler.hidden = !text;
+  }
+
+  function ladeDatei(datei) {
+    zeigeBildFehler('');
+    if (!/^image\//.test(datei.type)) return zeigeBildFehler('Bitte eine Bilddatei wählen (Foto, JPEG oder PNG).');
+    const url = URL.createObjectURL(datei);
+    ladeUrl(url, () => URL.revokeObjectURL(url));
+  }
+
+  function ladeUrl(url, fertig) {
+    const img = new Image();
+    img.onload = () => { fertig && fertig(); bereiteBildVor(img); };
+    img.onerror = () => { fertig && fertig(); zeigeBildFehler('Das Bild konnte nicht geöffnet werden. Bitte ein anderes Bild wählen.'); };
+    img.src = url;
+  }
+
+  function bereiteBildVor(img) {
+    const w0 = img.naturalWidth, h0 = img.naturalHeight;
+    if (Math.min(w0, h0) < MIN_KANTE) {
+      return zeigeBildFehler(`Das Bild ist zu klein (${w0} × ${h0} Pixel). Bitte näher heran oder mit höherer Auflösung fotografieren.`);
+    }
+    const f = Math.min(1, MAX_KANTE / Math.max(w0, h0));
+    const w = Math.round(w0 * f), h = Math.round(h0 * f);
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, w, h);
+    ctx.drawImage(img, 0, 0, w, h);
+    const daten = ctx.getImageData(0, 0, w, h);
+
+    // Helligkeit prüfen
+    let summe = 0, n = 0;
+    const d = daten.data;
+    for (let i = 0; i < d.length; i += 4 * 7) { summe += 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]; n++; }
+    if (summe / n < MIN_HELLIGKEIT) return zeigeBildFehler('Das Bild ist zu dunkel. Bitte bei besserem Licht erneut fotografieren.');
+
+    bildCanvas = c;
+    bildDaten = daten;
+    bildDataUrl = c.toDataURL('image/jpeg', 0.9);
+    neuerFall();
+
+    raster = rasterErkennen(daten);
+    el.bildmeta.textContent = `${w} × ${h} Pixel · ${Math.round(bildDataUrl.length * 0.75 / 1024)} KB · ` +
+      (raster ? `Raster erkannt: ${raster.pxProMm.toFixed(2).replace('.', ',')} Pixel pro mm` : 'Raster nicht automatisch erkannt');
+
+    el.leer.hidden = true;
+    el.mitBild.hidden = false;
+    el.karteKurve.hidden = false;
+    setzeModus('auswahl');
+    zeichneVorschau();
+    schritt(2);
+    if (!raster) {
+      zeigeKurveFehler('Das Kästchenraster wurde nicht automatisch erkannt. Bitte „Raster von Hand festlegen“ nutzen.');
+    }
+  }
+
+  el.anderesBild.addEventListener('click', () => {
+    archiviereFall();
+    bildCanvas = bildDaten = bildDataUrl = null;
+    el.leer.hidden = false;
+    el.mitBild.hidden = true;
+    el.karteKurve.hidden = true;
+    el.karteBefund.hidden = true;
+    zeigeBildFehler('');
+    schritt(1);
+    el.datei.click();
+  });
+
+  // Testbilder aus daten/beispielbilder (öffentliche Beispieldaten)
+  fetch('/api/beispiele').then((r) => r.json()).then(({ dateien }) => {
+    if (!dateien || !dateien.length) return;
+    dateien.forEach((name, i) => {
+      const b = document.createElement('button');
+      b.className = 'knopf klein';
+      b.textContent = 'Beispiel ' + (i + 1) + (/handschrift/i.test(name) ? ' (mit Notizen)' : '');
+      b.title = name;
+      b.addEventListener('click', () => { zeigeBildFehler(''); ladeUrl('/beispiel/' + encodeURIComponent(name)); });
+      el.beispiele.appendChild(b);
+    });
+    el.beispiele.hidden = false;
+  }).catch(() => {});
+
+  // ================= Vorschau mit Auswahl =================
+  function zeichneVorschau() {
+    if (!bildCanvas) return;
+    const cv = el.vorschau;
+    cv.width = bildCanvas.width;
+    cv.height = bildCanvas.height;
+    const ctx = cv.getContext('2d');
+    ctx.drawImage(bildCanvas, 0, 0);
+    const lw = Math.max(2, bildCanvas.width / 400);
+
+    if (auswahl) {
+      const { x0, y0, x1, y1 } = normRechteck(auswahl);
+      ctx.save();
+      ctx.fillStyle = 'rgba(0,0,0,.35)';
+      ctx.beginPath();
+      ctx.rect(0, 0, cv.width, cv.height);
+      ctx.rect(x0, y0, x1 - x0, y1 - y0);
+      ctx.fill('evenodd');
+      ctx.strokeStyle = '#0aa2c0';
+      ctx.lineWidth = lw;
+      ctx.setLineDash([lw * 4, lw * 2]);
+      ctx.strokeRect(x0, y0, x1 - x0, y1 - y0);
+      ctx.restore();
+      if (kurve && !ziehen) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(10,162,192,.85)';
+        ctx.lineWidth = lw;
+        ctx.beginPath();
+        kurve.ys.forEach((y, i) => (i ? ctx.lineTo(kurve.x0 + i, y) : ctx.moveTo(kurve.x0, y)));
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+    if (modus === 'raster') {
+      ctx.fillStyle = '#e65100';
+      rasterKlicks.forEach((p) => { ctx.beginPath(); ctx.arc(p.x, p.y, lw * 3, 0, Math.PI * 2); ctx.fill(); });
+    }
+  }
+
+  function normRechteck(r) {
+    return { x0: Math.min(r.x0, r.x1), y0: Math.min(r.y0, r.y1), x1: Math.max(r.x0, r.x1), y1: Math.max(r.y0, r.y1) };
+  }
+
+  function bildPunkt(e) {
+    const r = el.vorschau.getBoundingClientRect();
+    return {
+      x: Math.max(0, Math.min(bildCanvas.width - 1, (e.clientX - r.left) * bildCanvas.width / r.width)),
+      y: Math.max(0, Math.min(bildCanvas.height - 1, (e.clientY - r.top) * bildCanvas.height / r.height)),
+    };
+  }
+
+  el.vorschau.addEventListener('pointerdown', (e) => {
+    if (!bildCanvas) return;
+    const p = bildPunkt(e);
+    if (modus === 'raster') {
+      rasterKlicks.push(p);
+      if (rasterKlicks.length === 2) rasterVonHand();
+      zeichneVorschau();
+      return;
+    }
+    el.vorschau.setPointerCapture(e.pointerId);
+    ziehen = true;
+    auswahl = { x0: p.x, y0: p.y, x1: p.x, y1: p.y };
+    zeichneVorschau();
+  });
+  el.vorschau.addEventListener('pointermove', (e) => {
+    if (!ziehen) return;
+    const p = bildPunkt(e);
+    auswahl.x1 = p.x; auswahl.y1 = p.y;
+    zeichneVorschau();
+  });
+  const zugEnde = () => {
+    if (!ziehen) return;
+    ziehen = null;
+    const r = normRechteck(auswahl);
+    if (r.x1 - r.x0 < 30 || r.y1 - r.y0 < 15) {
+      auswahl = null;
+      zeichneVorschau();
+      return zeigeKurveFehler('Das Rechteck ist zu klein. Bitte ein größeres Rechteck um eine ganze Ableitung ziehen.');
+    }
+    auswahl = r;
+    digitalisieren();
+  };
+  el.vorschau.addEventListener('pointerup', zugEnde);
+  el.vorschau.addEventListener('pointercancel', zugEnde);
+
+  function setzeModus(m) {
+    modus = m;
+    rasterKlicks = [];
+    if (m === 'raster') {
+      el.bildhinweis.textContent = 'Raster festlegen: Tippen Sie auf zwei gegenüberliegende Ecken eines großen Kästchens (5 mm).';
+      el.bildhinweis.hidden = false;
+      el.vorschau.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
+      el.bildhinweis.hidden = true;
+    }
+  }
+
+  el.rasterHand.addEventListener('click', () => setzeModus('raster'));
+  el.rasterAuto.addEventListener('click', () => {
+    raster = rasterErkennen(bildDaten);
+    el.rasterAuto.hidden = true;
+    if (!raster) return zeigeKurveFehler('Das Raster wurde nicht automatisch erkannt. Bitte von Hand festlegen.');
+    if (auswahl) digitalisieren();
+  });
+
+  function rasterVonHand() {
+    const [a, b] = rasterKlicks;
+    const dx = Math.abs(a.x - b.x), dy = Math.abs(a.y - b.y);
+    let groesse;
+    if (dx > 4 && dy > 4) groesse = (dx + dy) / 2;
+    else groesse = Math.max(dx, dy);
+    if (groesse < 8) {
+      setzeModus('raster');
+      return zeigeKurveFehler('Die beiden Punkte liegen zu nah beieinander. Bitte erneut zwei Ecken eines großen Kästchens antippen.');
+    }
+    raster = { pxProMm: groesse / 5, offsetX: Math.min(a.x, b.x) % groesse, offsetY: Math.min(a.y, b.y) % groesse, quelle: 'von Hand' };
+    el.rasterAuto.hidden = false;
+    setzeModus('auswahl');
+    zeigeKurveFehler('');
+    el.bildmeta.textContent = el.bildmeta.textContent.replace(/·[^·]*$/, `· Raster von Hand: ${raster.pxProMm.toFixed(2).replace('.', ',')} Pixel pro mm`);
+    if (auswahl) digitalisieren();
+  }
+
+  // ================= Rastererkennung (reine Bildverarbeitung) =================
+  function istRaster(r, g, b) {
+    return r > 110 && r - (g + b) / 2 > 22;
+  }
+
+  function rasterErkennen(daten) {
+    const { width: w, height: h, data: d } = daten;
+    const spalten = new Float64Array(w), zeilen = new Float64Array(h);
+    let treffer = 0;
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const i = (y * w + x) * 4;
+        if (istRaster(d[i], d[i + 1], d[i + 2])) { spalten[x]++; zeilen[y]++; treffer++; }
+      }
+    }
+    if (treffer < w * h * 0.01) return null; // kaum rötliches Raster
+
+    const px = periode(spalten), py = periode(zeilen);
+    let pxProMm = null;
+    if (px && py) {
+      pxProMm = Math.abs(px - py) / Math.max(px, py) < 0.12 ? (px + py) / 2 : (px.guete >= py.guete ? px : py);
+    } else pxProMm = px || py;
+    if (!pxProMm) return null;
+    pxProMm = Number(pxProMm);
+    if (pxProMm < 1.5 || pxProMm > 40) return null;
+
+    return { pxProMm, offsetX: phase(spalten, pxProMm * 5), offsetY: phase(zeilen, pxProMm * 5), quelle: 'automatisch' };
+  }
+
+  // Liefert Pixel pro mm aus einem Helligkeitsprofil (Autokorrelation)
+  function periode(profil) {
+    const n = profil.length;
+    let mittel = 0;
+    for (const v of profil) mittel += v;
+    mittel /= n;
+    const p = Float64Array.from(profil, (v) => v - mittel);
+    const maxLag = Math.min(260, Math.floor(n / 3));
+    const ac = new Float64Array(maxLag + 2);
+    for (let lag = 0; lag <= maxLag + 1; lag++) {
+      let s = 0;
+      for (let i = 0; i + lag < n; i++) s += p[i] * p[i + lag];
+      ac[lag] = s / (n - lag);
+    }
+    if (ac[0] <= 0) return null;
+    for (let i = 0; i < ac.length; i++) ac[i] /= ac[0];
+
+    const spitzen = [];
+    for (let lag = 3; lag <= maxLag; lag++) {
+      if (ac[lag] > ac[lag - 1] && ac[lag] >= ac[lag + 1] && ac[lag] > 0.08) spitzen.push(lag);
+    }
+    if (!spitzen.length) return null;
+    const fein = (l) => { // Parabel-Interpolation
+      const a = ac[l - 1], b = ac[l], c = ac[l + 1];
+      const nenner = a - 2 * b + c;
+      return nenner ? l + 0.5 * (a - c) / nenner : l;
+    };
+    const naheSpitze = (ziel) => {
+      let best = null;
+      for (const l of spitzen) if (Math.abs(l - ziel) <= Math.max(2, ziel * 0.06) && (!best || ac[l] > ac[best])) best = l;
+      return best;
+    };
+
+    const p1 = spitzen[0];
+    const p5 = naheSpitze(p1 * 5);
+    let mm;
+    if (p1 < 14) {
+      mm = p5 ? fein(p5) / 5 : fein(p1);   // erste Spitze = kleines Kästchen (1 mm)
+    } else {
+      mm = fein(p1) / 5;                    // nur große Kästchen sichtbar (5 mm)
+    }
+    const erg = new Number(mm);
+    erg.guete = ac[p1];
+    return erg;
+  }
+
+  function phase(profil, periodePx) {
+    let best = 0, bestWert = -1;
+    const schritte = Math.max(1, Math.floor(periodePx));
+    for (let o = 0; o < schritte; o++) {
+      let s = 0;
+      for (let k = o; k < profil.length; k += periodePx) s += profil[Math.round(k)] || 0;
+      if (s > bestWert) { bestWert = s; best = o; }
+    }
+    return best;
+  }
+
+  // ================= Kurve verfolgen =================
+  function istKurve(r, g, b) {
+    const hell = 0.299 * r + 0.587 * g + 0.114 * b;
+    return hell < 125 && r - (g + b) / 2 < 35;
+  }
+
+  function digitalisieren() {
+    zeigeKurveFehler('');
+    if (!raster) {
+      zeichneVorschau();
+      return zeigeKurveFehler('Ohne Raster kann nicht in Millivolt und Sekunden umgerechnet werden. Bitte „Raster von Hand festlegen“.');
+    }
+    const { width: w, data: d } = bildDaten;
+    const x0 = Math.round(auswahl.x0), x1 = Math.round(auswahl.x1);
+    const y0 = Math.round(auswahl.y0), y1 = Math.round(auswahl.y1);
+    const breite = x1 - x0 + 1;
+
+    // Läufe dunkler Pixel je Spalte sammeln
+    const laeufe = [];
+    for (let x = x0; x <= x1; x++) {
+      const liste = [];
+      let start = -1;
+      for (let y = y0; y <= y1 + 1; y++) {
+        let dunkel = false;
+        if (y <= y1) { const i = (y * w + x) * 4; dunkel = istKurve(d[i], d[i + 1], d[i + 2]); }
+        if (dunkel && start < 0) start = y;
+        if (!dunkel && start >= 0) { liste.push([start, y - 1]); start = -1; }
+      }
+      laeufe.push(liste);
+    }
+
+    // Durchgang 1: jeweils den Lauf nahe der vorherigen Position wählen
+    const waehle = (vorher) => laeufe.map((liste) => {
+      if (!liste.length) return null;
+      let best = liste[0], bestAbst = Infinity;
+      for (const l of liste) {
+        const abst = vorher.wert == null ? -(l[1] - l[0]) : Math.max(0, l[0] - vorher.wert, vorher.wert - l[1]);
+        if (abst < bestAbst) { bestAbst = abst; best = l; }
+      }
+      vorher.wert = (best[0] + best[1]) / 2;
+      return best;
+    });
+    let gewaehlt = waehle({ wert: (y0 + y1) / 2 });
+
+    const mitten = gewaehlt.filter(Boolean).map((l) => (l[0] + l[1]) / 2).sort((a, b) => a - b);
+    const abdeckung = mitten.length / breite;
+    if (abdeckung < 0.4) {
+      kurve = null;
+      el.kurveErgebnis.hidden = true;
+      zeichneVorschau();
+      return zeigeKurveFehler('In diesem Bereich wurde kaum eine dunkle Kurve gefunden. Bitte das Rechteck enger um eine Ableitung ziehen oder ein besseres Foto verwenden.');
+    }
+    const nulllinie = mitten[Math.floor(mitten.length / 2)];
+
+    // Durchgang 2: bei langen senkrechten Läufen (Zacken) den äußeren Punkt nehmen
+    const ys = gewaehlt.map((l) => {
+      if (!l) return NaN;
+      if (l[1] - l[0] > 3) return Math.abs(l[0] - nulllinie) > Math.abs(l[1] - nulllinie) ? l[0] : l[1];
+      return (l[0] + l[1]) / 2;
+    });
+    luekenFuellen(ys);
+
+    const pxMm = raster.pxProMm;
+    const abtastrate = pxMm * 25;                               // Spalten pro Sekunde
+    const mv = ys.map((y) => (nulllinie - y) / (pxMm * 10));     // 10 mm = 1 mV
+    const dauer = breite / abtastrate;
+
+    kurve = { x0, ys, nulllinie, mv, abtastrate, dauer, abdeckung, frequenz: schaetzeFrequenz(mv, abtastrate) };
+    zeigeKurve();
+  }
+
+  function luekenFuellen(a) {
+    const n = a.length;
+    let letzte = -1;
+    for (let i = 0; i < n; i++) {
+      if (!isNaN(a[i])) {
+        if (letzte < 0) for (let k = 0; k < i; k++) a[k] = a[i];
+        else for (let k = letzte + 1; k < i; k++) a[k] = a[letzte] + (a[i] - a[letzte]) * (k - letzte) / (i - letzte);
+        letzte = i;
+      }
+    }
+    for (let k = letzte + 1; k < n; k++) a[k] = a[letzte];
+  }
+
+  // Grobe Plausibilitätsprüfung der Frequenz aus den höchsten Ausschlägen
+  function schaetzeFrequenz(mv, fs) {
+    const betr = mv.map(Math.abs);
+    const max = Math.max(...betr);
+    if (max < 0.2) return null;
+    const schwelle = max * 0.55, sperre = Math.round(fs * 0.25);
+    const spitzen = [];
+    for (let i = 1; i < betr.length - 1; i++) {
+      if (betr[i] >= schwelle && betr[i] >= betr[i - 1] && betr[i] >= betr[i + 1]) {
+        if (spitzen.length && i - spitzen[spitzen.length - 1] < sperre) {
+          if (betr[i] > betr[spitzen[spitzen.length - 1]]) spitzen[spitzen.length - 1] = i;
+        } else spitzen.push(i);
+      }
+    }
+    if (spitzen.length < 2) return null;
+    const abst = spitzen.slice(1).map((s, i) => (s - spitzen[i]) / fs).sort((a, b) => a - b);
+    const median = abst[Math.floor(abst.length / 2)];
+    return { proMin: Math.round(60 / median), schlaege: spitzen.length };
+  }
+
+  // ================= Kurve anzeigen =================
+  const deZahl = (z, n = 1) => z.toFixed(n).replace('.', ',');
+
+  function zeigeKurve() {
+    zeichneVorschau();
+    el.kurveAnleitung.textContent = 'Fertig gelesen. Vergleichen Sie unten. Für eine andere Ableitung einfach ein neues Rechteck ziehen.';
+    const k = kurve;
+    const min = Math.min(...k.mv), max = Math.max(...k.mv);
+    el.kurveWerte.innerHTML = '';
+    [
+      ['Raster', `${deZahl(raster.pxProMm, 2)} px/mm (${raster.quelle})`],
+      ['Länge', `${deZahl(k.dauer)} s`],
+      ['Abtastrate', `${Math.round(k.abtastrate)} Hz`],
+      ['Ausschlag', `${deZahl(min, 2)} bis ${deZahl(max, 2)} mV`],
+      ['Frequenz (grob geschätzt)', k.frequenz ? `ca. ${k.frequenz.proMin}/min` : 'nicht bestimmbar'],
+      ['Kurve gefunden in', `${Math.round(k.abdeckung * 100)} % der Spalten`],
+    ].forEach(([t, v]) => {
+      const s = document.createElement('span');
+      s.className = 'wert';
+      s.innerHTML = `${t}: <b></b>`;
+      s.querySelector('b').textContent = v;
+      el.kurveWerte.appendChild(s);
+    });
+    if (k.abdeckung < 0.75) zeigeKurveFehler('Achtung: In vielen Spalten wurde keine Kurve gefunden. Das Ergebnis ist unsicher.');
+    el.kurveErgebnis.hidden = false;
+    zeichneOverlay();
+    zeichneNeu();
+    setzeWahl('kurve', null);
+    if (letzteMessung && !el.befund.hidden) zeigeBefund(letzteMessung, false); // Abgleich aktualisieren
+  }
+
+  function hidpi(cv, w, h) {
+    const dpr = window.devicePixelRatio || 1;
+    cv.width = Math.round(w * dpr);
+    cv.height = Math.round(h * dpr);
+    const ctx = cv.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return ctx;
+  }
+
+  function zeichneOverlay() {
+    const rand = 12;
+    const sx = Math.max(0, auswahl.x0 - rand), sy = Math.max(0, auswahl.y0 - rand);
+    const sw = Math.min(bildCanvas.width, auswahl.x1 + rand) - sx;
+    const sh = Math.min(bildCanvas.height, auswahl.y1 + rand) - sy;
+    const zoom = Math.max(1, Math.min(3, 1100 / sw));
+    const W = sw * zoom, H = sh * zoom;
+    const cv = el.overlay;
+    const ctx = hidpi(cv, W, H);
+    cv.style.aspectRatio = `${W} / ${H}`;
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(bildCanvas, sx, sy, sw, sh, 0, 0, W, H);
+
+    // große Kästchen
+    const P = raster.pxProMm * 5;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(25,80,200,.45)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([5, 4]);
+    for (let x = raster.offsetX + Math.ceil((sx - raster.offsetX) / P) * P; x < sx + sw; x += P) {
+      ctx.beginPath(); ctx.moveTo((x - sx) * zoom, 0); ctx.lineTo((x - sx) * zoom, H); ctx.stroke();
+    }
+    for (let y = raster.offsetY + Math.ceil((sy - raster.offsetY) / P) * P; y < sy + sh; y += P) {
+      ctx.beginPath(); ctx.moveTo(0, (y - sy) * zoom); ctx.lineTo(W, (y - sy) * zoom); ctx.stroke();
+    }
+    ctx.restore();
+
+    // Nulllinie
+    ctx.save();
+    ctx.strokeStyle = 'rgba(230,81,0,.6)';
+    ctx.setLineDash([2, 4]);
+    ctx.beginPath(); ctx.moveTo(0, (kurve.nulllinie - sy) * zoom); ctx.lineTo(W, (kurve.nulllinie - sy) * zoom); ctx.stroke();
+    ctx.restore();
+
+    // erkannte Kurve
+    ctx.save();
+    ctx.strokeStyle = 'rgba(10,162,192,.75)';
+    ctx.lineWidth = Math.max(2, zoom * 1.4);
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    kurve.ys.forEach((y, i) => {
+      const X = (kurve.x0 + i - sx) * zoom, Y = (y - sy) * zoom;
+      i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y);
+    });
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function zeichneNeu() {
+    const S = 4; // Bildschirm-Pixel pro mm
+    const mv = kurve.mv;
+    const min = Math.min(-1, ...mv), max = Math.max(1, ...mv);
+    const vorlauf = 10; // mm für Eichzacke
+    const breiteMm = vorlauf + kurve.dauer * 25 + 3;
+    const hoeheMm = Math.ceil(((max - min) * 10 + 8) / 5) * 5;
+    const W = breiteMm * S, H = hoeheMm * S;
+    const cv = el.neu;
+    const ctx = hidpi(cv, W, H);
+    cv.style.width = W + 'px';
+    cv.style.height = H + 'px';
+
+    ctx.fillStyle = '#fffafa';
+    ctx.fillRect(0, 0, W, H);
+    for (let mm = 0; mm <= Math.max(breiteMm, hoeheMm); mm++) {
+      const gross = mm % 5 === 0;
+      ctx.strokeStyle = gross ? 'rgba(220,60,60,.55)' : 'rgba(240,150,150,.35)';
+      ctx.lineWidth = gross ? 1 : 0.6;
+      if (mm <= breiteMm) { ctx.beginPath(); ctx.moveTo(mm * S + .5, 0); ctx.lineTo(mm * S + .5, H); ctx.stroke(); }
+      if (mm <= hoeheMm) { ctx.beginPath(); ctx.moveTo(0, mm * S + .5); ctx.lineTo(W, mm * S + .5); ctx.stroke(); }
+    }
+    const null_y = (max * 10 + 4) * S;
+    const Y = (v) => null_y - v * 10 * S;
+
+    // Eichzacke 1 mV
+    ctx.strokeStyle = '#111';
+    ctx.lineWidth = 1.6;
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(1 * S, Y(0)); ctx.lineTo(3 * S, Y(0)); ctx.lineTo(3 * S, Y(1)); ctx.lineTo(8 * S, Y(1)); ctx.lineTo(8 * S, Y(0)); ctx.lineTo(10 * S, Y(0));
+    ctx.stroke();
+
+    // Kurve
+    const proWert = (25 * S) / kurve.abtastrate;
+    ctx.beginPath();
+    mv.forEach((v, i) => { const X = vorlauf * S + i * proWert; i ? ctx.lineTo(X, Y(v)) : ctx.moveTo(X, Y(v)); });
+    ctx.stroke();
+  }
+
+  function zeigeKurveFehler(text) {
+    el.kurveFehler.textContent = text;
+    el.kurveFehler.hidden = !text;
+  }
+
+  el.csv.addEventListener('click', () => {
+    if (!kurve) return;
+    const zeilen = ['zeit_s;spannung_mv'];
+    kurve.mv.forEach((v, i) => zeilen.push(`${(i / kurve.abtastrate).toFixed(4)};${v.toFixed(4)}`));
+    const blob = new Blob([zeilen.join('\n')], { type: 'text/csv' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'ekg_kurve.csv';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+
+  // ================= KI-Befund =================
+  el.analysieren.addEventListener('click', analysieren);
+  el.erneut.addEventListener('click', analysieren);
+
+  async function analysieren() {
+    if (analyseLaeuft || !bildDataUrl) return;
+    analyseLaeuft = true;
+    el.analysieren.disabled = true;
+    el.karteBefund.hidden = false;
+    el.befund.hidden = true;
+    el.befundPruefung.hidden = true;
+    el.befundFehler.hidden = true;
+    el.laden.hidden = false;
+    setzeWahl('befund', null);
+    el.karteBefund.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    const start = Date.now();
+    el.sekunden.textContent = '0';
+    const uhr = setInterval(() => { el.sekunden.textContent = Math.floor((Date.now() - start) / 1000); }, 250);
+
+    try {
+      let befund;
+      if (DEMO) {
+        await new Promise((r) => setTimeout(r, 1200));
+        befund = DEMO_BEFUNDE[demoIndex++ % DEMO_BEFUNDE.length];
+      } else {
+        if (!navigator.onLine) throw new Error('Kein Internet. Bitte Verbindung prüfen und erneut versuchen.');
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 110000);
+        let antwort;
+        try {
+          antwort = await fetch('/api/analyse', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ bild: bildDataUrl }),
+            signal: ctrl.signal,
+          });
+        } catch (e) {
+          throw new Error(e.name === 'AbortError' ? 'Zeitüberschreitung: Die Auswertung hat zu lange gedauert.' : 'Der Server ist nicht erreichbar. Läuft die App noch?');
+        } finally { clearTimeout(t); }
+        const daten = await antwort.json().catch(() => ({}));
+        if (!antwort.ok || !daten.messung) throw new Error(daten.fehler || 'Die Auswertung ist fehlgeschlagen.');
+        befund = daten.messung;
+      }
+      zeigeBefund(befund);
+      schritt(3);
+    } catch (e) {
+      el.befundFehlerText.textContent = e.message;
+      el.befundFehler.hidden = false;
+    } finally {
+      clearInterval(uhr);
+      el.laden.hidden = true;
+      analyseLaeuft = false;
+      el.analysieren.disabled = false;
+    }
+  }
+
+  // =====================================================================
+  // REGELWERK – lokale Einstufung nach spec.md
+  // Die KI liefert nur Messwerte. Hier wird entschieden.
+  // Werte und Texte stammen aus spec.md. Änderungen NUR dort beschließen
+  // und dann hier wortgetreu nachziehen.
+  // =====================================================================
+  const REGEL = {
+    hf_normal: [60, 100],          // spec 5.2
+    hf_rot_unter: 40,              // spec 6.1
+    hf_rot_ueber: 150,             // spec 6.1
+    pq_normal: [120, 200],         // spec 5.2 [Team]
+    qrs_breit_ab: 120,             // spec 5.2
+    qtc_verlaengert_ueber: 460,    // spec 5.2 / 6.2
+    qtc_rot_ab: 500,               // spec 6.1
+    st_hebung_mm: 1.0,             // spec 6.1, alle Ableitungen außer V2–V3
+    st_hebung_v2v3_mm: 1.5,        // spec 6.1 Festlegung (Alter/Geschlecht unbekannt)
+    st_senkung_rot_mm: 1.0,        // spec 6.1 (≥ 6 Ableitungen + Hebung aVR/V1)
+    st_senkung_rot_anzahl: 6,
+    st_senkung_gelb_mm: 0.5,       // spec 6.2
+    t_neg_mm: 1.0,                 // spec 6.2
+    q_v2v3_ms: 20,                 // spec 6.2
+    q_ms: 30, q_tief_mm: 1.0,      // spec 6.2
+    r_v1v2_ms: 40, r_s_min: 1,     // spec 6.2
+    min_auswertbar: 6,             // spec 4: < Hälfte der 12 Ableitungen → GRAU
+  };
+  const LEADS = ['I', 'II', 'III', 'aVR', 'aVL', 'aVF', 'V1', 'V2', 'V3', 'V4', 'V5', 'V6'];
+  // Benachbarte Ableitungen: Gruppen aus spec 5.1 + Brustwand in Reihenfolge (V2–V3, V4–V5)
+  const GRUPPEN = [['II', 'III', 'aVF'], ['I', 'aVL', 'V5', 'V6'], ['V1', 'V2'], ['V3', 'V4']];
+  const NACHBARN = [];
+  GRUPPEN.forEach((g) => g.forEach((a, i) => g.slice(i + 1).forEach((b) => NACHBARN.push([a, b]))));
+  NACHBARN.push(['V2', 'V3'], ['V4', 'V5']);
+  // Infarktlokalisation, spec 7
+  const LOKALISATION = [
+    { leads: ['V1', 'V2'], region: 'septal', gefaess: 'RIVA (LAD)' },
+    { leads: ['V3', 'V4'], region: 'anterior', gefaess: 'RIVA (LAD)' },
+    { leads: ['I', 'aVL', 'V5', 'V6'], region: 'lateral', gefaess: 'RCX oder Diagonalast' },
+    { leads: ['II', 'III', 'aVF'], region: 'inferior', gefaess: 'meist RCA, seltener RCX' },
+  ];
+  const HANDLUNG = { // spec 8
+    ROT: 'Zeitkritischer Befund. Sofortige ärztliche Beurteilung und Vorgehen nach lokalem Protokoll (z. B. Voranmeldung Klinik mit Herzkatheterlabor bei Verdacht auf STEMI).',
+    GELB: 'Auffälliger Befund. Ärztliche Beurteilung im klinischen Zusammenhang, Verlauf kontrollieren (Monitoring, Kontroll-EKG).',
+    GRÜN: 'Keine akut kritischen Zeichen erkennbar. Ein unauffälliges EKG schließt eine akute Erkrankung nicht aus; klinische Beurteilung bleibt entscheidend.',
+    GRAU: 'EKG nicht beurteilbar. Neues Foto aufnehmen (gut beleuchtet, gerade von oben, ganzes EKG im Bild) oder EKG direkt am Gerät beurteilen.',
+  };
+  const RANG = { GRAU: 4, ROT: 3, GELB: 2, GRÜN: 1 };
+
+  const zahl = (x) => (typeof x === 'number' && isFinite(x) ? x : null);
+  const median = (a) => { const s = a.filter((v) => v != null).sort((x, y) => x - y); return s.length ? s[Math.floor(s.length / 2)] : null; };
+
+  function lagetyp(a) { // spec 5.2
+    if (a == null) return null;
+    if (a < -30) return 'überdrehter Linkstyp';
+    if (a <= 30) return 'Linkstyp';
+    if (a <= 60) return 'Indifferenztyp';
+    if (a <= 90) return 'Steiltyp';
+    if (a <= 120) return 'Rechtstyp';
+    return 'überdrehter Rechtstyp';
+  }
+
+  // Ableitungen, die zusammen mit einer Nachbarableitung die Bedingung erfüllen
+  function inNachbarn(abl, bedingung) {
+    const treffer = new Set();
+    for (const [a, b] of NACHBARN) {
+      if (abl[a] && abl[b] && bedingung(abl[a], a) && bedingung(abl[b], b)) { treffer.add(a); treffer.add(b); }
+    }
+    return LEADS.filter((l) => treffer.has(l));
+  }
+
+  function bewerte(m) {
+    const bild = m.bild || {};
+    const rh = m.rhythmus || {};
+    const iv = m.intervalle || {};
+    const abl = {};
+    LEADS.forEach((l) => { const a = m.ableitungen && m.ableitungen[l]; if (a && typeof a === 'object') abl[l] = a; });
+
+    // --- lokal berechnete Werte ---
+    const schlaege = ((m.rhythmusstreifen && m.rhythmusstreifen.schlaege) || []).filter((s) => zahl(s.t_r_s) != null).sort((a, b) => a.t_r_s - b.t_r_s);
+    const rr = schlaege.slice(1).map((s, i) => s.t_r_s - schlaege[i].t_r_s).filter((v) => v > 0.15);
+    const rrMed = median(rr);
+    const hf = rrMed ? Math.round(60 / rrMed) : null;
+    const pq = zahl(iv.pq_ms) ?? median(schlaege.map((s) => zahl(s.pq_ms)));
+    const qrs = zahl(iv.qrs_ms) ?? median(schlaege.map((s) => zahl(s.qrs_ms)));
+    const qt = zahl(iv.qt_ms);
+    const qtc = qt && rrMed ? Math.round(qt / Math.sqrt(rrMed)) : null; // Bazett
+    const achse = zahl(m.achse_grad);
+    const sb = m.schenkelblock || 'unklar';
+    const auswertbar = LEADS.filter((l) => abl[l] && zahl(abl[l].st_mm) != null);
+
+    const treffer = [];
+    const t = (farbe, text, quelle, ableitungen = []) => treffer.push({ farbe, text, quelle, ableitungen });
+    const st = (a) => zahl(a.st_mm);
+    const breit = qrs != null && qrs >= REGEL.qrs_breit_ab;
+
+    // --- GRAU-Gründe (spec 4) ---
+    const grau = [];
+    if (bild.ekg_erkennbar === false) grau.push('Kein EKG im Bild erkennbar');
+    if (bild.qualitaet === 'schlecht') grau.push('Bildqualität schlecht (unscharf, verzerrt oder angeschnitten)');
+    if (bild.ekg_erkennbar !== false && auswertbar.length < REGEL.min_auswertbar) grau.push(`Nur ${auswertbar.length} von 12 Ableitungen auswertbar`);
+
+    // --- ROT (spec 6.1) ---
+    const hebung = inNachbarn(abl, (a, l) => st(a) != null && st(a) >= (l === 'V2' || l === 'V3' ? REGEL.st_hebung_v2v3_mm : REGEL.st_hebung_mm));
+    if (hebung.length) t('ROT', `ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ ${REGEL.st_hebung_mm} mm, in V2–V3 ≥ ${String(REGEL.st_hebung_v2v3_mm).replace(".", ",")} mm)`, 'spec 6.1 STEMI-Kriterien', hebung);
+    const senkungRot = LEADS.filter((l) => abl[l] && st(abl[l]) != null && st(abl[l]) <= -REGEL.st_senkung_rot_mm);
+    const hebAvrV1 = ['aVR', 'V1'].filter((l) => abl[l] && st(abl[l]) != null && st(abl[l]) >= REGEL.st_hebung_mm);
+    if (senkungRot.length >= REGEL.st_senkung_rot_anzahl && hebAvrV1.length) t('ROT', `ST-Senkung ≥ ${REGEL.st_senkung_rot_mm} mm in ${senkungRot.length} Ableitungen + ST-Hebung in ${hebAvrV1.join('/')} (Hinweis auf Hauptstamm-/Mehrgefäßischämie)`, 'spec 6.1 STEMI-Äquivalent', [...senkungRot, ...hebAvrV1]);
+    const mu = m.muster || {};
+    if (mu.st_senkung_v1_v3_mit_hohem_r) t('ROT', 'ST-Senkung V1–V3 mit hohen R-Zacken (Hinweis auf Hinterwandinfarkt)', 'spec 6.1 STEMI-Äquivalent', ['V1', 'V2', 'V3']);
+    if (mu.de_winter) t('ROT', 'De-Winter-Muster', 'spec 6.1 STEMI-Äquivalent', ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']);
+    if (mu.konkordante_st_hebung_bei_lsb && sb === 'LSB') t('ROT', 'Linksschenkelblock mit konkordanter ST-Hebung', 'spec 6.1 STEMI-Äquivalent');
+    if (rh.kammerflimmern) t('ROT', 'Kammerflimmern / Kammerflattern', 'spec 6.1 Rhythmus');
+    if (rh.asystolie) t('ROT', 'Asystolie', 'spec 6.1 Rhythmus');
+    if (rh.torsade) t('ROT', 'Torsade de pointes', 'spec 6.1 Rhythmus');
+    if (breit && hf != null && hf > REGEL.hf_normal[1]) t('ROT', `Breitkomplextachykardie (QRS ${qrs} ms, ${hf}/min) – bis zum Beweis des Gegenteils VT`, 'spec 6.1 Rhythmus');
+    if (rh.av_dissoziation) t('ROT', 'AV-Dissoziation (Hinweis auf AV-Block III°)', 'spec 6.1 Rhythmus');
+    const pOhne = (m.rhythmusstreifen && m.rhythmusstreifen.p_ohne_qrs_s) || [];
+    if (pOhne.length && !rh.pq_zunehmend_bis_ausfall && !rh.av_dissoziation) t('ROT', `P-Wellen ohne folgenden QRS (${pOhne.length}×) bei konstanter PQ-Zeit (Hinweis auf AV-Block II° Mobitz II / 2:1 / höhergradig)`, 'spec 6.1 Rhythmus');
+    if (hf != null && hf < REGEL.hf_rot_unter) t('ROT', `Bradykardie ${hf}/min (< ${REGEL.hf_rot_unter}/min)`, 'spec 6.1 Rhythmus');
+    if (hf != null && hf > REGEL.hf_rot_ueber) t('ROT', `Tachykardie ${hf}/min (> ${REGEL.hf_rot_ueber}/min)`, 'spec 6.1 Rhythmus');
+    const tSpitz = LEADS.filter((l) => abl[l] && abl[l].t_spitz_hoch);
+    if ((tSpitz.length && breit) || mu.sinuswelle) t('ROT', 'Hinweis auf Hyperkaliämie (spitze T-Wellen + breiter QRS oder Sinuswellen-Muster)', 'spec 6.1', tSpitz);
+    if (qtc != null && qtc >= REGEL.qtc_rot_ab) t('ROT', `QTc ${qtc} ms (≥ ${REGEL.qtc_rot_ab} ms)`, 'spec 6.1');
+
+    // --- GELB (spec 6.2) ---
+    if (rh.flimmerwellen) t('GELB', 'Vorhofflimmern', 'spec 6.2');
+    if (rh.flatterwellen) t('GELB', 'Vorhofflattern', 'spec 6.2');
+    if (hf != null && hf >= REGEL.hf_rot_unter && hf < REGEL.hf_normal[0]) t('GELB', `Bradykardie ${hf}/min`, 'spec 6.2');
+    if (hf != null && hf > REGEL.hf_normal[1] && hf <= REGEL.hf_rot_ueber && !breit) t('GELB', `Tachykardie ${hf}/min`, 'spec 6.2');
+    if (pq != null && pq > REGEL.pq_normal[1]) t('GELB', `PQ ${pq} ms (> ${REGEL.pq_normal[1]} ms, AV-Block I°)`, 'spec 6.2');
+    if (rh.pq_zunehmend_bis_ausfall) t('GELB', 'PQ zunehmend bis zum Ausfall (AV-Block II° Mobitz I / Wenckebach)', 'spec 6.2');
+    if (sb === 'RSB' || sb === 'LSB') t('GELB', sb === 'RSB' ? 'Rechtsschenkelblock' : 'Linksschenkelblock', 'spec 6.2');
+    if (rh.delta_welle && pq != null && pq < REGEL.pq_normal[0]) t('GELB', `Präexzitation (PQ ${pq} ms mit Delta-Welle)`, 'spec 6.2');
+    const qPath = inNachbarn(abl, (a, l) => {
+      if (a.qs) return true;
+      const q = zahl(a.q_ms), tief = zahl(a.q_tief_mm);
+      if (q == null) return false;
+      return l === 'V2' || l === 'V3' ? q > REGEL.q_v2v3_ms : q >= REGEL.q_ms && tief != null && tief >= REGEL.q_tief_mm;
+    });
+    if (qPath.length) t('GELB', 'Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)', 'spec 6.2', qPath);
+    if (sb !== 'RSB' && sb !== 'LSB') {
+      const rHinten = ['V1', 'V2'].filter((l) => abl[l] && zahl(abl[l].r_ms) >= REGEL.r_v1v2_ms && zahl(abl[l].r_s) >= REGEL.r_s_min && !(zahl(abl[l].t_neg_mm) > 0));
+      if (rHinten.length) t('GELB', `R ≥ ${REGEL.r_v1v2_ms} ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)`, 'spec 6.2', rHinten);
+    }
+    const senkung = inNachbarn(abl, (a) => st(a) != null && st(a) <= -REGEL.st_senkung_gelb_mm);
+    if (senkung.length) t('GELB', `ST-Senkung ≥ ${String(REGEL.st_senkung_gelb_mm).replace(".", ",")} mm in ≥ 2 benachbarten Ableitungen`, 'spec 6.2', senkung);
+    const tneg = inNachbarn(abl, (a) => zahl(a.t_neg_mm) >= REGEL.t_neg_mm && a.r_dominant !== false);
+    if (tneg.length) t('GELB', `T-Negativierung ≥ ${REGEL.t_neg_mm} mm in ≥ 2 benachbarten Ableitungen`, 'spec 6.2', tneg);
+    if (qtc != null && qtc > REGEL.qtc_verlaengert_ueber && qtc < REGEL.qtc_rot_ab) t('GELB', `QTc ${qtc} ms verlängert`, 'spec 6.2');
+    if (zahl(rh.extrasystolen_anzahl) >= 3) t('GELB', `${rh.extrasystolen_anzahl} Extrasystolen im Streifen`, 'spec 6.2');
+    const lt = lagetyp(achse);
+    if (lt && lt.startsWith('überdreht')) t('GELB', lt, 'spec 6.2');
+    if (mu.linksherzhypertrophie) t('GELB', 'Zeichen der Linksherzhypertrophie', 'spec 6.2');
+
+    // --- Entscheidung ---
+    let ampel = 'GRÜN';
+    for (const x of treffer) if (RANG[x.farbe] > RANG[ampel]) ampel = x.farbe;
+    const hinweise = [];
+    if (grau.length) {
+      if (ampel === 'ROT') hinweise.push('Bild eingeschränkt beurteilbar, kritischer Befund aber sichtbar – daher nicht GRAU (spec 4).');
+      else ampel = 'GRAU';
+    }
+    // Sichere Seite (spec 3)
+    if (ampel === 'GRÜN' && bild.qualitaet === 'maessig') { ampel = 'GELB'; t('GELB', 'Bildqualität nur mäßig – im Zweifel höhere Stufe', 'spec 3'); }
+    if (ampel === 'GRÜN' && hf == null) { ampel = 'GELB'; t('GELB', 'Frequenz nicht bestimmbar – im Zweifel höhere Stufe', 'spec 3'); }
+
+    // Lokalisation (spec 7) nur bei ST-Hebung oder Q-Zacken
+    const lokal = [];
+    const betroffen = new Set([...hebung, ...qPath]);
+    LOKALISATION.forEach((z) => { const n = z.leads.filter((l) => betroffen.has(l)); if (n.length >= 2) lokal.push({ ...z, betroffen: n }); });
+
+    treffer.sort((a, b) => RANG[b.farbe] - RANG[a.farbe]);
+    return {
+      ampel, treffer, grau, hinweise, lokal, abl, schlaege, rr,
+      werte: { hf, rrMed, pq, qrs, qt, qtc, achse, lagetyp: lt, schenkelblock: sb, auswertbar: auswertbar.length },
+      markiert: new Set(treffer.flatMap((x) => x.ableitungen)),
+    };
+  }
+
+  // =====================================================================
+  // Anzeige
+  // =====================================================================
+  const AMPEL = {
+    ROT: { zeichen: '!', text: 'zeitkritisch' },
+    GELB: { zeichen: '▲', text: 'auffällig' },
+    GRÜN: { zeichen: '✓', text: 'keine akut kritischen Zeichen' },
+    GRAU: { zeichen: '?', text: 'nicht beurteilbar' },
+  };
+  const FARBE = { ROT: 'var(--rot)', GELB: 'var(--gelb)', GRÜN: 'var(--gruen)', GRAU: 'var(--grau)' };
+
+  function txt(tag, text, klasse) {
+    const e = document.createElement(tag);
+    if (klasse) e.className = klasse;
+    e.textContent = text == null ? '' : String(text);
+    return e;
+  }
+  const block = (titel) => { const b = txt('div', '', 'block'); b.appendChild(txt('h3', titel)); return b; };
+  const einh = (v, e) => (v == null ? '—' : `${String(v).replace('.', ',')} ${e}`);
+  let letzteMessung = null;
+
+  function zeigeBefund(m, scrollen = true) {
+    letzteMessung = m;
+    const e = bewerte(m);
+    const box = el.befund;
+    box.innerHTML = '';
+    if (m._demo) box.appendChild(txt('span', 'DEMO – erfundene Beispiel-Messwerte, keine echte Auswertung', 'demo-marke'));
+
+    // Ampel
+    const amp = document.createElement('div');
+    amp.className = 'ampel ' + e.ampel;
+    amp.setAttribute('role', 'status');
+    amp.innerHTML = '<div class="zeichen" aria-hidden="true"></div><div><div class="farbe"></div><div class="bedeutung"></div></div>';
+    amp.querySelector('.zeichen').textContent = AMPEL[e.ampel].zeichen;
+    amp.querySelector('.farbe').textContent = e.ampel;
+    amp.querySelector('.bedeutung').textContent = AMPEL[e.ampel].text + ' · lokal entschieden nach spec.md';
+    box.appendChild(amp);
+
+    // Hauptbefund = wichtigste Regel
+    const haupt = e.ampel === 'GRAU' ? 'Nicht beurteilbar: ' + e.grau.join('; ')
+      : e.treffer.length ? e.treffer.filter((x) => x.farbe === e.ampel).map((x) => x.text).join(' · ')
+      : 'Keine Regel aus spec.md ausgelöst';
+    box.appendChild(txt('p', haupt, 'hauptbefund'));
+    box.appendChild(txt('div', `KI-Messung: Bildqualität ${String(m.bild?.qualitaet ?? '—').replace('maessig', 'mäßig')} · ${e.werte.auswertbar} von 12 Ableitungen auswertbar`, 'konfidenz'));
+
+    const bh = block('Handlungshinweis');
+    bh.appendChild(txt('div', HANDLUNG[e.ampel], 'handlung'));
+    box.appendChild(bh);
+
+    // Begründung
+    const bw = block('Warum diese Farbe? – ausgelöste Regeln');
+    if (!e.treffer.length && !e.grau.length) bw.appendChild(txt('p', 'Keine ROT- oder GELB-Regel erfüllt → GRÜN (spec 6.3).', 'leise'));
+    const ul = document.createElement('ul');
+    ul.className = 'regeln';
+    e.grau.forEach((g) => { const li = document.createElement('li'); li.innerHTML = '<span class="pille" style="background:var(--grau)">GRAU</span>'; li.appendChild(txt('span', g + ' ')); li.appendChild(txt('span', 'spec 4', 'quelle')); ul.appendChild(li); });
+    e.treffer.forEach((x) => {
+      const li = document.createElement('li');
+      const p = txt('span', x.farbe, 'pille'); p.style.background = FARBE[x.farbe]; if (x.farbe === 'GELB') p.style.color = '#2b2100';
+      li.appendChild(p);
+      li.appendChild(txt('span', x.text + ' '));
+      x.ableitungen.forEach((a) => li.appendChild(txt('span', a, 'ableitung')));
+      li.appendChild(txt('span', x.quelle, 'quelle'));
+      ul.appendChild(li);
+    });
+    e.hinweise.forEach((h) => ul.appendChild(txt('li', h)));
+    bw.appendChild(ul);
+    box.appendChild(bw);
+
+    if (e.lokal.length) {
+      const bl = block('Lokalisation (spec 7)');
+      const u = document.createElement('ul');
+      e.lokal.forEach((z) => u.appendChild(txt('li', `${z.region} (${z.betroffen.join(', ')}) – wahrscheinliches Gefäß: ${z.gefaess}`)));
+      bl.appendChild(u);
+      box.appendChild(bl);
+    }
+
+    // Zeitstrahl
+    const bz = block(`Zeitstrahl – Rhythmusstreifen ${m.rhythmusstreifen?.ableitung || ''} (von der KI gemessen, lokal rekonstruiert)`);
+    const zw = txt('div', '', 'leinwand');
+    const zc = document.createElement('canvas');
+    zw.appendChild(zc);
+    bz.appendChild(zw);
+    bz.appendChild(txt('p', 'Senkrechte Striche = R-Zacken, Punkte = P-Wellen (orange = P ohne QRS), Zahlen = RR-Abstand in ms.', 'leise'));
+    const pl = plausibel(e);
+    if (pl) bz.appendChild(txt('div', pl.text, 'meldung ' + (pl.ok ? 'info' : 'fehler')));
+    box.appendChild(bz);
+
+    // Parameter
+    const bp = block('Parameter (aus KI-Messwerten lokal berechnet)');
+    const tab = document.createElement('table');
+    tab.className = 'param';
+    const w = e.werte;
+    const rhText = m.rhythmus ? [m.rhythmus.regelmaessig === false ? 'unregelmäßig' : m.rhythmus.regelmaessig ? 'regelmäßig' : null,
+      m.rhythmus.p_vor_jedem_qrs ? 'P vor jedem QRS' : m.rhythmus.p_vor_jedem_qrs === false ? 'nicht vor jedem QRS eine P-Welle' : null].filter(Boolean).join(', ') : '—';
+    [['Rhythmus', rhText || '—'], ['Frequenz', w.hf == null ? '—' : `${w.hf}/min (aus ${e.schlaege.length} Schlägen)`], ['Lagetyp', w.lagetyp ? `${w.lagetyp} (${w.achse}°)` : '—'],
+      ['PQ-Zeit', einh(w.pq, 'ms')], ['QRS-Breite', einh(w.qrs, 'ms')], ['QT / QTc (Bazett)', w.qt == null ? '—' : `${w.qt} ms / ${w.qtc ?? '—'} ms`], ['Schenkelblock', w.schenkelblock]]
+      .forEach(([k, v]) => { const tr = document.createElement('tr'); tr.appendChild(txt('th', k)); tr.appendChild(txt('td', v)); tab.appendChild(tr); });
+    bp.appendChild(tab);
+    box.appendChild(bp);
+
+    // Ableitungstabelle
+    const ba = block('Messwerte je Ableitung (KI) – markiert = Regel ausgelöst');
+    const scroll = txt('div', '', 'tabelle-scroll');
+    const lt = document.createElement('table');
+    lt.className = 'param ableitungen';
+    lt.innerHTML = '<thead><tr><th>Abl.</th><th>ST (mm)</th><th>T neg. (mm)</th><th>Q (ms / mm)</th><th>Sonst</th></tr></thead>';
+    const tb = document.createElement('tbody');
+    LEADS.forEach((l) => {
+      const a = e.abl[l];
+      const tr = document.createElement('tr');
+      if (e.markiert.has(l)) tr.className = 'markiert';
+      tr.appendChild(txt('th', l));
+      if (!a) { const td = txt('td', 'nicht auswertbar'); td.colSpan = 4; tr.appendChild(td); }
+      else {
+        const s = zahl(a.st_mm);
+        tr.appendChild(txt('td', s == null ? '—' : (s > 0 ? '+' : '') + String(s).replace('.', ',')));
+        tr.appendChild(txt('td', zahl(a.t_neg_mm) ? String(a.t_neg_mm).replace('.', ',') : '–'));
+        tr.appendChild(txt('td', a.qs ? 'QS' : zahl(a.q_ms) ? `${a.q_ms} / ${String(a.q_tief_mm ?? '—').replace('.', ',')}` : '–'));
+        tr.appendChild(txt('td', [a.t_spitz_hoch ? 'T spitz' : '', zahl(a.r_ms) != null ? `R ${a.r_ms} ms, R/S ${String(a.r_s ?? '—').replace('.', ',')}` : ''].filter(Boolean).join(' · ') || ''));
+      }
+      tb.appendChild(tr);
+    });
+    lt.appendChild(tb);
+    scroll.appendChild(lt);
+    ba.appendChild(scroll);
+    box.appendChild(ba);
+
+    const uns = [...(m.bild?.probleme || []), ...(m.unsicherheiten || [])].filter(Boolean);
+    if (uns.length) {
+      const bu = block('Unsicherheiten der Messung (KI)');
+      const u = document.createElement('ul');
+      uns.forEach((x) => u.appendChild(txt('li', x)));
+      bu.appendChild(u);
+      box.appendChild(bu);
+    }
+
+    box.hidden = false;
+    el.befundPruefung.hidden = false;
+    zeichneZeitstrahl(zc, m, e);
+    if (scrollen) el.karteBefund.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // Abgleich: KI-Frequenz gegen lokal gemessene Kurve (Schritt 2)
+  function plausibel(e) {
+    if (!kurve || !kurve.frequenz || e.werte.hf == null) {
+      return { ok: true, text: 'Tipp: In Schritt 2 eine Ableitung markieren – dann wird die KI-Frequenz mit der lokal gemessenen Kurve abgeglichen.' };
+    }
+    const lokal = kurve.frequenz.proMin, ki = e.werte.hf;
+    const abw = Math.abs(lokal - ki) / lokal;
+    return abw <= 0.15
+      ? { ok: true, text: `Abgleich: KI ${ki}/min ↔ lokal gemessen ${lokal}/min – passt.` }
+      : { ok: false, text: `Abgleich: KI ${ki}/min ↔ lokal gemessen ${lokal}/min – weicht um ${Math.round(abw * 100)} % ab. KI-Messung kritisch prüfen.` };
+  }
+
+  function zeichneZeitstrahl(cv, m, e) {
+    const s = e.schlaege;
+    const pOhne = ((m.rhythmusstreifen && m.rhythmusstreifen.p_ohne_qrs_s) || []).filter((x) => zahl(x) != null);
+    const dauer = Math.max(zahl(m.rhythmusstreifen?.dauer_s) || 0, ...s.map((x) => x.t_r_s + 0.3), ...pOhne.map((x) => x + 0.3), 1);
+    const W = Math.max(320, cv.parentElement.clientWidth - 2), H = 120;
+    const ctx = hidpi(cv, W, H);
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    const X = (t) => 12 + (t / dauer) * (W - 24);
+    ctx.fillStyle = '#fffafa'; ctx.fillRect(0, 0, W, H);
+    // Sekundenraster
+    ctx.font = '11px system-ui, sans-serif';
+    for (let sek = 0; sek <= dauer; sek += 1) {
+      ctx.strokeStyle = 'rgba(220,60,60,.25)'; ctx.beginPath(); ctx.moveTo(X(sek), 10); ctx.lineTo(X(sek), H - 18); ctx.stroke();
+      ctx.fillStyle = '#666'; ctx.fillText(sek + ' s', X(sek) - 6, H - 4);
+    }
+    const yBasis = 78;
+    ctx.strokeStyle = '#999'; ctx.beginPath(); ctx.moveTo(X(0), yBasis); ctx.lineTo(X(dauer), yBasis); ctx.stroke();
+    if (!s.length) { ctx.fillStyle = '#666'; ctx.fillText('Keine Schläge gemessen', 20, 40); return; }
+    s.forEach((b, i) => {
+      const breitQ = zahl(b.qrs_ms) != null && b.qrs_ms >= REGEL.qrs_breit_ab;
+      ctx.strokeStyle = breitQ ? '#c62828' : '#111'; ctx.lineWidth = breitQ ? 4 : 2.5;
+      ctx.beginPath(); ctx.moveTo(X(b.t_r_s), yBasis); ctx.lineTo(X(b.t_r_s), 28); ctx.stroke();
+      if (b.p_welle) {
+        const tp = b.t_r_s - (zahl(b.pq_ms) || 160) / 1000;
+        ctx.fillStyle = '#0b5f73'; ctx.beginPath(); ctx.arc(X(tp), yBasis - 8, 4, 0, Math.PI * 2); ctx.fill();
+      }
+      if (i) {
+        const rr = Math.round((b.t_r_s - s[i - 1].t_r_s) * 1000);
+        ctx.fillStyle = '#333'; ctx.textAlign = 'center';
+        ctx.fillText(rr, (X(b.t_r_s) + X(s[i - 1].t_r_s)) / 2, 20);
+        ctx.textAlign = 'start';
+      }
+    });
+    ctx.lineWidth = 1;
+    pOhne.forEach((tp) => { ctx.fillStyle = '#e65100'; ctx.beginPath(); ctx.arc(X(tp), yBasis - 8, 5, 0, Math.PI * 2); ctx.fill(); });
+  }
+
+  // ================= Bewertung & Zähler =================
+  function setzeWahl(art, wert) {
+    fall[art] = wert;
+    const [ja, nein] = art === 'kurve' ? [el.kurveOk, el.kurveFalsch] : [el.befundOk, el.befundFalsch];
+    ja.classList.toggle('gewaehlt', wert === 'ok');
+    nein.classList.toggle('gewaehlt', wert === 'falsch');
+    ja.setAttribute('aria-pressed', wert === 'ok');
+    nein.setAttribute('aria-pressed', wert === 'falsch');
+    zeigeStatistik();
+  }
+  el.kurveOk.addEventListener('click', () => setzeWahl('kurve', 'ok'));
+  el.kurveFalsch.addEventListener('click', () => setzeWahl('kurve', 'falsch'));
+  el.befundOk.addEventListener('click', () => setzeWahl('befund', 'ok'));
+  el.befundFalsch.addEventListener('click', () => setzeWahl('befund', 'falsch'));
+
+  function kategorie() {
+    if (fall.kurve === 'falsch') return 'scan';
+    if (!fall.befund) return null;
+    if (!fall.kurve) return 'ungeprueft';
+    return fall.befund === 'ok' ? 'ok' : 'ki';
+  }
+  function archiviereFall() {
+    const k = kategorie();
+    if (k) archiv[k]++;
+    fall.kurve = fall.befund = null;
+  }
+  function neuerFall() {
+    archiviereFall();
+    auswahl = null; kurve = null; letzteMessung = null;
+    el.kurveErgebnis.hidden = true;
+    el.karteBefund.hidden = true;
+    el.kurveAnleitung.innerHTML = 'Ziehen Sie oben im Bild ein Rechteck um <u>eine</u> Ableitung, z.&nbsp;B. den Rhythmusstreifen II ganz unten.';
+    el.rasterAuto.hidden = true;
+    zeigeKurveFehler('');
+    setzeWahl('kurve', null);
+    setzeWahl('befund', null);
+  }
+  function zeigeStatistik() {
+    const z = { ...archiv };
+    const k = kategorie();
+    if (k) z[k]++;
+    const gesamt = z.ok + z.scan + z.ki + z.ungeprueft;
+    if (!gesamt) { el.statSatz.textContent = 'Noch kein Fall geprüft.'; return; }
+    let s = `${gesamt} geprüft: ${z.scan} Scanfehler, ${z.ki} KI-Fehler, ${z.ok} ok`;
+    if (z.ungeprueft) s += `, ${z.ungeprueft} ohne Kurvenprüfung`;
+    el.statSatz.textContent = s;
+  }
+  el.statReset.addEventListener('click', () => {
+    archiv.ok = archiv.scan = archiv.ki = archiv.ungeprueft = 0;
+    setzeWahl('kurve', null);
+    setzeWahl('befund', null);
+  });
+
+  window.addEventListener('resize', () => { if (kurve) zeichneOverlay(); });
+
+  // ================= Demo-Messwerte (erfunden, nur für die Vorführung) =================
+  const demoAbl = (ueber = {}) => {
+    const o = {};
+    LEADS.forEach((l) => { o[l] = { st_mm: 0, t_neg_mm: l === 'aVR' ? 2 : 0, q_ms: 0, q_tief_mm: 0, qs: false, r_dominant: l !== 'aVR' && l !== 'V1', t_spitz_hoch: false }; });
+    o.V1.r_ms = 20; o.V1.r_s = 0.2; o.V2.r_ms = 25; o.V2.r_s = 0.4;
+    Object.entries(ueber).forEach(([l, v]) => { o[l] = v === null ? null : { ...o[l], ...v }; });
+    return o;
+  };
+  const demoSchlaege = (rr, n, pq = 160, qrs = 90) => Array.from({ length: n }, (_, i) => ({ t_r_s: +(0.4 + i * rr).toFixed(2), p_welle: true, pq_ms: pq, qrs_ms: qrs }));
+  const demoRhythmus = { regelmaessig: true, p_vor_jedem_qrs: true, pq_zunehmend_bis_ausfall: false, av_dissoziation: false, flimmerwellen: false, flatterwellen: false, kammerflimmern: false, asystolie: false, torsade: false, delta_welle: false, extrasystolen_anzahl: 0, qrs_form_wechselnd: false };
+  const DEMO_BEFUNDE = [
+    {
+      _demo: true,
+      bild: { ekg_erkennbar: true, qualitaet: 'gut', papiervorschub_mm_s: 25, verstaerkung_mm_mv: 10, probleme: [] },
+      rhythmusstreifen: { ableitung: 'II', dauer_s: 10, schlaege: demoSchlaege(0.83, 12), p_ohne_qrs_s: [] },
+      rhythmus: demoRhythmus, intervalle: { pq_ms: 160, qrs_ms: 90, qt_ms: 380 }, achse_grad: 45, schenkelblock: 'keiner',
+      ableitungen: demoAbl(), muster: {}, unsicherheiten: ['Demo-Daten'],
+    },
+    {
+      _demo: true,
+      bild: { ekg_erkennbar: true, qualitaet: 'gut', papiervorschub_mm_s: 25, verstaerkung_mm_mv: 10, probleme: [] },
+      rhythmusstreifen: { ableitung: 'II', dauer_s: 10, schlaege: demoSchlaege(0.63, 15, 170, 100), p_ohne_qrs_s: [] },
+      rhythmus: demoRhythmus, intervalle: { pq_ms: 170, qrs_ms: 100, qt_ms: 350 }, achse_grad: 10, schenkelblock: 'keiner',
+      ableitungen: demoAbl({ V2: { st_mm: 3 }, V3: { st_mm: 3.5 }, V4: { st_mm: 2.5 }, II: { st_mm: -1 }, III: { st_mm: -1.5 }, aVF: { st_mm: -1 } }),
+      muster: {}, unsicherheiten: ['Demo-Daten'],
+    },
+    {
+      _demo: true,
+      bild: { ekg_erkennbar: true, qualitaet: 'schlecht', papiervorschub_mm_s: 25, verstaerkung_mm_mv: 10, probleme: ['Bild unscharf', 'Ableitungen V3–V6 abgeschnitten'] },
+      rhythmusstreifen: { ableitung: 'II', dauer_s: 10, schlaege: [], p_ohne_qrs_s: [] },
+      rhythmus: {}, intervalle: {}, achse_grad: null, schenkelblock: 'unklar',
+      ableitungen: demoAbl({ III: null, aVR: null, aVL: null, V3: null, V4: null, V5: null, V6: null, V1: null }),
+      muster: {}, unsicherheiten: ['Demo-Daten'],
+    },
+  ];
+})();
+</script>
+</body>
+</html>
