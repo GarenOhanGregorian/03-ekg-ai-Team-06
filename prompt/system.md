@@ -14,7 +14,8 @@ Dies ist ein Prototyp mit Testdaten.
 4. Nenne alles, was die Messung unsicher macht, in `unsicherheiten`.
 
 ## Ablesen
-- Standard: 25 mm/s und 10 mm/mV, außer im Bild steht etwas anderes. Eichzacke prüfen und die tatsächlichen Werte angeben.
+- Standard: 25 mm/s und 10 mm/mV, außer im Bild steht etwas anderes. Eichzacke prüfen und die tatsächlichen Werte in `papiervorschub_mm_s` und `verstaerkung_mm_mv` angeben.
+- Alle **mm-Angaben** (ST, T-Negativierung, Q-Tiefe) so, wie sie auf dem Papier abgebildet sind (die App rechnet bei anderer Verstärkung selbst um). Alle **ms- und Sekunden-Angaben** sind echte Zeiten, also bei 50 mm/s entsprechend umgerechnet.
 - 1 mm = 40 ms (bei 25 mm/s) und 0,1 mV (bei 10 mm/mV).
 - **ST-Abweichung** am J-Punkt messen, bezogen auf die PQ-Strecke als Nulllinie, in mm: positiv = Hebung, negativ = Senkung.
 - **T-Negativierung**: Tiefe der negativen T-Welle in mm (0, wenn T positiv oder flach).

@@ -178,10 +178,13 @@ function nachmessAnweisung(fehlend) {
   const f = fehlend && typeof fehlend === 'object' ? fehlend : {};
   const abl = Array.isArray(f.ableitungen) ? f.ableitungen.filter((l) => LEADS.includes(l)) : [];
   const iv = Array.isArray(f.intervalle) ? f.intervalle.filter((k) => INTERVALLE.includes(k)) : [];
+  // Kontroll-Ableitung (bereits gemessen) wird mitgemessen, damit der Browser prüfen kann, ob es dasselbe EKG ist
+  const anker = LEADS.includes(f.anker) && !abl.includes(f.anker) ? f.anker : null;
+  if (anker) abl.push(anker);
   const teile = [];
   const format = {};
   if (abl.length) {
-    teile.push(`- Ableitungen ${abl.join(', ')}: je Ableitung st_mm, t_neg_mm, q_ms, q_tief_mm, qs, r_dominant, t_spitz_hoch` + (abl.some((l) => l === 'V1' || l === 'V2') ? ' (bei V1/V2 zusätzlich r_ms und r_s)' : ''));
+    teile.push(`- Ableitungen ${abl.join(', ')}${anker ? ` (${anker} dient zur Kontrolle)` : ''}: je Ableitung st_mm, t_neg_mm, q_ms, q_tief_mm, qs, r_dominant, t_spitz_hoch` + (abl.some((l) => l === 'V1' || l === 'V2') ? ' (bei V1/V2 zusätzlich r_ms und r_s)' : ''));
     format.ableitungen = Object.fromEntries(abl.map((l) => [l, ABL]));
   }
   if (iv.length) {

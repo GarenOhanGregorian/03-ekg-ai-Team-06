@@ -348,6 +348,10 @@
         </select>
       </label>
       <button class="knopf klein" id="rasterAuto" hidden>Raster wieder automatisch</button>
+      <label class="anzahl">Papier:
+        <select id="vorschub"><option value="25">25 mm/s</option><option value="50">50 mm/s</option></select>
+        <select id="verstaerkung"><option value="10">10 mm/mV</option><option value="5">5 mm/mV</option><option value="20">20 mm/mV</option></select>
+      </label>
     </div>
     <div id="kurveFehler" class="meldung fehler" role="alert" hidden></div>
 
@@ -1007,8 +1011,10 @@
     luekenFuellen(ys);
 
     const pxMm = raster.pxProMm;
-    const abtastrate = pxMm * 25;                               // Spalten pro Sekunde
-    const mv = ys.map((y) => (nulllinie - y) / (pxMm * 10));     // 10 mm = 1 mV
+    const vorschub = Number($('vorschub').value) || 25;          // mm/s (Standard 25)
+    const verst = Number($('verstaerkung').value) || 10;         // mm/mV (Standard 10)
+    const abtastrate = pxMm * vorschub;                          // Spalten pro Sekunde
+    const mv = ys.map((y) => (nulllinie - y) / (pxMm * verst));
     const dauer = breite / abtastrate;
 
     kurve = { x0, ys, nulllinie, mv, abtastrate, dauer, abdeckung, frequenz: schaetzeFrequenz(mv, abtastrate) };
@@ -1059,6 +1065,7 @@
     el.kurveWerte.innerHTML = '';
     [
       ['Raster', `${deZahl(raster.pxProMm, 2)} px/mm (${raster.quelle})`],
+      ['Papier', `${$('vorschub').value} mm/s · ${$('verstaerkung').value} mm/mV`],
       ['Länge', `${deZahl(k.dauer)} s`],
       ['Abtastrate', `${Math.round(k.abtastrate)} Hz`],
       ['Ausschlag', `${deZahl(min, 2)} bis ${deZahl(max, 2)} mV`],
@@ -1076,7 +1083,7 @@
     zeichneOverlay();
     zeichneNeu();
     setzeWahl('kurve', null);
-    if (letzteMessung && !el.befund.hidden) zeigeBefund(letzteMessung, false); // Abgleich aktualisieren
+    if (letzteMessung && !el.befund.hidden && !papierSync) zeigeBefund(letzteMessung, false); // Abgleich aktualisieren
   }
 
   function hidpi(cv, w, h) {
@@ -1451,8 +1458,121 @@
   const einh = (v, e) => (v == null ? '—' : `${String(v).replace('.', ',')} ${e}`);
   let letzteMessung = null;
 
-  function zeigeBefund(m, scrollen = true) {
-    letzteMessung = m;
+  // =====================================================================
+  // PLAUSIBILITÄTSPRÜFUNG der KI-Messwerte (technisch, spec.md Abschnitt 9)
+  // Unmögliche Werte → null (= „nicht erkannt“, Detailfoto möglich).
+  // Widersprüche → die ernstere Deutung bleibt stehen, es wird gewarnt.
+  // mm-Werte werden auf 10 mm/mV umgerechnet, wenn die KI eine andere Verstärkung meldet.
+  // =====================================================================
+  const PLAUSI = {
+    pq_ms: [60, 400], qrs_ms: [40, 250], qt_ms: [200, 700], achse_grad: [-180, 180],
+    st_mm: [-10, 10], t_neg_mm: [0, 15], q_ms: [0, 120], q_tief_mm: [0, 25], r_ms: [0, 120], r_s: [0, 30],
+    hf: [20, 300], rr_min_s: 0.2,
+    vorschub: [25, 50], verstaerkung: [5, 10, 20],
+    qrs_abweichung_ms: 40, // Intervall vs. Median der Einzelschläge
+  };
+
+  function plausibilisiere(roh) {
+    const m = JSON.parse(JSON.stringify(roh || {}));
+    const hinweise = [];
+    const imBereich = (v, [lo, hi]) => v == null || (v >= lo && v <= hi);
+    const pruefeZahl = (obj, key, bereich, name) => {
+      if (!obj || obj[key] == null) return true;
+      const v = zahl(obj[key]);
+      if (v == null || !imBereich(v, bereich)) {
+        hinweise.push(`${name}: Wert „${obj[key]}“ ist unplausibel und wurde verworfen`);
+        obj[key] = null;
+        return false;
+      }
+      return true;
+    };
+
+    // Papiervorschub / Verstärkung
+    m.bild = m.bild || {};
+    const vor = zahl(m.bild.papiervorschub_mm_s), verst = zahl(m.bild.verstaerkung_mm_mv);
+    if (vor != null && !PLAUSI.vorschub.includes(vor)) { hinweise.push(`Papiervorschub ${vor} mm/s ist unüblich – Zeitwerte kritisch prüfen`); }
+    else if (vor === 50) hinweise.push('Papiervorschub 50 mm/s (nicht Standard) – die lokale Kurve rechnet damit');
+    let faktor = 1;
+    if (verst != null && PLAUSI.verstaerkung.includes(verst) && verst !== 10) {
+      faktor = 10 / verst;
+      hinweise.push(`Verstärkung ${verst} mm/mV (nicht Standard) – alle mm-Werte wurden auf 10 mm/mV umgerechnet (× ${String(faktor).replace('.', ',')})`);
+    } else if (verst != null && !PLAUSI.verstaerkung.includes(verst)) {
+      hinweise.push(`Verstärkung ${verst} mm/mV ist unüblich – mm-Werte kritisch prüfen`);
+    }
+
+    // Intervalle, Achse
+    m.intervalle = m.intervalle || {};
+    pruefeZahl(m.intervalle, 'pq_ms', PLAUSI.pq_ms, 'PQ');
+    pruefeZahl(m.intervalle, 'qrs_ms', PLAUSI.qrs_ms, 'QRS');
+    pruefeZahl(m.intervalle, 'qt_ms', PLAUSI.qt_ms, 'QT');
+    pruefeZahl(m, 'achse_grad', PLAUSI.achse_grad, 'Achse');
+
+    // Ableitungen
+    m.ableitungen = m.ableitungen || {};
+    LEADS.forEach((l) => {
+      const a = m.ableitungen[l];
+      if (!a || typeof a !== 'object') return;
+      ['st_mm', 'q_tief_mm'].forEach((k) => { if (zahl(a[k]) != null) a[k] = Math.round(a[k] * faktor * 10) / 10; });
+      if (zahl(a.t_neg_mm) != null) a.t_neg_mm = Math.round(Math.abs(a.t_neg_mm) * faktor * 10) / 10;
+      let ok = true;
+      [['st_mm', 'ST'], ['t_neg_mm', 'T-Negativierung'], ['q_ms', 'Q-Dauer'], ['q_tief_mm', 'Q-Tiefe'], ['r_ms', 'R-Dauer'], ['r_s', 'R/S']]
+        .forEach(([k, n]) => { ok = pruefeZahl(a, k, PLAUSI[k], `${l} ${n}`) && ok; });
+      if (!ok) a._unplausibel = true;
+    });
+
+    // Zeitstrahl
+    const rs = m.rhythmusstreifen = m.rhythmusstreifen || {};
+    const dauer = zahl(rs.dauer_s);
+    let s = (Array.isArray(rs.schlaege) ? rs.schlaege : []).filter((b) => b && zahl(b.t_r_s) != null);
+    const vorher = s.length;
+    s = s.filter((b) => b.t_r_s >= 0 && (dauer == null || b.t_r_s <= dauer + 0.5)).sort((a, b) => a.t_r_s - b.t_r_s);
+    s = s.filter((b, i) => i === 0 || b.t_r_s - s[i - 1].t_r_s >= PLAUSI.rr_min_s);
+    if (s.length !== vorher) hinweise.push(`Zeitstrahl: ${vorher - s.length} Schlag/Schläge außerhalb des Streifens oder doppelt – entfernt`);
+    s.forEach((b) => {
+      if (zahl(b.pq_ms) != null && !imBereich(b.pq_ms, PLAUSI.pq_ms)) b.pq_ms = null;
+      if (zahl(b.qrs_ms) != null && !imBereich(b.qrs_ms, PLAUSI.qrs_ms)) b.qrs_ms = null;
+    });
+    const rr = s.slice(1).map((b, i) => b.t_r_s - s[i].t_r_s);
+    const rrMed = median(rr);
+    if (rrMed && !imBereich(60 / rrMed, PLAUSI.hf)) {
+      hinweise.push(`Zeitstrahl ergibt ${Math.round(60 / rrMed)}/min – unplausibel, Zeitstrahl verworfen`);
+      s = [];
+    }
+    rs.schlaege = s;
+
+    // Widersprüche (die ernstere Deutung bleibt, Warnung)
+    const rh = m.rhythmus || {};
+    if (rh.flimmerwellen && rh.p_vor_jedem_qrs) hinweise.push('Widerspruch: Flimmerwellen UND P-Welle vor jedem QRS gemeldet – Vorhofflimmern bleibt gewertet, bitte prüfen');
+    if (rh.asystolie && s.length >= 2) hinweise.push('Widerspruch: Asystolie gemeldet, aber QRS-Komplexe im Zeitstrahl – Asystolie bleibt gewertet, bitte prüfen');
+    if (rh.kammerflimmern && s.length >= 2 && rh.regelmaessig) hinweise.push('Widerspruch: Kammerflimmern gemeldet, aber regelmäßige Schläge – Kammerflimmern bleibt gewertet, bitte prüfen');
+    const qrsSchlaege = median(s.map((b) => zahl(b.qrs_ms)));
+    const qrsIv = zahl(m.intervalle.qrs_ms);
+    if (qrsIv != null && qrsSchlaege != null && Math.abs(qrsIv - qrsSchlaege) > PLAUSI.qrs_abweichung_ms) {
+      hinweise.push(`Widerspruch: QRS ${qrsIv} ms (Intervall) vs. ${qrsSchlaege} ms (Schläge) – der breitere Wert wird verwendet`);
+      m.intervalle.qrs_ms = Math.max(qrsIv, qrsSchlaege);
+    }
+    if ((m.schenkelblock === 'RSB' || m.schenkelblock === 'LSB') && m.intervalle.qrs_ms != null && m.intervalle.qrs_ms < 100) {
+      hinweise.push(`Widerspruch: ${m.schenkelblock} gemeldet, aber QRS nur ${m.intervalle.qrs_ms} ms – Schenkelblock bleibt gewertet, bitte prüfen`);
+    }
+    return { m, hinweise };
+  }
+
+  // Papiervorschub/Verstärkung aus der KI-Messung für die lokale Kurve übernehmen
+  let papierSync = false;
+  function papierUebernehmen(bild) {
+    const vor = zahl(bild && bild.papiervorschub_mm_s), verst = zahl(bild && bild.verstaerkung_mm_mv);
+    let geaendert = false;
+    if ([25, 50].includes(vor) && Number($('vorschub').value) !== vor) { $('vorschub').value = String(vor); geaendert = true; }
+    if ([5, 10, 20].includes(verst) && Number($('verstaerkung').value) !== verst) { $('verstaerkung').value = String(verst); geaendert = true; }
+    if (geaendert && auswahl && raster) { papierSync = true; try { digitalisieren(); } finally { papierSync = false; } }
+  }
+  ['vorschub', 'verstaerkung'].forEach((id) => $(id).addEventListener('change', () => { if (auswahl && raster) digitalisieren(); }));
+
+  function zeigeBefund(roh, scrollen = true) {
+    letzteMessung = roh;
+    const pl = plausibilisiere(roh);
+    const m = pl.m;
+    if (!m._demo) papierUebernehmen(m.bild);
     const e = bewerte(m);
     const box = el.befund;
     box.innerHTML = '';
@@ -1475,6 +1595,14 @@
     box.appendChild(txt('p', haupt, 'hauptbefund'));
     box.appendChild(txt('div', `KI-Messung: Bildqualität ${String(m.bild?.qualitaet ?? '—').replace('maessig', 'mäßig')} · ${e.werte.auswertbar} von 12 Ableitungen auswertbar`, 'konfidenz'));
     if (m._nachgemessen && m._nachgemessen.length) box.appendChild(txt('div', '📷 Per Detailfoto nachgemessen: ' + m._nachgemessen.join(', '), 'meldung info'));
+    if (pl.hinweise.length) {
+      const bpl = txt('div', '', 'nachbessern block');
+      bpl.appendChild(txt('h3', '⚠ Plausibilitätsprüfung der KI-Messung'));
+      const u = document.createElement('ul');
+      pl.hinweise.forEach((h) => u.appendChild(txt('li', h)));
+      bpl.appendChild(u);
+      box.appendChild(bpl);
+    }
 
     // Nicht erkannte Punkte → gezielt mit Detailfoto nachmessen
     const fehl = fehlendePunkte(m);
@@ -1531,8 +1659,8 @@
     zw.appendChild(zc);
     bz.appendChild(zw);
     bz.appendChild(txt('p', 'Senkrechte Striche = R-Zacken, Punkte = P-Wellen (orange = P ohne QRS), Zahlen = RR-Abstand in ms.', 'leise'));
-    const pl = plausibel(e);
-    if (pl) bz.appendChild(txt('div', pl.text, 'meldung ' + (pl.ok ? 'info' : 'fehler')));
+    const abgl = plausibel(e);
+    if (abgl) bz.appendChild(txt('div', abgl.text, 'meldung ' + (abgl.ok ? 'info' : 'fehler')));
     box.appendChild(bz);
 
     // Parameter
@@ -1594,7 +1722,7 @@
   function fehlendePunkte(m) {
     const punkte = [];
     const anfrage = {};
-    const abl = LEADS.filter((l) => !(m.ableitungen && m.ableitungen[l] && zahl(m.ableitungen[l].st_mm) != null));
+    const abl = LEADS.filter((l) => !(m.ableitungen && m.ableitungen[l] && zahl(m.ableitungen[l].st_mm) != null && !m.ableitungen[l]._unplausibel));
     if (abl.length) {
       anfrage.ableitungen = abl;
       punkte.push({ label: 'Ableitungen ' + abl.join(', '), hinweis: 'Genau diese Ableitungen nah, scharf und gerade fotografieren.' });
@@ -1616,6 +1744,15 @@
     if (!m.schenkelblock || m.schenkelblock === 'unklar') {
       anfrage.schenkelblock = true;
       punkte.push({ label: 'Schenkelblock', hinweis: 'V1 und V6 nah fotografieren.' });
+    }
+    // Kontroll-Ableitung: schon gemessen, wird auf dem Detailfoto mitgemessen → gleiches EKG?
+    if (punkte.length) {
+      const bekannt = LEADS.filter((l) => !abl.includes(l) && m.ableitungen && m.ableitungen[l] && zahl(m.ableitungen[l].st_mm) != null && !m.ableitungen[l]._unplausibel);
+      if (bekannt.length) {
+        const ziel = abl.length ? LEADS.indexOf(abl[0]) : LEADS.indexOf('II');
+        anfrage.anker = bekannt.reduce((a, b) => (Math.abs(LEADS.indexOf(b) - ziel) < Math.abs(LEADS.indexOf(a) - ziel) ? b : a));
+        punkte.push({ label: `Kontrolle: Ableitung ${anfrage.anker} mit aufs Foto nehmen`, hinweis: 'Damit prüft die App, dass das Detailfoto vom selben EKG stammt.' });
+      }
     }
     return { punkte, anfrage };
   }
@@ -1645,6 +1782,7 @@
     return { neu, geholt };
   }
 
+  const ANKER_TOLERANZ = { st_mm: 1.0, t_neg_mm: 1.5 }; // je Messung ca. ±0,5 mm Ablesefehler
   let nachLaeuft = false;
   function detailfoto(anfrage) {
     if (nachLaeuft || !letzteMessung) return;
@@ -1701,6 +1839,19 @@
         const daten = await antwort.json().catch(() => ({}));
         if (!antwort.ok || !daten.messung) throw new Error(daten.fehler || 'Die Nachmessung ist fehlgeschlagen.');
         n = daten.messung;
+      }
+      // Gleiches EKG? Kontroll-Ableitung vergleichen (Papier-mm, gleiche Verstärkung)
+      if (anfrage.anker) {
+        const alt = (letzteMessung.ableitungen || {})[anfrage.anker] || {};
+        const neuA = n.ableitungen && n.ableitungen[anfrage.anker];
+        if (!neuA || zahl(neuA.st_mm) == null) {
+          throw new Error(`Kontroll-Ableitung ${anfrage.anker} ist auf dem Detailfoto nicht ablesbar. Bitte ${anfrage.anker} mit aufs Foto nehmen und erneut versuchen.`);
+        }
+        const abwST = Math.abs(neuA.st_mm - (zahl(alt.st_mm) ?? 0));
+        const abwT = Math.abs(Math.abs(zahl(neuA.t_neg_mm) ?? 0) - Math.abs(zahl(alt.t_neg_mm) ?? 0));
+        if (abwST > ANKER_TOLERANZ.st_mm || abwT > ANKER_TOLERANZ.t_neg_mm || Boolean(neuA.qs) !== Boolean(alt.qs)) {
+          throw new Error(`Detailfoto passt nicht zum ersten EKG: Kontroll-Ableitung ${anfrage.anker} weicht ab (ST ${alt.st_mm} → ${neuA.st_mm} mm). Ist es dasselbe EKG? Werte wurden NICHT übernommen.`);
+        }
       }
       const { neu, geholt } = zusammenfuehren(letzteMessung, n, anfrage);
       zeigeBefund(neu);
@@ -1794,6 +1945,7 @@
   function neuerFall() {
     archiviereFall();
     auswahl = null; kurve = null; letzteMessung = null;
+    $('vorschub').value = '25'; $('verstaerkung').value = '10';
     el.kurveErgebnis.hidden = true;
     el.karteBefund.hidden = true;
     el.kurveAnleitung.innerHTML = 'Ziehen Sie oben im Bild ein Rechteck um <u>eine</u> Ableitung, z.&nbsp;B. den Rhythmusstreifen II ganz unten.';
@@ -1864,7 +2016,7 @@
   ];
   // Demo: Detailfoto liefert die angefragten Werte
   const DEMO_NACHMESSUNG = (a) => ({
-    ableitungen: Object.fromEntries((a.ableitungen || []).map((l) => [l, { st_mm: 0, t_neg_mm: 0, q_ms: 0, q_tief_mm: 0, qs: false, r_dominant: true, t_spitz_hoch: false }])),
+    ableitungen: Object.fromEntries([...(a.ableitungen || []), ...(a.anker ? [a.anker] : [])].map((l) => [l, { st_mm: 0, t_neg_mm: 0, q_ms: 0, q_tief_mm: 0, qs: false, r_dominant: true, t_spitz_hoch: false }])),
     intervalle: Object.fromEntries((a.intervalle || []).map((k) => [k, { pq_ms: 160, qrs_ms: 90, qt_ms: 390 }[k]])),
     rhythmusstreifen: a.rhythmusstreifen ? { ableitung: 'II', dauer_s: 10, schlaege: demoSchlaege(0.86, 11), p_ohne_qrs_s: [] } : undefined,
     rhythmus: a.rhythmusstreifen ? demoRhythmus : undefined,
