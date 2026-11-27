@@ -45,6 +45,7 @@ Beobachtung im Test (27.11.): Fall03 (laut Datensatz normal) wurde dadurch GELB.
 - Unscharfes oder angeschnittenes EKG → GRAU [Team]
 - Verzerrt oder überlagert, sodass Rhythmus oder ST-Strecken nicht sicher beurteilbar sind → GRAU [Claude]
 - Weniger als die Hälfte der 12 Ableitungen auswertbar → GRAU [Claude]
+- Lokale Bildprüfung in der App nicht bestanden (zu dunkel, kein Kontrast, unscharf, zu schräg oder keine EKG-Kurve gefunden) → GRAU. Die technischen Grenzen der Bildprüfung stehen in `public/index.html` (Konstante `PRUEF`); sie sind keine medizinischen Werte. [Claude]
 - Fehlen nur einzelne Ableitungen, ist ein kritischer Befund aber sichtbar: **nicht** GRAU, sondern nach Befund einstufen und Einschränkung nennen. [Claude]
 
 **Noch offen** (aus `entwurf.md`): Soll „Kurve stimmt nicht“ in der Kontrollgrafik automatisch zu GRAU führen? - [ ] ja  - [ ] nein
@@ -142,6 +143,8 @@ Hinweis auf RCA bei inferiorem Infarkt: ST-Hebung in III größer als in II, ST-
 - Die KI liefert **keine Ampel und keine Diagnose**, sondern Messwerte (JSON): Bildqualität, Zeitstrahl der Schläge im Rhythmusstreifen (R-Zeitpunkte, P-Wellen, PQ, QRS), Rhythmus-Beobachtungen, Intervalle, Achse, Schenkelblock, je Ableitung ST (mm), T-Negativierung (mm), Q-Zacke (ms/mm), Muster, Unsicherheiten.
 - Die App berechnet daraus Frequenz, QTc und Lagetyp, wendet die Regeln aus Abschnitt 4–7 an und zeigt Ampel, ausgelöste Regeln, Handlungshinweis (Abschnitt 8), Zeitstrahl und Messwert-Tabelle.
 - Abgleich: Die Frequenz aus dem KI-Zeitstrahl wird mit der lokal gemessenen Kurve (Schritt 2) verglichen; Abweichung > 15 % wird als Warnung angezeigt. [Claude]
+- **Nicht erkannte Punkte:** Kann die KI einzelne Ableitungen, den Zeitstrahl, PQ/QRS/QT, die Achse oder den Schenkelblock nicht messen, listet die App genau diese Punkte und bietet ein **Detailfoto** an. Es geht mit einer **separaten Anfrage** an die KI, die nur diese Punkte misst; die Werte werden übernommen und die Ampel lokal neu berechnet. (Nicht angeboten bei ROT, um keine Zeit zu verlieren.) [Claude]
+- **Kästchenraster nicht erkannt:** Die App fordert sofort auf, es von Hand festzulegen (zwei Punkte antippen, Abstand 1–10 große Kästchen wählbar). [Claude]
 - „Im Zweifel höher“ (Abschnitt 3) ist lokal so umgesetzt: GRÜN wird zu GELB, wenn die Bildqualität nur mäßig ist oder die Frequenz nicht bestimmbar ist. [Claude]
 - Nur die Kurven auswerten; gedruckte Maschinenbefunde, Notizen, farbige Markierungen ignorieren (wegen roter Markierungen in der Infarkt-Klasse, `daten/QUELLEN.md`). [Claude]
 - Nicht sicher ablesbar → „nicht beurteilbar“ statt schätzen. Vorsichtig formulieren („Hinweis auf …“), nie „sicher“. [Claude]

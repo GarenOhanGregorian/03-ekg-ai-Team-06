@@ -218,6 +218,23 @@
   table.param th { width: 38%; color: var(--text-2); font-weight: 600; }
   table.param td { font-variant-numeric: tabular-nums; }
   .ableitung { display: inline-block; font-size: 13px; font-weight: 700; padding: 1px 7px; margin: 0 3px 3px 0; border-radius: 6px; background: var(--flaeche-2); border: 1px solid var(--linie); }
+  .anzahl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 15px; color: var(--text-2); }
+  .anzahl select { font: inherit; min-height: 44px; padding: 0 10px; border-radius: 10px; border: 1.5px solid var(--akzent); background: var(--flaeche); color: var(--text); }
+  .nachbessern { border: 2px dashed var(--gelb); border-radius: 12px; padding: 12px 14px; background: var(--flaeche-2); }
+  .nachbessern ul { margin: 6px 0 10px; padding-left: 20px; }
+  .nachbessern li small { display: block; color: var(--text-2); }
+  .bildpruefung { border: 1px solid var(--linie); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; background: var(--flaeche-2); }
+  .bildpruefung:empty { display: none; }
+  .bildpruefung .gesamt { font-weight: 800; margin-bottom: 10px; display: flex; gap: 10px; align-items: center; }
+  .bildpruefung.fail { border-color: var(--rot); }
+  .bildpruefung.warn { border-color: var(--gelb); }
+  .pruefliste { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .pruefliste li { display: flex; gap: 8px; font-size: 15px; align-items: flex-start; }
+  .pruefliste small { display: block; color: var(--text-2); font-size: 13px; }
+  .st { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #fff; font-size: 13px; margin-top: 1px; }
+  .st.ok { background: var(--gruen); }
+  .st.warn { background: var(--gelb); color: #2b2100; }
+  .st.fail { background: var(--rot); }
   ul.regeln { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
   ul.regeln li { padding: 8px 10px; border-radius: 8px; background: var(--flaeche-2); border: 1px solid var(--linie); }
   .pille { display: inline-block; font-size: 12px; font-weight: 800; color: #fff; padding: 1px 8px; border-radius: 6px; margin-right: 8px; }
@@ -299,12 +316,14 @@
         <div class="bildhinweis" id="bildhinweis" hidden></div>
       </div>
       <div class="meta" id="bildmeta"></div>
+      <div class="bildpruefung" id="bildpruefung" aria-live="polite"></div>
       <div class="knopfreihe">
         <button class="knopf haupt" id="analysieren">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l2-5 4 10 3-7 2 2h5"/></svg>
-          Analysieren
+          <span id="analysierenText">Analysieren</span>
         </button>
-        <button class="knopf" id="anderesBild">Anderes Bild</button>
+        <button class="knopf" id="anderesBild">📷 Neu aufnehmen</button>
+        <button class="knopf klein" id="drehen" title="Bild um 90° drehen">↻ Drehen</button>
       </div>
     </div>
     <div id="bildFehler" class="meldung fehler" role="alert" hidden></div>
@@ -320,6 +339,14 @@
     <div class="meldung info" id="kurveAnleitung">Ziehen Sie oben im Bild ein Rechteck um <u>eine</u> Ableitung, z.&nbsp;B. den Rhythmusstreifen II ganz unten.</div>
     <div class="knopfreihe" style="margin-top:12px">
       <button class="knopf klein" id="rasterHand">Raster von Hand festlegen</button>
+      <label class="anzahl">Abstand der zwei Punkte:
+        <select id="rasterAnzahl">
+          <option value="1">1 großes Kästchen (Ecke zu Ecke)</option>
+          <option value="2">2 große Kästchen</option>
+          <option value="5">5 große Kästchen</option>
+          <option value="10">10 große Kästchen</option>
+        </select>
+      </label>
       <button class="knopf klein" id="rasterAuto" hidden>Raster wieder automatisch</button>
     </div>
     <div id="kurveFehler" class="meldung fehler" role="alert" hidden></div>
@@ -483,22 +510,41 @@
     ctx.fillStyle = '#fff';
     ctx.fillRect(0, 0, w, h);
     ctx.drawImage(img, 0, 0, w, h);
-    const daten = ctx.getImageData(0, 0, w, h);
+    uebernehmeBild(c, { w0, h0 });
+  }
 
-    // Helligkeit prüfen
-    let summe = 0, n = 0;
-    const d = daten.data;
-    for (let i = 0; i < d.length; i += 4 * 7) { summe += 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]; n++; }
-    if (summe / n < MIN_HELLIGKEIT) return zeigeBildFehler('Das Bild ist zu dunkel. Bitte bei besserem Licht erneut fotografieren.');
+  // ================= Bildprüfung (lokal, technisch – keine medizinische Bewertung) =================
+  const PRUEF = {
+    aufloesung_gut: 1000,     // kürzere Bildkante in Pixeln (Original)
+    hell_min: 60, hell_warn: 100,
+    kontrast_min: 18,         // Standardabweichung der Helligkeit
+    schaerfe_min: 60, schaerfe_warn: 140, // Varianz des Laplace-Filters (am Testbild kalibriert)
+    kurve_min: 0.001,         // Anteil dunkler Kurvenpixel
+    winkel_auto: 0.75, winkel_max: 10, // Grad
+  };
+  let bildCheck = null;
 
+  function uebernehmeBild(c, info) {
+    let daten = c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, c.width, c.height);
+    // Schräglage messen und automatisch gerade richten
+    if (info.begradigt == null) {
+      const a = schaetzeWinkel(daten);
+      info.winkel = a;
+      if (Math.abs(a) >= PRUEF.winkel_auto && Math.abs(a) <= PRUEF.winkel_max) {
+        return uebernehmeBild(rotiere(c, -a), { ...info, begradigt: a });
+      }
+    }
     bildCanvas = c;
     bildDaten = daten;
     bildDataUrl = c.toDataURL('image/jpeg', 0.9);
     neuerFall();
-
     raster = rasterErkennen(daten);
-    el.bildmeta.textContent = `${w} × ${h} Pixel · ${Math.round(bildDataUrl.length * 0.75 / 1024)} KB · ` +
+    bildCheck = bildPruefen(daten, info, raster);
+    zeigeBildCheck();
+
+    el.bildmeta.textContent = `${c.width} × ${c.height} Pixel · ${Math.round(bildDataUrl.length * 0.75 / 1024)} KB · ` +
       (raster ? `Raster erkannt: ${raster.pxProMm.toFixed(2).replace('.', ',')} Pixel pro mm` : 'Raster nicht automatisch erkannt');
+    zeigeBildFehler('');
 
     el.leer.hidden = true;
     el.mitBild.hidden = false;
@@ -506,10 +552,150 @@
     setzeModus('auswahl');
     zeichneVorschau();
     schritt(2);
-    if (!raster) {
-      zeigeKurveFehler('Das Kästchenraster wurde nicht automatisch erkannt. Bitte „Raster von Hand festlegen“ nutzen.');
+    if (!raster && bildCheck.gesamt !== 'fail') {
+      // Nachfrage: Raster sofort von Hand festlegen
+      setzeModus('raster');
+      zeigeKurveFehler('Das Kästchenraster wurde nicht automatisch erkannt. Bitte jetzt im Bild zwei Punkte antippen (siehe Hinweis im Bild). Tipp am Handy: „Abstand“ auf mehrere Kästchen stellen – das ist genauer.');
     }
   }
+
+  // Neigung der Rasterlinien (oder dunklen Linien) in Grad; positiv = nach rechts abfallend
+  function schaetzeWinkel(daten) {
+    const { width: w, height: h, data: d } = daten;
+    const schritt = Math.max(1, Math.floor(w / 600));
+    const sammle = (test) => {
+      const p = [];
+      for (let y = 0; y < h; y += schritt) for (let x = 0; x < w; x += schritt) {
+        const i = (y * w + x) * 4;
+        if (test(d[i], d[i + 1], d[i + 2])) p.push(x, y);
+      }
+      return p;
+    };
+    let p = sammle(istRaster);
+    if (p.length < 2000) p = sammle(istKurve);
+    if (p.length < 400) return 0;
+    const abstand = Math.max(1, Math.floor(p.length / 2 / 40000)) * 2; // höchstens ~40.000 Punkte
+    let bestA = 0, bestS = -1;
+    for (let a = -PRUEF.winkel_max - 2; a <= PRUEF.winkel_max + 2; a += 0.25) {
+      const tan = Math.tan(a * Math.PI / 180);
+      const bins = new Map();
+      for (let k = 0; k < p.length; k += abstand) {
+        const b = Math.round((p[k + 1] - p[k] * tan) / schritt);
+        bins.set(b, (bins.get(b) || 0) + 1);
+      }
+      let s = 0;
+      for (const v of bins.values()) s += v * v;
+      if (s > bestS) { bestS = s; bestA = a; }
+    }
+    return bestA;
+  }
+
+  function rotiere(c, grad) {
+    const r = grad * Math.PI / 180;
+    const cos = Math.abs(Math.cos(r)), sin = Math.abs(Math.sin(r));
+    const W = Math.round(c.width * cos + c.height * sin), H = Math.round(c.width * sin + c.height * cos);
+    const n = document.createElement('canvas');
+    n.width = W; n.height = H;
+    const ctx = n.getContext('2d', { willReadFrequently: true });
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, W, H);
+    ctx.translate(W / 2, H / 2);
+    ctx.rotate(r);
+    ctx.drawImage(c, -c.width / 2, -c.height / 2);
+    return n;
+  }
+
+  function bildPruefen(daten, info, raster) {
+    const { width: w, height: h, data: d } = daten;
+    const n = w * h;
+    const lum = new Float32Array(n);
+    let summe = 0, dunkel = 0;
+    for (let i = 0, j = 0; j < n; i += 4, j++) {
+      const v = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+      lum[j] = v; summe += v;
+      if (istKurve(d[i], d[i + 1], d[i + 2])) dunkel++;
+    }
+    const mittel = summe / n;
+    let qs = 0;
+    for (let j = 0; j < n; j += 3) qs += (lum[j] - mittel) ** 2;
+    const kontrast = Math.sqrt(qs / (n / 3));
+    // Schärfe: Varianz des Laplace-Filters
+    let ls = 0, lq = 0, ln = 0;
+    for (let y = 1; y < h - 1; y += 2) for (let x = 1; x < w - 1; x += 2) {
+      const j = y * w + x;
+      const L = 4 * lum[j] - lum[j - 1] - lum[j + 1] - lum[j - w] - lum[j + w];
+      ls += L; lq += L * L; ln++;
+    }
+    const schaerfe = lq / ln - (ls / ln) ** 2;
+    const anteilKurve = dunkel / n;
+    const kante = Math.min(info.w0, info.h0);
+
+    const punkte = [];
+    const p = (status, titel, text) => punkte.push({ status, titel, text });
+    p(kante >= PRUEF.aufloesung_gut ? 'ok' : 'warn', 'Auflösung', `${info.w0} × ${info.h0} Pixel` + (kante >= PRUEF.aufloesung_gut ? '' : ' – eher niedrig, näher herangehen'));
+    p(mittel < PRUEF.hell_min ? 'fail' : mittel < PRUEF.hell_warn ? 'warn' : 'ok', 'Licht', mittel < PRUEF.hell_min ? 'zu dunkel – mehr Licht' : mittel < PRUEF.hell_warn ? 'etwas dunkel' : 'ausreichend hell');
+    p(kontrast < PRUEF.kontrast_min ? 'fail' : 'ok', 'Kontrast', kontrast < PRUEF.kontrast_min ? 'kaum Kontrast – Spiegelung oder überbelichtet?' : 'ausreichend');
+    p(schaerfe < PRUEF.schaerfe_min ? 'fail' : schaerfe < PRUEF.schaerfe_warn ? 'warn' : 'ok', 'Schärfe',
+      (schaerfe < PRUEF.schaerfe_min ? 'unscharf – Handy ruhig halten, scharf stellen' : schaerfe < PRUEF.schaerfe_warn ? 'etwas unscharf' : 'scharf') + ` (Wert ${Math.round(schaerfe)})`);
+    const wk = (v) => String(Math.abs(v).toFixed(1)).replace('.', ',');
+    if (info.begradigt != null) p('ok', 'Ausrichtung', `war ${wk(info.begradigt)}° schräg – automatisch gerade gerichtet`);
+    else if (Math.abs(info.winkel || 0) > PRUEF.winkel_max) p('fail', 'Ausrichtung', 'zu schräg – Handy parallel zum Papier halten');
+    else p('ok', 'Ausrichtung', 'gerade');
+    p(anteilKurve < PRUEF.kurve_min ? 'fail' : 'ok', 'EKG-Kurve', anteilKurve < PRUEF.kurve_min ? 'keine dunkle Kurve gefunden – ist ein EKG im Bild?' : 'dunkle Kurve gefunden');
+    p(raster ? 'ok' : 'warn', 'Kästchenraster', raster ? 'erkannt' : 'nicht erkannt – Kurvenprüfung nur mit Raster von Hand');
+
+    const gesamt = punkte.some((x) => x.status === 'fail') ? 'fail' : punkte.some((x) => x.status === 'warn') ? 'warn' : 'ok';
+    return { gesamt, punkte, werte: { mittel, kontrast, schaerfe, anteilKurve } };
+  }
+
+  function zeigeBildCheck() {
+    const box = $('bildpruefung');
+    box.innerHTML = '';
+    if (!bildCheck) return;
+    box.className = 'bildpruefung ' + bildCheck.gesamt;
+    const SYM = { ok: '✓', warn: '!', fail: '✗' };
+    const kopf = {
+      ok: 'Bildprüfung bestanden',
+      warn: 'Bildprüfung: eingeschränkt – Analyse möglich, Ergebnis vorsichtig lesen',
+      fail: 'Bild nicht gut lesbar – bitte neu aufnehmen',
+    }[bildCheck.gesamt];
+    const g = document.createElement('div');
+    g.className = 'gesamt';
+    g.innerHTML = `<span class="st ${bildCheck.gesamt}">${SYM[bildCheck.gesamt]}</span>`;
+    g.appendChild(document.createTextNode(kopf));
+    box.appendChild(g);
+    const ul = document.createElement('ul');
+    ul.className = 'pruefliste';
+    bildCheck.punkte.forEach((x) => {
+      const li = document.createElement('li');
+      li.innerHTML = `<span class="st ${x.status}">${SYM[x.status]}</span><div><b></b><small></small></div>`;
+      li.querySelector('b').textContent = x.titel;
+      li.querySelector('small').textContent = x.text;
+      if (x.titel === 'Kästchenraster' && x.status !== 'ok') {
+        const k = document.createElement('div');
+        k.className = 'knopfreihe';
+        k.style.marginTop = '6px';
+        const jetzt = txt('button', 'Jetzt von Hand festlegen', 'knopf klein');
+        jetzt.addEventListener('click', () => setzeModus('raster'));
+        const weg = txt('button', 'Überspringen', 'knopf klein');
+        weg.addEventListener('click', () => { setzeModus('auswahl'); zeigeKurveFehler('Ohne Raster ist die Kurvenprüfung nicht möglich. Die KI-Messung funktioniert trotzdem.'); });
+        k.append(jetzt, weg);
+        li.querySelector('div').appendChild(k);
+      }
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    // Knöpfe je nach Ergebnis
+    const schlecht = bildCheck.gesamt === 'fail';
+    $('analysierenText').textContent = schlecht ? 'Trotzdem analysieren' : 'Analysieren';
+    el.analysieren.classList.toggle('haupt', !schlecht);
+    el.anderesBild.classList.toggle('haupt', schlecht);
+  }
+
+  $('drehen').addEventListener('click', () => {
+    if (!bildCanvas) return;
+    uebernehmeBild(rotiere(bildCanvas, 90), { w0: bildCanvas.height, h0: bildCanvas.width });
+  });
 
   el.anderesBild.addEventListener('click', () => {
     archiviereFall();
@@ -627,7 +813,10 @@
     modus = m;
     rasterKlicks = [];
     if (m === 'raster') {
-      el.bildhinweis.textContent = 'Raster festlegen: Tippen Sie auf zwei gegenüberliegende Ecken eines großen Kästchens (5 mm).';
+      const n = Number($('rasterAnzahl').value) || 1;
+      el.bildhinweis.textContent = n === 1
+        ? 'Raster festlegen: Tippen Sie auf zwei gegenüberliegende Ecken eines großen Kästchens (5 mm).'
+        : `Raster festlegen: Tippen Sie auf zwei Rasterlinien, die genau ${n} große Kästchen auseinander liegen (waagrecht oder senkrecht).`;
       el.bildhinweis.hidden = false;
       el.vorschau.scrollIntoView({ behavior: 'smooth', block: 'center' });
     } else {
@@ -636,6 +825,7 @@
   }
 
   el.rasterHand.addEventListener('click', () => setzeModus('raster'));
+  $('rasterAnzahl').addEventListener('change', () => { if (modus === 'raster') setzeModus('raster'); });
   el.rasterAuto.addEventListener('click', () => {
     raster = rasterErkennen(bildDaten);
     el.rasterAuto.hidden = true;
@@ -646,18 +836,25 @@
   function rasterVonHand() {
     const [a, b] = rasterKlicks;
     const dx = Math.abs(a.x - b.x), dy = Math.abs(a.y - b.y);
-    let groesse;
-    if (dx > 4 && dy > 4) groesse = (dx + dy) / 2;
-    else groesse = Math.max(dx, dy);
+    const n = Number($('rasterAnzahl').value) || 1;
+    let groesse; // Pixel pro großem Kästchen
+    if (n === 1 && dx > 4 && dy > 4) groesse = (dx + dy) / 2;
+    else groesse = Math.max(dx, dy) / n;
     if (groesse < 8) {
       setzeModus('raster');
-      return zeigeKurveFehler('Die beiden Punkte liegen zu nah beieinander. Bitte erneut zwei Ecken eines großen Kästchens antippen.');
+      return zeigeKurveFehler('Die beiden Punkte liegen zu nah beieinander. Bitte erneut antippen – oder einen größeren Abstand (mehrere Kästchen) wählen.');
     }
     raster = { pxProMm: groesse / 5, offsetX: Math.min(a.x, b.x) % groesse, offsetY: Math.min(a.y, b.y) % groesse, quelle: 'von Hand' };
     el.rasterAuto.hidden = false;
     setzeModus('auswahl');
     zeigeKurveFehler('');
     el.bildmeta.textContent = el.bildmeta.textContent.replace(/·[^·]*$/, `· Raster von Hand: ${raster.pxProMm.toFixed(2).replace('.', ',')} Pixel pro mm`);
+    if (bildCheck) {
+      const p = bildCheck.punkte.find((x) => x.titel === 'Kästchenraster');
+      if (p) { p.status = 'ok'; p.text = `von Hand festgelegt (${raster.pxProMm.toFixed(2).replace('.', ',')} Pixel pro mm)`; }
+      bildCheck.gesamt = bildCheck.punkte.some((x) => x.status === 'fail') ? 'fail' : bildCheck.punkte.some((x) => x.status === 'warn') ? 'warn' : 'ok';
+      zeigeBildCheck();
+    }
     if (auswahl) digitalisieren();
   }
 
@@ -1151,6 +1348,9 @@
     if (bild.ekg_erkennbar === false) grau.push('Kein EKG im Bild erkennbar');
     if (bild.qualitaet === 'schlecht') grau.push('Bildqualität schlecht (unscharf, verzerrt oder angeschnitten)');
     if (bild.ekg_erkennbar !== false && auswertbar.length < REGEL.min_auswertbar) grau.push(`Nur ${auswertbar.length} von 12 Ableitungen auswertbar`);
+    if (!m._demo && bildCheck && bildCheck.gesamt === 'fail') {
+      grau.push('Lokale Bildprüfung nicht bestanden: ' + bildCheck.punkte.filter((x) => x.status === 'fail').map((x) => `${x.titel} (${x.text})`).join(', '));
+    }
 
     // --- ROT (spec 6.1) ---
     const hebung = inNachbarn(abl, (a, l) => st(a) != null && st(a) >= (l === 'V2' || l === 'V3' ? REGEL.st_hebung_v2v3_mm : REGEL.st_hebung_mm));
@@ -1274,6 +1474,24 @@
       : 'Keine Regel aus spec.md ausgelöst';
     box.appendChild(txt('p', haupt, 'hauptbefund'));
     box.appendChild(txt('div', `KI-Messung: Bildqualität ${String(m.bild?.qualitaet ?? '—').replace('maessig', 'mäßig')} · ${e.werte.auswertbar} von 12 Ableitungen auswertbar`, 'konfidenz'));
+    if (m._nachgemessen && m._nachgemessen.length) box.appendChild(txt('div', '📷 Per Detailfoto nachgemessen: ' + m._nachgemessen.join(', '), 'meldung info'));
+
+    // Nicht erkannte Punkte → gezielt mit Detailfoto nachmessen
+    const fehl = fehlendePunkte(m);
+    if (fehl.punkte.length && e.ampel !== 'ROT' && m.bild?.ekg_erkennbar !== false) {
+      const nb = txt('div', '', 'nachbessern block');
+      nb.appendChild(txt('h3', 'Nicht erkannt – gezielt nachmessen'));
+      const u = document.createElement('ul');
+      fehl.punkte.forEach((p) => { const li = txt('li', p.label); li.appendChild(txt('small', p.hinweis)); u.appendChild(li); });
+      nb.appendChild(u);
+      const kn = txt('button', '📷 Detailfoto nur für diese Punkte', 'knopf');
+      kn.addEventListener('click', () => detailfoto(fehl.anfrage));
+      nb.appendChild(kn);
+      nb.appendChild(txt('div', '', 'meldung fehler'));
+      nb.lastChild.hidden = true;
+      nb.lastChild.id = 'nachFehler';
+      box.appendChild(nb);
+    }
 
     const bh = block('Handlungshinweis');
     bh.appendChild(txt('div', HANDLUNG[e.ampel], 'handlung'));
@@ -1348,7 +1566,7 @@
         tr.appendChild(txt('td', s == null ? '—' : (s > 0 ? '+' : '') + String(s).replace('.', ',')));
         tr.appendChild(txt('td', zahl(a.t_neg_mm) ? String(a.t_neg_mm).replace('.', ',') : '–'));
         tr.appendChild(txt('td', a.qs ? 'QS' : zahl(a.q_ms) ? `${a.q_ms} / ${String(a.q_tief_mm ?? '—').replace('.', ',')}` : '–'));
-        tr.appendChild(txt('td', [a.t_spitz_hoch ? 'T spitz' : '', zahl(a.r_ms) != null ? `R ${a.r_ms} ms, R/S ${String(a.r_s ?? '—').replace('.', ',')}` : ''].filter(Boolean).join(' · ') || ''));
+        tr.appendChild(txt('td', [a._detail ? '📷 Detailfoto' : '', a.t_spitz_hoch ? 'T spitz' : '', zahl(a.r_ms) != null ? `R ${a.r_ms} ms, R/S ${String(a.r_s ?? '—').replace('.', ',')}` : ''].filter(Boolean).join(' · ') || ''));
       }
       tb.appendChild(tr);
     });
@@ -1370,6 +1588,132 @@
     el.befundPruefung.hidden = false;
     zeichneZeitstrahl(zc, m, e);
     if (scrollen) el.karteBefund.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // ================= Nachmessung per Detailfoto =================
+  function fehlendePunkte(m) {
+    const punkte = [];
+    const anfrage = {};
+    const abl = LEADS.filter((l) => !(m.ableitungen && m.ableitungen[l] && zahl(m.ableitungen[l].st_mm) != null));
+    if (abl.length) {
+      anfrage.ableitungen = abl;
+      punkte.push({ label: 'Ableitungen ' + abl.join(', '), hinweis: 'Genau diese Ableitungen nah, scharf und gerade fotografieren.' });
+    }
+    const schlaege = (m.rhythmusstreifen && m.rhythmusstreifen.schlaege) || [];
+    if (schlaege.filter((s) => zahl(s.t_r_s) != null).length < 2) {
+      anfrage.rhythmusstreifen = true;
+      punkte.push({ label: 'Herzfrequenz / Rhythmus (Zeitstrahl)', hinweis: 'Den langen Rhythmusstreifen (meist unten, Ableitung II) komplett fotografieren.' });
+    }
+    const iv = ['pq_ms', 'qrs_ms', 'qt_ms'].filter((k) => zahl((m.intervalle || {})[k]) == null);
+    if (iv.length) {
+      anfrage.intervalle = iv;
+      punkte.push({ label: iv.map((k) => ({ pq_ms: 'PQ-Zeit', qrs_ms: 'QRS-Breite', qt_ms: 'QT-Zeit' })[k]).join(', '), hinweis: 'Eine Ableitung mit deutlicher P- und T-Welle (z. B. II) nah fotografieren.' });
+    }
+    if (zahl(m.achse_grad) == null) {
+      anfrage.achse = true;
+      punkte.push({ label: 'Lagetyp (Achse)', hinweis: 'Die Extremitätenableitungen I, II, III, aVR, aVL, aVF fotografieren.' });
+    }
+    if (!m.schenkelblock || m.schenkelblock === 'unklar') {
+      anfrage.schenkelblock = true;
+      punkte.push({ label: 'Schenkelblock', hinweis: 'V1 und V6 nah fotografieren.' });
+    }
+    return { punkte, anfrage };
+  }
+
+  function zusammenfuehren(m, n, anfrage) {
+    const neu = JSON.parse(JSON.stringify(m));
+    const geholt = [];
+    neu.ableitungen = neu.ableitungen || {};
+    (anfrage.ableitungen || []).forEach((l) => {
+      const a = n.ableitungen && n.ableitungen[l];
+      if (a && typeof a === 'object' && zahl(a.st_mm) != null) { neu.ableitungen[l] = { ...a, _detail: true }; geholt.push(l); }
+    });
+    neu.intervalle = neu.intervalle || {};
+    (anfrage.intervalle || []).forEach((k) => {
+      const v = zahl(n.intervalle && n.intervalle[k]);
+      if (v != null) { neu.intervalle[k] = v; geholt.push({ pq_ms: 'PQ', qrs_ms: 'QRS', qt_ms: 'QT' }[k]); }
+    });
+    if (anfrage.rhythmusstreifen && n.rhythmusstreifen && (n.rhythmusstreifen.schlaege || []).length >= 2) {
+      neu.rhythmusstreifen = n.rhythmusstreifen;
+      if (n.rhythmus && typeof n.rhythmus === 'object') neu.rhythmus = { ...(neu.rhythmus || {}), ...n.rhythmus };
+      geholt.push('Zeitstrahl');
+    }
+    if (anfrage.achse && zahl(n.achse_grad) != null) { neu.achse_grad = n.achse_grad; geholt.push('Achse'); }
+    if (anfrage.schenkelblock && ['keiner', 'RSB', 'LSB'].includes(n.schenkelblock)) { neu.schenkelblock = n.schenkelblock; geholt.push('Schenkelblock'); }
+    neu.unsicherheiten = [...(neu.unsicherheiten || []), ...((n.unsicherheiten || []).filter(Boolean).map((x) => 'Detailfoto: ' + x))];
+    neu._nachgemessen = [...(m._nachgemessen || []), ...geholt];
+    return { neu, geholt };
+  }
+
+  let nachLaeuft = false;
+  function detailfoto(anfrage) {
+    if (nachLaeuft || !letzteMessung) return;
+    const inp = document.createElement('input');
+    inp.type = 'file'; inp.accept = 'image/*'; inp.setAttribute('capture', 'environment');
+    inp.addEventListener('change', () => {
+      const f = inp.files && inp.files[0];
+      if (!f) return;
+      const url = URL.createObjectURL(f);
+      const img = new Image();
+      img.onload = () => { URL.revokeObjectURL(url); nachmessen(img, anfrage); };
+      img.onerror = () => { URL.revokeObjectURL(url); nachFehler('Das Detailfoto konnte nicht geöffnet werden.'); };
+      img.src = url;
+    });
+    inp.click();
+  }
+
+  function nachFehler(text) {
+    const f = $('nachFehler');
+    if (f) { f.textContent = text; f.hidden = !text; }
+  }
+
+  async function nachmessen(img, anfrage) {
+    const w0 = img.naturalWidth, h0 = img.naturalHeight;
+    const s = Math.min(1, MAX_KANTE / Math.max(w0, h0));
+    const c = document.createElement('canvas');
+    c.width = Math.round(w0 * s); c.height = Math.round(h0 * s);
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(img, 0, 0, c.width, c.height);
+    // dieselbe lokale Bildprüfung wie beim Hauptfoto
+    const check = bildPruefen(ctx.getImageData(0, 0, c.width, c.height), { w0, h0, winkel: 0 }, null);
+    const schlecht = check.punkte.filter((x) => x.status === 'fail' && x.titel !== 'Ausrichtung');
+    if (schlecht.length) return nachFehler('Detailfoto nicht gut lesbar: ' + schlecht.map((x) => `${x.titel} – ${x.text}`).join('; ') + '. Bitte nochmal aufnehmen.');
+
+    nachLaeuft = true;
+    nachFehler('');
+    el.befund.hidden = true;
+    el.befundPruefung.hidden = true;
+    el.laden.hidden = false;
+    const start = Date.now();
+    el.sekunden.textContent = '0';
+    const uhr = setInterval(() => { el.sekunden.textContent = Math.floor((Date.now() - start) / 1000); }, 250);
+    try {
+      let n;
+      if (DEMO) {
+        await new Promise((r) => setTimeout(r, 1000));
+        n = DEMO_NACHMESSUNG(anfrage);
+      } else {
+        const antwort = await fetch('/api/nachmessung', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ bild: c.toDataURL('image/jpeg', 0.9), fehlend: anfrage }),
+        }).catch(() => { throw new Error('Der Server ist nicht erreichbar.'); });
+        const daten = await antwort.json().catch(() => ({}));
+        if (!antwort.ok || !daten.messung) throw new Error(daten.fehler || 'Die Nachmessung ist fehlgeschlagen.');
+        n = daten.messung;
+      }
+      const { neu, geholt } = zusammenfuehren(letzteMessung, n, anfrage);
+      zeigeBefund(neu);
+      if (!geholt.length) nachFehler('Auch auf dem Detailfoto konnte die KI diese Punkte nicht ablesen. Bitte näher heran oder bessere Beleuchtung.');
+    } catch (err) {
+      el.befund.hidden = false;
+      el.befundPruefung.hidden = false;
+      nachFehler(err.message);
+    } finally {
+      clearInterval(uhr);
+      el.laden.hidden = true;
+      nachLaeuft = false;
+    }
   }
 
   // Abgleich: KI-Frequenz gegen lokal gemessene Kurve (Schritt 2)
@@ -1510,7 +1854,24 @@
       ableitungen: demoAbl({ III: null, aVR: null, aVL: null, V3: null, V4: null, V5: null, V6: null, V1: null }),
       muster: {}, unsicherheiten: ['Demo-Daten'],
     },
+    {
+      _demo: true,
+      bild: { ekg_erkennbar: true, qualitaet: 'gut', papiervorschub_mm_s: 25, verstaerkung_mm_mv: 10, probleme: ['V4–V6 am Rand abgeschnitten'] },
+      rhythmusstreifen: { ableitung: 'II', dauer_s: 10, schlaege: [], p_ohne_qrs_s: [] },
+      rhythmus: demoRhythmus, intervalle: { pq_ms: 160, qrs_ms: 90, qt_ms: null }, achse_grad: 40, schenkelblock: 'keiner',
+      ableitungen: demoAbl({ V4: null, V5: null, V6: null }), muster: {}, unsicherheiten: ['Demo-Daten'],
+    },
   ];
+  // Demo: Detailfoto liefert die angefragten Werte
+  const DEMO_NACHMESSUNG = (a) => ({
+    ableitungen: Object.fromEntries((a.ableitungen || []).map((l) => [l, { st_mm: 0, t_neg_mm: 0, q_ms: 0, q_tief_mm: 0, qs: false, r_dominant: true, t_spitz_hoch: false }])),
+    intervalle: Object.fromEntries((a.intervalle || []).map((k) => [k, { pq_ms: 160, qrs_ms: 90, qt_ms: 390 }[k]])),
+    rhythmusstreifen: a.rhythmusstreifen ? { ableitung: 'II', dauer_s: 10, schlaege: demoSchlaege(0.86, 11), p_ohne_qrs_s: [] } : undefined,
+    rhythmus: a.rhythmusstreifen ? demoRhythmus : undefined,
+    achse_grad: a.achse ? 40 : undefined,
+    schenkelblock: a.schenkelblock ? 'keiner' : undefined,
+    unsicherheiten: [],
+  });
 })();
 </script>
 </body>

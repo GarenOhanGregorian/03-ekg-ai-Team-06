@@ -118,14 +118,14 @@ function jsonAusText(text) {
   if (a === -1 || b <= a) return null;
   try {
     const obj = JSON.parse(t.slice(a, b + 1));
-    if (!obj || typeof obj !== 'object' || !obj.bild || !obj.ableitungen) return null;
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return null;
     return obj;
   } catch {
     return null;
   }
 }
 
-async function frageKi(systemPrompt, bildBase64, mediaType) {
+async function frageKi(systemPrompt, bildBase64, mediaType, anweisung) {
   const antwort = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     signal: AbortSignal.timeout(KI_TIMEOUT_MS),
@@ -146,7 +146,7 @@ async function frageKi(systemPrompt, bildBase64, mediaType) {
           role: 'user',
           content: [
             { type: 'image', source: { type: 'base64', media_type: mediaType, data: bildBase64 } },
-            { type: 'text', text: FORMAT_ANWEISUNG },
+            { type: 'text', text: anweisung },
           ],
         },
       ],
@@ -167,9 +167,48 @@ async function frageKi(systemPrompt, bildBase64, mediaType) {
   return (daten.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('\n');
 }
 
-// ---------- /api/analyse ----------
+// ---------- KI-Anfragen: /api/analyse und /api/nachmessung ----------
 
-async function analyse(req, res) {
+const LEADS = ['I', 'II', 'III', 'aVR', 'aVL', 'aVF', 'V1', 'V2', 'V3', 'V4', 'V5', 'V6'];
+const INTERVALLE = ['pq_ms', 'qrs_ms', 'qt_ms'];
+
+// Separate Anfrage: Detailfoto, nur die fehlenden Punkte messen.
+// "fehlend" kommt vom Browser und wird hier streng auf erlaubte Werte gefiltert.
+function nachmessAnweisung(fehlend) {
+  const f = fehlend && typeof fehlend === 'object' ? fehlend : {};
+  const abl = Array.isArray(f.ableitungen) ? f.ableitungen.filter((l) => LEADS.includes(l)) : [];
+  const iv = Array.isArray(f.intervalle) ? f.intervalle.filter((k) => INTERVALLE.includes(k)) : [];
+  const teile = [];
+  const format = {};
+  if (abl.length) {
+    teile.push(`- Ableitungen ${abl.join(', ')}: je Ableitung st_mm, t_neg_mm, q_ms, q_tief_mm, qs, r_dominant, t_spitz_hoch` + (abl.some((l) => l === 'V1' || l === 'V2') ? ' (bei V1/V2 zusätzlich r_ms und r_s)' : ''));
+    format.ableitungen = Object.fromEntries(abl.map((l) => [l, ABL]));
+  }
+  if (iv.length) {
+    teile.push(`- Intervalle: ${iv.join(', ')}`);
+    format.intervalle = Object.fromEntries(iv.map((k) => [k, 0]));
+  }
+  if (f.rhythmusstreifen) {
+    teile.push('- Rhythmusstreifen: Zeitstrahl der Schläge (t_r_s, p_welle, pq_ms, qrs_ms), P-Wellen ohne QRS, Rhythmus-Beobachtungen');
+    format.rhythmusstreifen = { ableitung: 'II', dauer_s: 10, schlaege: [{ t_r_s: 0.42, p_welle: true, pq_ms: 160, qrs_ms: 90 }], p_ohne_qrs_s: [] };
+    format.rhythmus = { regelmaessig: true, p_vor_jedem_qrs: true, pq_zunehmend_bis_ausfall: false, av_dissoziation: false, flimmerwellen: false, flatterwellen: false, kammerflimmern: false, asystolie: false, torsade: false, delta_welle: false, extrasystolen_anzahl: 0, qrs_form_wechselnd: false };
+  }
+  if (f.achse) { teile.push('- Elektrische Achse in Grad (achse_grad)'); format.achse_grad = 0; }
+  if (f.schenkelblock) { teile.push('- Schenkelblock: keiner, RSB, LSB oder unklar'); format.schenkelblock = 'keiner'; }
+  if (!teile.length) return null;
+  format.unsicherheiten = [''];
+  return `Dies ist ein zusätzliches Detailfoto eines Teils desselben 12-Kanal-EKGs.
+Bei der ersten Messung konnten folgende Punkte nicht abgelesen werden. Miss NUR diese Punkte:
+${teile.join('\n')}
+
+Antworte ausschließlich mit einem einzigen JSON-Objekt in genau diesem Aufbau (nur diese Felder).
+Zahlen als Zahl. Auch auf diesem Foto nicht sicher ablesbar → null.
+${JSON.stringify(format, null, 1)}
+
+Keine Diagnose, keine Ampel, keine Dringlichkeit.`;
+}
+
+async function kiAnfrage(req, res, art) {
   if (!process.env.ANTHROPIC_API_KEY || !process.env.ANTHROPIC_MODEL) {
     return sendeJson(res, 500, { fehler: 'Die KI ist noch nicht eingerichtet. Bitte Schlüssel und Modell in der Datei .env eintragen.' });
   }
@@ -181,30 +220,30 @@ async function analyse(req, res) {
     systemPrompt = '';
   }
   if (!systemPrompt) {
-    return sendeJson(res, 503, {
-      fehler: 'Die medizinischen Vorgaben fehlen noch (Datei prompt/system.md). Das Medizin-Team legt sie an. Bis dahin: Demo-Modus nutzen.',
-    });
+    return sendeJson(res, 503, { fehler: 'Die Mess-Anweisung für die KI fehlt (Datei prompt/system.md). Bis dahin: Demo-Modus nutzen.' });
   }
 
-  let bild;
+  let body;
   try {
-    const body = JSON.parse(await leseBody(req));
-    bild = String(body.bild || '');
+    body = JSON.parse(await leseBody(req));
   } catch (e) {
     if (e.code === 'ZU_GROSS') return sendeJson(res, 413, { fehler: 'Das Bild ist zu groß.' });
     return sendeJson(res, 400, { fehler: 'Das Bild konnte nicht gelesen werden.' });
   }
 
-  const treffer = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/.exec(bild);
+  const treffer = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/.exec(String(body.bild || ''));
   if (!treffer) return sendeJson(res, 400, { fehler: 'Bitte ein Foto im Format JPEG oder PNG wählen.' });
   const [, mediaType, base64] = treffer;
+
+  const anweisung = art === 'nachmessung' ? nachmessAnweisung(body.fehlend) : FORMAT_ANWEISUNG;
+  if (!anweisung) return sendeJson(res, 400, { fehler: 'Es wurde nichts zum Nachmessen angegeben.' });
+  const gueltig = art === 'nachmessung' ? () => true : (o) => o.bild && o.ableitungen;
 
   try {
     // Bei ungültiger Antwort genau einmal wiederholen
     for (let versuch = 1; versuch <= 2; versuch++) {
-      const text = await frageKi(systemPrompt, base64, mediaType);
-      const messung = jsonAusText(text);
-      if (messung) return sendeJson(res, 200, { messung });
+      const messung = jsonAusText(await frageKi(systemPrompt, base64, mediaType, anweisung));
+      if (messung && gueltig(messung)) return sendeJson(res, 200, { messung });
     }
     return sendeJson(res, 502, { fehler: 'Die KI hat keine verwertbare Antwort geliefert. Bitte erneut versuchen.' });
   } catch (e) {
@@ -224,7 +263,8 @@ async function analyse(req, res) {
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
 
-  if (req.method === 'POST' && url.pathname === '/api/analyse') return analyse(req, res);
+  if (req.method === 'POST' && url.pathname === '/api/analyse') return kiAnfrage(req, res, 'analyse');
+  if (req.method === 'POST' && url.pathname === '/api/nachmessung') return kiAnfrage(req, res, 'nachmessung');
 
   if (req.method === 'GET' && url.pathname === '/api/beispiele') {
     let dateien = [];
