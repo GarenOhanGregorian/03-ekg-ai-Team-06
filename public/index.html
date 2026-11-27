@@ -208,6 +208,7 @@
   .ampel.GRAU { background: var(--grau); }
   .hauptbefund { font-size: 21px; font-weight: 700; margin: 0 0 4px; }
   .konfidenz { font-size: 14px; color: var(--text-2); margin-bottom: 16px; }
+  .json-ausgabe { white-space: pre-wrap; word-break: break-word; font-size: 13px; background: var(--akzent-hell); padding: 10px 12px; border-radius: 8px; margin-top: 8px; }
   .block { margin-top: 18px; }
   .block h3 { font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-2); margin-bottom: 8px; }
   .block ul { margin: 0; padding-left: 20px; }
@@ -290,6 +291,11 @@
       </ul>
       <div class="beispiele" id="beispiele" hidden>
         <span class="leise">Testbild laden:</span>
+      </div>
+      <div class="beispiele" id="datensatz" hidden>
+        <label class="leise" for="datensatzKlasse">Gelabeltes EKG (Mendeley):</label>
+        <select id="datensatzKlasse" class="knopf klein"></select>
+        <button type="button" class="knopf klein" id="datensatzLaden">Zufälliges Bild laden</button>
       </div>
     </div>
 
@@ -456,8 +462,10 @@
     el.bildFehler.hidden = !text;
   }
 
+  let datensatzInfo = '';
   function ladeDatei(datei) {
     zeigeBildFehler('');
+    datensatzInfo = '';
     if (!/^image\//.test(datei.type)) return zeigeBildFehler('Bitte eine Bilddatei wählen (Foto, JPEG oder PNG).');
     const url = URL.createObjectURL(datei);
     ladeUrl(url, () => URL.revokeObjectURL(url));
@@ -498,7 +506,7 @@
 
     raster = rasterErkennen(daten);
     el.bildmeta.textContent = `${w} × ${h} Pixel · ${Math.round(bildDataUrl.length * 0.75 / 1024)} KB · ` +
-      (raster ? `Raster erkannt: ${raster.pxProMm.toFixed(2).replace('.', ',')} Pixel pro mm` : 'Raster nicht automatisch erkannt');
+      (raster ? `Raster erkannt: ${raster.pxProMm.toFixed(2).replace('.', ',')} Pixel pro mm` : 'Raster nicht automatisch erkannt') + datensatzInfo;
 
     el.leer.hidden = true;
     el.mitBild.hidden = false;
@@ -531,11 +539,34 @@
       b.className = 'knopf klein';
       b.textContent = 'Beispiel ' + (i + 1) + (/handschrift/i.test(name) ? ' (mit Notizen)' : '');
       b.title = name;
-      b.addEventListener('click', () => { zeigeBildFehler(''); ladeUrl('/beispiel/' + encodeURIComponent(name)); });
+      b.addEventListener('click', () => { zeigeBildFehler(''); datensatzInfo = ''; ladeUrl('/beispiel/' + encodeURIComponent(name)); });
       el.beispiele.appendChild(b);
     });
     el.beispiele.hidden = false;
   }).catch(() => {});
+
+  // Gelabelte EKGs aus daten/mendeley_ekg_bilder (Blind-Fälle sind ausgeblendet)
+  const KLASSEN_NAME = { normal: 'Normal', myokardinfarkt: 'Myokardinfarkt', zustand_nach_myokardinfarkt: 'Zustand nach Myokardinfarkt', abnormaler_herzschlag: 'Abnormaler Herzschlag' };
+  let datensatzBilder = [];
+  fetch('/api/datensatz').then((r) => r.json()).then(({ bilder }) => {
+    if (!bilder || !bilder.length) return;
+    datensatzBilder = bilder;
+    const sel = $('datensatzKlasse');
+    const anzahl = {};
+    bilder.forEach((b) => { anzahl[b.klasse] = (anzahl[b.klasse] || 0) + 1; });
+    sel.appendChild(new Option(`Alle Klassen (${bilder.length})`, ''));
+    Object.keys(anzahl).forEach((k) => sel.appendChild(new Option(`${KLASSEN_NAME[k] || k} (${anzahl[k]})`, k)));
+    $('datensatz').hidden = false;
+  }).catch(() => {});
+  $('datensatzLaden').addEventListener('click', () => {
+    const k = $('datensatzKlasse').value;
+    const auswahl = datensatzBilder.filter((b) => !k || b.klasse === k);
+    if (!auswahl.length) return;
+    const b = auswahl[Math.floor(Math.random() * auswahl.length)];
+    zeigeBildFehler('');
+    datensatzInfo = ` · Datensatz: ${b.datei.split('/').pop()} – Klasse laut Datensatz: ${KLASSEN_NAME[b.klasse] || b.klasse}`;
+    ladeUrl('/datensatz/' + b.datei.split('/').map(encodeURIComponent).join('/'));
+  });
 
   // ================= Vorschau mit Auswahl =================
   function zeichneVorschau() {
@@ -1250,6 +1281,47 @@
   const block = (titel) => { const b = txt('div', '', 'block'); b.appendChild(txt('h3', titel)); return b; };
   const einh = (v, e) => (v == null ? '—' : `${String(v).replace('.', ',')} ${e}`);
   let letzteMessung = null;
+  let letzterBefund = null;
+
+  // Strukturierter Befund (JSON) – fasst KI-Messung + lokale Einstufung zusammen.
+  // Keine neuen medizinischen Regeln: Ampel, Texte und Schwellen kommen aus bewerte() (spec.md).
+  function baueBefund(m, e) {
+    const w = e.werte;
+    const rh = m.rhythmus || {};
+    const rhythmus = [rh.regelmaessig === false ? 'unregelmäßig' : rh.regelmaessig ? 'regelmäßig' : null,
+      rh.p_vor_jedem_qrs ? 'P vor jedem QRS' : rh.p_vor_jedem_qrs === false ? 'nicht vor jedem QRS eine P-Welle' : null].filter(Boolean).join(', ') || null;
+    const fmt = (v) => String(v).replace('.', ',');
+    const stListe = LEADS.filter((l) => e.abl[l] && zahl(e.abl[l].st_mm)).map((l) => `${l} ${e.abl[l].st_mm > 0 ? '+' : ''}${fmt(e.abl[l].st_mm)} mm`);
+    const tListe = LEADS.filter((l) => e.abl[l] && zahl(e.abl[l].t_neg_mm)).map((l) => `${l} ${fmt(e.abl[l].t_neg_mm)} mm`);
+    const st_t = [stListe.length ? 'ST: ' + stListe.join(', ') : 'ST: keine Abweichung gemessen',
+      tListe.length ? 'T negativ: ' + tListe.join(', ') : 'T negativ: keine'].join(' · ');
+    const unsicherheiten = [...(m.bild?.probleme || []), ...(m.unsicherheiten || [])].filter(Boolean);
+    // Konfidenz nach spec 3: „hoch“ nur bei gut lesbarem Bild und eindeutigem Befund;
+    // „niedrig“, wenn Bildqualität oder fehlende Ableitungen das Ergebnis einschränken.
+    const konfidenz = m.bild?.qualitaet !== 'gut' || w.auswertbar < 12 ? 'niedrig'
+      : unsicherheiten.length ? 'nicht hoch – KI nennt Unsicherheiten' : 'hoch';
+    return {
+      beurteilbar: e.ampel !== 'GRAU',
+      ampel: e.ampel,
+      hauptbefund: e.ampel === 'GRAU' ? 'Nicht beurteilbar: ' + e.grau.join('; ')
+        : e.treffer.length ? e.treffer.filter((x) => x.farbe === e.ampel).map((x) => x.text).join(' · ')
+        : 'Keine Regel aus spec.md ausgelöst',
+      kritische_zeichen: e.treffer.filter((x) => x.farbe === 'ROT').map((x) => ({ zeichen: x.text, ableitungen: x.ableitungen, quelle: x.quelle })),
+      parameter: {
+        rhythmus,
+        frequenz: w.hf == null ? null : `${w.hf}/min`,
+        lagetyp: w.lagetyp ? `${w.lagetyp} (${w.achse}°)` : null,
+        pq: w.pq == null ? null : `${w.pq} ms`,
+        qrs: w.qrs == null ? null : `${w.qrs} ms`,
+        qtc: w.qtc == null ? null : `${w.qtc} ms`,
+        st_t,
+      },
+      differenzialdiagnosen: [], // laut spec 9 stellt die KI keine Diagnose; Inhalte nur durch das Medizin-Team
+      unsicherheiten,
+      konfidenz,
+      handlungshinweis: HANDLUNG[e.ampel],
+    };
+  }
 
   function zeigeBefund(m, scrollen = true) {
     letzteMessung = m;
@@ -1269,15 +1341,40 @@
     box.appendChild(amp);
 
     // Hauptbefund = wichtigste Regel
-    const haupt = e.ampel === 'GRAU' ? 'Nicht beurteilbar: ' + e.grau.join('; ')
-      : e.treffer.length ? e.treffer.filter((x) => x.farbe === e.ampel).map((x) => x.text).join(' · ')
-      : 'Keine Regel aus spec.md ausgelöst';
-    box.appendChild(txt('p', haupt, 'hauptbefund'));
-    box.appendChild(txt('div', `KI-Messung: Bildqualität ${String(m.bild?.qualitaet ?? '—').replace('maessig', 'mäßig')} · ${e.werte.auswertbar} von 12 Ableitungen auswertbar`, 'konfidenz'));
+    const b = baueBefund(m, e);
+    letzterBefund = b;
+    box.appendChild(txt('p', b.hauptbefund, 'hauptbefund'));
+    box.appendChild(txt('div', `Konfidenz: ${b.konfidenz} · Bildqualität ${String(m.bild?.qualitaet ?? '—').replace('maessig', 'mäßig')} · ${e.werte.auswertbar} von 12 Ableitungen auswertbar`, 'konfidenz'));
+
+    // Parameter direkt unter dem Hauptbefund
+    const bp = block('Parameter (aus KI-Messwerten lokal berechnet)');
+    const tab = document.createElement('table');
+    tab.className = 'param';
+    const p = b.parameter;
+    [['Rhythmus', p.rhythmus], ['Frequenz', p.frequenz && `${p.frequenz} (aus ${e.schlaege.length} Schlägen)`], ['Lagetyp', p.lagetyp],
+      ['PQ-Zeit', p.pq], ['QRS-Breite', p.qrs], ['QT / QTc (Bazett)', e.werte.qt == null ? null : `${e.werte.qt} ms / ${p.qtc ?? '—'}`],
+      ['ST / T', p.st_t], ['Schenkelblock', e.werte.schenkelblock]]
+      .forEach(([k, v]) => { const tr = document.createElement('tr'); tr.appendChild(txt('th', k)); tr.appendChild(txt('td', v || '—')); tab.appendChild(tr); });
+    bp.appendChild(tab);
+    box.appendChild(bp);
 
     const bh = block('Handlungshinweis');
-    bh.appendChild(txt('div', HANDLUNG[e.ampel], 'handlung'));
+    bh.appendChild(txt('div', b.handlungshinweis, 'handlung'));
     box.appendChild(bh);
+
+    if (b.kritische_zeichen.length) {
+      const bk = block('Kritische Zeichen');
+      const u = document.createElement('ul');
+      u.className = 'regeln';
+      b.kritische_zeichen.forEach((k) => {
+        const li = document.createElement('li');
+        li.appendChild(txt('span', k.zeichen + ' '));
+        k.ableitungen.forEach((a) => li.appendChild(txt('span', a, 'ableitung')));
+        u.appendChild(li);
+      });
+      bk.appendChild(u);
+      box.appendChild(bk);
+    }
 
     // Begründung
     const bw = block('Warum diese Farbe? – ausgelöste Regeln');
@@ -1317,19 +1414,6 @@
     if (pl) bz.appendChild(txt('div', pl.text, 'meldung ' + (pl.ok ? 'info' : 'fehler')));
     box.appendChild(bz);
 
-    // Parameter
-    const bp = block('Parameter (aus KI-Messwerten lokal berechnet)');
-    const tab = document.createElement('table');
-    tab.className = 'param';
-    const w = e.werte;
-    const rhText = m.rhythmus ? [m.rhythmus.regelmaessig === false ? 'unregelmäßig' : m.rhythmus.regelmaessig ? 'regelmäßig' : null,
-      m.rhythmus.p_vor_jedem_qrs ? 'P vor jedem QRS' : m.rhythmus.p_vor_jedem_qrs === false ? 'nicht vor jedem QRS eine P-Welle' : null].filter(Boolean).join(', ') : '—';
-    [['Rhythmus', rhText || '—'], ['Frequenz', w.hf == null ? '—' : `${w.hf}/min (aus ${e.schlaege.length} Schlägen)`], ['Lagetyp', w.lagetyp ? `${w.lagetyp} (${w.achse}°)` : '—'],
-      ['PQ-Zeit', einh(w.pq, 'ms')], ['QRS-Breite', einh(w.qrs, 'ms')], ['QT / QTc (Bazett)', w.qt == null ? '—' : `${w.qt} ms / ${w.qtc ?? '—'} ms`], ['Schenkelblock', w.schenkelblock]]
-      .forEach(([k, v]) => { const tr = document.createElement('tr'); tr.appendChild(txt('th', k)); tr.appendChild(txt('td', v)); tab.appendChild(tr); });
-    bp.appendChild(tab);
-    box.appendChild(bp);
-
     // Ableitungstabelle
     const ba = block('Messwerte je Ableitung (KI) – markiert = Regel ausgelöst');
     const scroll = txt('div', '', 'tabelle-scroll');
@@ -1365,6 +1449,14 @@
       bu.appendChild(u);
       box.appendChild(bu);
     }
+
+    // Strukturierter Befund als JSON (zum Prüfen und Weitergeben)
+    const bj = block('Befund als JSON');
+    const det = document.createElement('details');
+    det.appendChild(txt('summary', 'Anzeigen'));
+    det.appendChild(txt('pre', JSON.stringify(b, null, 2), 'json-ausgabe'));
+    bj.appendChild(det);
+    box.appendChild(bj);
 
     box.hidden = false;
     el.befundPruefung.hidden = false;

@@ -11,6 +11,8 @@ const PORT = Number(process.env.PORT) || 3000;
 const ROOT = __dirname;
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const BEISPIEL_DIR = path.join(ROOT, 'daten', 'beispielbilder');
+const MENDELEY_DIR = path.join(ROOT, 'daten', 'mendeley_ekg_bilder');
+const TESTFAELLE_REFERENZ = path.join(ROOT, 'daten', 'testfaelle', 'referenz.csv');
 const SYSTEM_PROMPT_DATEI = path.join(ROOT, 'prompt', 'system.md');
 const MAX_BODY = 12 * 1024 * 1024; // 12 MB
 const KI_TIMEOUT_MS = 90_000;
@@ -219,6 +221,30 @@ async function analyse(req, res) {
   }
 }
 
+// ---------- Mendeley-Datensatz (gelabelte EKG-Bilder) ----------
+// Blind-Fälle aus daten/testfaelle/referenz.csv werden ausgeblendet, damit sie bis zum Schluss ungesehen bleiben.
+
+function blindDateien() {
+  try {
+    return new Set(fs.readFileSync(TESTFAELLE_REFERENZ, 'utf8').split(/\r?\n/).slice(1)
+      .map((z) => z.split(';')).filter((s) => s[1] === 'Blind' && s[3]).map((s) => s[3].trim()));
+  } catch {
+    return new Set();
+  }
+}
+
+function datensatzListe() {
+  const blind = blindDateien();
+  try {
+    return fs.readFileSync(path.join(MENDELEY_DIR, 'uebersicht.csv'), 'utf8').split(/\r?\n/).slice(1)
+      .map((z) => z.split(';')).filter((s) => s[0] && s[1])
+      .map(([datei, klasse]) => ({ datei: datei.trim(), klasse: klasse.trim() }))
+      .filter((e) => !blind.has(e.datei));
+  } catch {
+    return [];
+  }
+}
+
 // ---------- Server ----------
 
 const server = http.createServer(async (req, res) => {
@@ -232,6 +258,17 @@ const server = http.createServer(async (req, res) => {
       dateien = fs.readdirSync(BEISPIEL_DIR).filter((d) => /\.(png|jpe?g)$/i.test(d)).sort();
     } catch {}
     return sendeJson(res, 200, { dateien });
+  }
+
+  if (req.method === 'GET' && url.pathname === '/api/datensatz') {
+    return sendeJson(res, 200, { bilder: datensatzListe() });
+  }
+
+  if (req.method === 'GET' && url.pathname.startsWith('/datensatz/')) {
+    const teil = decodeURIComponent(url.pathname.slice('/datensatz/'.length));
+    const erlaubt = datensatzListe().some((e) => e.datei === teil);
+    const datei = erlaubt ? sichererPfad(MENDELEY_DIR, encodeURIComponent(teil).replace(/%2F/g, '/')) : null;
+    return datei ? sendeDatei(res, datei) : sendeJson(res, 404, { fehler: 'Nicht gefunden' });
   }
 
   if (req.method === 'GET' && url.pathname.startsWith('/beispiel/')) {
