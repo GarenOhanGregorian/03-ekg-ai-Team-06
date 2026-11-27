@@ -15,7 +15,7 @@ const MENDELEY_DIR = path.join(ROOT, 'daten', 'mendeley_ekg_bilder');
 const TESTFAELLE_REFERENZ = path.join(ROOT, 'daten', 'testfaelle', 'referenz.csv');
 const SYSTEM_PROMPT_DATEI = path.join(ROOT, 'prompt', 'system.md');
 const MAX_BODY = 12 * 1024 * 1024; // 12 MB
-const KI_TIMEOUT_MS = 90_000;
+const KI_TIMEOUT_MS = Number(process.env.KI_TIMEOUT_MS) || 90_000; // bei ANTHROPIC_EFFORT=high ggf. höher setzen
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -222,7 +222,8 @@ async function analyse(req, res) {
 }
 
 // ---------- Mendeley-Datensatz (gelabelte EKG-Bilder) ----------
-// Blind-Fälle aus daten/testfaelle/referenz.csv werden ausgeblendet, damit sie bis zum Schluss ungesehen bleiben.
+// Blind-Fälle aus daten/testfaelle/referenz.csv und die Bilder in daten/zweitephase werden ausgeblendet,
+// damit sie bis zum Schluss ungesehen bleiben.
 
 function blindDateien() {
   try {
@@ -239,7 +240,8 @@ function datensatzListe() {
     return fs.readFileSync(path.join(MENDELEY_DIR, 'uebersicht.csv'), 'utf8').split(/\r?\n/).slice(1)
       .map((z) => z.split(';')).filter((s) => s[0] && s[1])
       .map(([datei, klasse]) => ({ datei: datei.trim(), klasse: klasse.trim() }))
-      .filter((e) => !blind.has(e.datei));
+      .filter((e) => !blind.has(e.datei))
+      .filter((e) => fs.existsSync(path.join(MENDELEY_DIR, e.datei))); // Bilder der zweiten Phase sind verschoben → ausgeblendet
   } catch {
     return [];
   }
