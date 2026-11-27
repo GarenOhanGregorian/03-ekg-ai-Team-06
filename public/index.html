@@ -206,6 +206,13 @@
   .ampel.GELB .zeichen { background: rgba(0,0,0,.12); }
   .ampel.GRÜN { background: var(--gruen); }
   .ampel.GRAU { background: var(--grau); }
+  .ampel.OFFEN { background: repeating-linear-gradient(135deg, #546e7a 0 14px, #607d8b 14px 28px); }
+  .anforderung { border-color: var(--akzent); }
+  .eingabe { display: grid; gap: 8px; margin-top: 12px; padding: 12px; border-radius: 10px; background: var(--flaeche); border: 1px solid var(--linie); }
+  .eingabe-zeile { display: grid; grid-template-columns: minmax(110px, 1fr) minmax(90px, 140px) auto; gap: 8px; align-items: center; font-size: 16px; }
+  .eingabe-zeile input, .eingabe-zeile select { font: inherit; min-height: 48px; padding: 0 10px; border-radius: 10px; border: 1.5px solid var(--linie); background: var(--flaeche-2); color: var(--text); width: 100%; }
+  .schritt-titel { font-weight: 800; font-size: 18px; margin: 4px 0; }
+  .schritt-text { margin: 0 0 6px; font-size: 17px; }
   .hauptbefund { font-size: 21px; font-weight: 700; margin: 0 0 4px; }
   .konfidenz { font-size: 14px; color: var(--text-2); margin-bottom: 16px; }
   .block { margin-top: 18px; }
@@ -1224,7 +1231,7 @@
       let befund;
       if (DEMO) {
         await new Promise((r) => setTimeout(r, 1200));
-        befund = DEMO_BEFUNDE[demoIndex++ % DEMO_BEFUNDE.length];
+        befund = JSON.parse(JSON.stringify(DEMO_BEFUNDE[demoIndex++ % DEMO_BEFUNDE.length])); // Kopie, damit das Beispiel unverändert bleibt
       } else {
         if (!navigator.onLine) throw new Error('Kein Internet. Bitte Verbindung prüfen und erneut versuchen.');
         const ctrl = new AbortController();
@@ -1299,9 +1306,10 @@
     ROT: 'Zeitkritischer Befund. Sofortige ärztliche Beurteilung und Vorgehen nach lokalem Protokoll (z. B. Voranmeldung Klinik mit Herzkatheterlabor bei Verdacht auf STEMI).',
     GELB: 'Auffälliger Befund. Ärztliche Beurteilung im klinischen Zusammenhang, Verlauf kontrollieren (Monitoring, Kontroll-EKG).',
     GRÜN: 'Keine akut kritischen Zeichen erkennbar. Ein unauffälliges EKG schließt eine akute Erkrankung nicht aus; klinische Beurteilung bleibt entscheidend.',
+    OFFEN: 'Noch keine Entscheidung möglich. Bitte die angeforderten Fotos aufnehmen – erst dann ist die Einstufung vollständig.',
     GRAU: 'EKG nicht beurteilbar. Neues Foto aufnehmen (gut beleuchtet, gerade von oben, ganzes EKG im Bild) oder EKG direkt am Gerät beurteilen.',
   };
-  const RANG = { GRAU: 4, ROT: 3, GELB: 2, GRÜN: 1 };
+  const RANG = { GRAU: 4, ROT: 3, GELB: 2, GRÜN: 1, OFFEN: 0 };
 
   const zahl = (x) => (typeof x === 'number' && isFinite(x) ? x : null);
   const median = (a) => { const s = a.filter((v) => v != null).sort((x, y) => x - y); return s.length ? s[Math.floor(s.length / 2)] : null; };
@@ -1336,11 +1344,13 @@
     const schlaege = ((m.rhythmusstreifen && m.rhythmusstreifen.schlaege) || []).filter((s) => zahl(s.t_r_s) != null).sort((a, b) => a.t_r_s - b.t_r_s);
     const rr = schlaege.slice(1).map((s, i) => s.t_r_s - schlaege[i].t_r_s).filter((v) => v > 0.15);
     const rrMed = median(rr);
-    const hf = rrMed ? Math.round(60 / rrMed) : null;
+    const hfManuell = zahl(m._hfManuell);
+    const hf = rrMed ? Math.round(60 / rrMed) : hfManuell != null ? Math.round(hfManuell) : null;
     const pq = zahl(iv.pq_ms) ?? median(schlaege.map((s) => zahl(s.pq_ms)));
     const qrs = zahl(iv.qrs_ms) ?? median(schlaege.map((s) => zahl(s.qrs_ms)));
     const qt = zahl(iv.qt_ms);
-    const qtc = qt && rrMed ? Math.round(qt / Math.sqrt(rrMed)) : null; // Bazett
+    const rrQt = rrMed || (hf ? 60 / hf : null);
+    const qtc = qt && rrQt ? Math.round(qt / Math.sqrt(rrQt)) : null; // Bazett
     const achse = zahl(m.achse_grad);
     const sb = m.schenkelblock || 'unklar';
     const auswertbar = LEADS.filter((l) => abl[l] && zahl(abl[l].st_mm) != null);
@@ -1420,9 +1430,13 @@
       if (ampel === 'ROT') hinweise.push('Bild eingeschränkt beurteilbar, kritischer Befund aber sichtbar – daher nicht GRAU (spec 4).');
       else ampel = 'GRAU';
     }
-    // Sichere Seite (spec 3)
-    if (ampel === 'GRÜN' && bild.qualitaet === 'maessig') { ampel = 'GELB'; t('GELB', 'Bildqualität nur mäßig – im Zweifel höhere Stufe', 'spec 3'); }
-    if (ampel === 'GRÜN' && hf == null) { ampel = 'GELB'; t('GELB', 'Frequenz nicht bestimmbar – im Zweifel höhere Stufe', 'spec 3'); }
+    // Vollständigkeit (spec 3): fehlt Wesentliches, gibt es keine endgültige Ampel – ROT wird immer sofort gezeigt
+    const bed = bedarf(m);
+    let vorlaeufig = false, eingeschraenkt = false;
+    if (ampel !== 'ROT' && ampel !== 'GRAU' && bed.wesentlich.length) {
+      if (m._ohne) eingeschraenkt = true, hinweise.push('Bewusst entschieden OHNE: ' + bed.wesentlich.join(', ') + ' – Ergebnis eingeschränkt.');
+      else { vorlaeufig = true; if (ampel === 'GRÜN') ampel = 'OFFEN'; }
+    }
 
     // Lokalisation (spec 7) nur bei ST-Hebung oder Q-Zacken
     const lokal = [];
@@ -1431,7 +1445,7 @@
 
     treffer.sort((a, b) => RANG[b.farbe] - RANG[a.farbe]);
     return {
-      ampel, treffer, grau, hinweise, lokal, abl, schlaege, rr,
+      ampel, vorlaeufig, eingeschraenkt, bedarf: bed, treffer, grau, hinweise, lokal, abl, schlaege, rr,
       werte: { hf, rrMed, pq, qrs, qt, qtc, achse, lagetyp: lt, schenkelblock: sb, auswertbar: auswertbar.length },
       markiert: new Set(treffer.flatMap((x) => x.ableitungen)),
     };
@@ -1445,6 +1459,7 @@
     GELB: { zeichen: '▲', text: 'auffällig' },
     GRÜN: { zeichen: '✓', text: 'keine akut kritischen Zeichen' },
     GRAU: { zeichen: '?', text: 'nicht beurteilbar' },
+    OFFEN: { zeichen: '…', text: 'noch nicht entscheidbar – Fotos fehlen' },
   };
   const FARBE = { ROT: 'var(--rot)', GELB: 'var(--gelb)', GRÜN: 'var(--gruen)', GRAU: 'var(--grau)' };
 
@@ -1540,6 +1555,12 @@
     }
     rs.schlaege = s;
 
+    if (m._hfManuell != null && !imBereich(zahl(m._hfManuell), PLAUSI.hf)) { hinweise.push(`Frequenz von Hand „${m._hfManuell}“ unplausibel – verworfen`); m._hfManuell = null; }
+
+    // „unsicher“-Liste der KI: nur erlaubte Einträge
+    const ERLAUBT_UNSICHER = new Set([...LEADS, 'rhythmusstreifen', 'pq', 'qrs', 'qt', 'achse', 'schenkelblock']);
+    m.unsicher = Array.isArray(m.unsicher) ? [...new Set(m.unsicher.map(String).filter((k) => ERLAUBT_UNSICHER.has(k)))] : [];
+
     // Widersprüche (die ernstere Deutung bleibt, Warnung)
     const rh = m.rhythmus || {};
     if (rh.flimmerwellen && rh.p_vor_jedem_qrs) hinweise.push('Widerspruch: Flimmerwellen UND P-Welle vor jedem QRS gemeldet – Vorhofflimmern bleibt gewertet, bitte prüfen');
@@ -1585,16 +1606,17 @@
     amp.innerHTML = '<div class="zeichen" aria-hidden="true"></div><div><div class="farbe"></div><div class="bedeutung"></div></div>';
     amp.querySelector('.zeichen').textContent = AMPEL[e.ampel].zeichen;
     amp.querySelector('.farbe').textContent = e.ampel;
-    amp.querySelector('.bedeutung').textContent = AMPEL[e.ampel].text + ' · lokal entschieden nach spec.md';
+    amp.querySelector('.bedeutung').textContent = AMPEL[e.ampel].text + (e.vorlaeufig && e.ampel === 'GELB' ? ' · VORLÄUFIG – Fotos fehlen' : '') + (e.eingeschraenkt ? ' · EINGESCHRÄNKT – ohne ' + e.bedarf.wesentlich.join(', ') : '') + ' · lokal entschieden nach spec.md';
     box.appendChild(amp);
 
     // Hauptbefund = wichtigste Regel
     const haupt = e.ampel === 'GRAU' ? 'Nicht beurteilbar: ' + e.grau.join('; ')
-      : e.treffer.length ? e.treffer.filter((x) => x.farbe === e.ampel).map((x) => x.text).join(' · ')
+      : e.ampel === 'OFFEN' ? 'Noch nicht entscheidbar – fehlt oder unsicher: ' + e.bedarf.wesentlich.join(', ')
+      : e.treffer.length ? (e.vorlaeufig ? 'Vorläufig: ' : '') + e.treffer.filter((x) => x.farbe === e.ampel).map((x) => x.text).join(' · ')
       : 'Keine Regel aus spec.md ausgelöst';
     box.appendChild(txt('p', haupt, 'hauptbefund'));
     box.appendChild(txt('div', `KI-Messung: Bildqualität ${String(m.bild?.qualitaet ?? '—').replace('maessig', 'mäßig')} · ${e.werte.auswertbar} von 12 Ableitungen auswertbar`, 'konfidenz'));
-    if (m._nachgemessen && m._nachgemessen.length) box.appendChild(txt('div', '📷 Per Detailfoto nachgemessen: ' + m._nachgemessen.join(', '), 'meldung info'));
+    if (m._nachgemessen && m._nachgemessen.length) box.appendChild(txt('div', 'Ergänzt (📷 = Detailfoto, ✍ = von Hand): ' + m._nachgemessen.join(', '), 'meldung info'));
     if (pl.hinweise.length) {
       const bpl = txt('div', '', 'nachbessern block');
       bpl.appendChild(txt('h3', '⚠ Plausibilitätsprüfung der KI-Messung'));
@@ -1604,20 +1626,45 @@
       box.appendChild(bpl);
     }
 
-    // Nicht erkannte Punkte → gezielt mit Detailfoto nachmessen
-    const fehl = fehlendePunkte(m);
-    if (fehl.punkte.length && e.ampel !== 'ROT' && m.bild?.ekg_erkennbar !== false) {
-      const nb = txt('div', '', 'nachbessern block');
-      nb.appendChild(txt('h3', 'Nicht erkannt – gezielt nachmessen'));
-      const u = document.createElement('ul');
-      fehl.punkte.forEach((p) => { const li = txt('li', p.label); li.appendChild(txt('small', p.hinweis)); u.appendChild(li); });
-      nb.appendChild(u);
-      const kn = txt('button', '📷 Detailfoto nur für diese Punkte', 'knopf');
-      kn.addEventListener('click', () => detailfoto(fehl.anfrage));
-      nb.appendChild(kn);
-      nb.appendChild(txt('div', '', 'meldung fehler'));
-      nb.lastChild.hidden = true;
-      nb.lastChild.id = 'nachFehler';
+    // Gezielte Foto-Anforderung: ein Foto nach dem anderen, bis entschieden werden kann
+    const gr = e.bedarf.gruppen;
+    if (gr.length && e.ampel !== 'ROT' && e.ampel !== 'GRAU' && m.bild?.ekg_erkennbar !== false && !(m._ohne && !gr.some((g) => g.wesentlich))) {
+      const g = gr[0];
+      const wes = gr.filter((x) => x.wesentlich).length;
+      const nb = txt('div', '', 'nachbessern anforderung block');
+      nb.appendChild(txt('h3', g.wesentlich && !m._ohne
+        ? `Für eine sichere Entscheidung brauche ich noch ${wes} Foto${wes > 1 ? 's' : ''}`
+        : 'Optional: genauere Werte'));
+      nb.appendChild(txt('div', `Foto 1 von ${gr.length}: ${g.titel}`, 'schritt-titel'));
+      nb.appendChild(txt('p', g.anweisung, 'schritt-text'));
+      nb.appendChild(txt('div', 'Gebraucht für: ' + g.punkte.join(', '), 'leise'));
+      if (g.versuche >= MAX_VERSUCHE) nb.appendChild(txt('div', `Schon ${g.versuche} Versuche für dieses Foto. Wenn es nicht besser geht: „Ohne diese Punkte entscheiden“.`, 'meldung fehler'));
+      const reihe = txt('div', '', 'knopfreihe');
+      reihe.style.marginTop = '10px';
+      const kn = txt('button', '📷 Dieses Foto aufnehmen', 'knopf haupt');
+      kn.addEventListener('click', () => detailfoto(g.anfrage));
+      reihe.appendChild(kn);
+      const mehr = txt('button', '📷 Mehrere Fotos auf einmal', 'knopf klein');
+      mehr.title = 'Mehrere Bilder aus der Galerie wählen – jedes wird einzeln geprüft und zugeordnet';
+      mehr.addEventListener('click', () => mehrereFotos(e.bedarf.gesamt));
+      reihe.appendChild(mehr);
+      const hand = txt('button', '✍ Werte selbst eingeben', 'knopf ' + (g.versuche >= 1 ? 'haupt' : 'klein'));
+      hand.addEventListener('click', () => eingabeFormular(gr, formular));
+      reihe.appendChild(hand);
+      if (g.wesentlich && !m._ohne) {
+        const ohne = txt('button', 'Ohne diese Punkte entscheiden', 'knopf klein');
+        ohne.addEventListener('click', () => { letzteMessung._ohne = true; zeigeBefund(letzteMessung); });
+        reihe.appendChild(ohne);
+      }
+      nb.appendChild(reihe);
+      if (g.versuche >= 1) nb.appendChild(txt('div', 'Foto hat nicht gereicht? Werte einfach selbst ablesen und eintragen.', 'leise'));
+      const formular = txt('div', '', 'eingabe');
+      formular.hidden = true;
+      nb.appendChild(formular);
+      if (gr.length > 1) nb.appendChild(txt('div', 'Danach: ' + gr.slice(1).map((x) => `${x.titel} (${x.punkte.join(', ')})`).join(' · '), 'leise'));
+      const fe = txt('div', '', 'meldung fehler');
+      fe.hidden = true; fe.id = 'nachFehler';
+      nb.appendChild(fe);
       box.appendChild(nb);
     }
 
@@ -1627,7 +1674,9 @@
 
     // Begründung
     const bw = block('Warum diese Farbe? – ausgelöste Regeln');
-    if (!e.treffer.length && !e.grau.length) bw.appendChild(txt('p', 'Keine ROT- oder GELB-Regel erfüllt → GRÜN (spec 6.3).', 'leise'));
+    if (!e.treffer.length && !e.grau.length) bw.appendChild(txt('p', e.ampel === 'OFFEN'
+      ? 'Bisher keine ROT- oder GELB-Regel erfüllt. Endgültig erst, wenn die fehlenden Teile gemessen sind (spec 3).'
+      : 'Keine ROT- oder GELB-Regel erfüllt → GRÜN (spec 6.3).', 'leise'));
     const ul = document.createElement('ul');
     ul.className = 'regeln';
     e.grau.forEach((g) => { const li = document.createElement('li'); li.innerHTML = '<span class="pille" style="background:var(--grau)">GRAU</span>'; li.appendChild(txt('span', g + ' ')); li.appendChild(txt('span', 'spec 4', 'quelle')); ul.appendChild(li); });
@@ -1670,7 +1719,7 @@
     const w = e.werte;
     const rhText = m.rhythmus ? [m.rhythmus.regelmaessig === false ? 'unregelmäßig' : m.rhythmus.regelmaessig ? 'regelmäßig' : null,
       m.rhythmus.p_vor_jedem_qrs ? 'P vor jedem QRS' : m.rhythmus.p_vor_jedem_qrs === false ? 'nicht vor jedem QRS eine P-Welle' : null].filter(Boolean).join(', ') : '—';
-    [['Rhythmus', rhText || '—'], ['Frequenz', w.hf == null ? '—' : `${w.hf}/min (aus ${e.schlaege.length} Schlägen)`], ['Lagetyp', w.lagetyp ? `${w.lagetyp} (${w.achse}°)` : '—'],
+    [['Rhythmus', rhText || '—'], ['Frequenz', w.hf == null ? '—' : e.schlaege.length >= 2 ? `${w.hf}/min (aus ${e.schlaege.length} Schlägen)` : `${w.hf}/min (✍ von Hand)`], ['Lagetyp', w.lagetyp ? `${w.lagetyp} (${w.achse}°)` : '—'],
       ['PQ-Zeit', einh(w.pq, 'ms')], ['QRS-Breite', einh(w.qrs, 'ms')], ['QT / QTc (Bazett)', w.qt == null ? '—' : `${w.qt} ms / ${w.qtc ?? '—'} ms`], ['Schenkelblock', w.schenkelblock]]
       .forEach(([k, v]) => { const tr = document.createElement('tr'); tr.appendChild(txt('th', k)); tr.appendChild(txt('td', v)); tab.appendChild(tr); });
     bp.appendChild(tab);
@@ -1694,7 +1743,7 @@
         tr.appendChild(txt('td', s == null ? '—' : (s > 0 ? '+' : '') + String(s).replace('.', ',')));
         tr.appendChild(txt('td', zahl(a.t_neg_mm) ? String(a.t_neg_mm).replace('.', ',') : '–'));
         tr.appendChild(txt('td', a.qs ? 'QS' : zahl(a.q_ms) ? `${a.q_ms} / ${String(a.q_tief_mm ?? '—').replace('.', ',')}` : '–'));
-        tr.appendChild(txt('td', [a._detail ? '📷 Detailfoto' : '', a.t_spitz_hoch ? 'T spitz' : '', zahl(a.r_ms) != null ? `R ${a.r_ms} ms, R/S ${String(a.r_s ?? '—').replace('.', ',')}` : ''].filter(Boolean).join(' · ') || ''));
+        tr.appendChild(txt('td', [(m.unsicher || []).includes(l) ? '⚠ unsicher' : '', a._detail ? '📷 Detailfoto' : '', a._manuell ? '✍ von Hand' : '', a.t_spitz_hoch ? 'T spitz' : '', zahl(a.r_ms) != null ? `R ${a.r_ms} ms, R/S ${String(a.r_s ?? '—').replace('.', ',')}` : ''].filter(Boolean).join(' · ') || ''));
       }
       tb.appendChild(tr);
     });
@@ -1719,42 +1768,70 @@
   }
 
   // ================= Nachmessung per Detailfoto =================
-  function fehlendePunkte(m) {
-    const punkte = [];
-    const anfrage = {};
-    const abl = LEADS.filter((l) => !(m.ableitungen && m.ableitungen[l] && zahl(m.ableitungen[l].st_mm) != null && !m.ableitungen[l]._unplausibel));
-    if (abl.length) {
-      anfrage.ableitungen = abl;
-      punkte.push({ label: 'Ableitungen ' + abl.join(', '), hinweis: 'Genau diese Ableitungen nah, scharf und gerade fotografieren.' });
-    }
-    const schlaege = (m.rhythmusstreifen && m.rhythmusstreifen.schlaege) || [];
-    if (schlaege.filter((s) => zahl(s.t_r_s) != null).length < 2) {
-      anfrage.rhythmusstreifen = true;
-      punkte.push({ label: 'Herzfrequenz / Rhythmus (Zeitstrahl)', hinweis: 'Den langen Rhythmusstreifen (meist unten, Ableitung II) komplett fotografieren.' });
-    }
-    const iv = ['pq_ms', 'qrs_ms', 'qt_ms'].filter((k) => zahl((m.intervalle || {})[k]) == null);
-    if (iv.length) {
-      anfrage.intervalle = iv;
-      punkte.push({ label: iv.map((k) => ({ pq_ms: 'PQ-Zeit', qrs_ms: 'QRS-Breite', qt_ms: 'QT-Zeit' })[k]).join(', '), hinweis: 'Eine Ableitung mit deutlicher P- und T-Welle (z. B. II) nah fotografieren.' });
-    }
-    if (zahl(m.achse_grad) == null) {
-      anfrage.achse = true;
-      punkte.push({ label: 'Lagetyp (Achse)', hinweis: 'Die Extremitätenableitungen I, II, III, aVR, aVL, aVF fotografieren.' });
-    }
-    if (!m.schenkelblock || m.schenkelblock === 'unklar') {
-      anfrage.schenkelblock = true;
-      punkte.push({ label: 'Schenkelblock', hinweis: 'V1 und V6 nah fotografieren.' });
-    }
-    // Kontroll-Ableitung: schon gemessen, wird auf dem Detailfoto mitgemessen → gleiches EKG?
-    if (punkte.length) {
-      const bekannt = LEADS.filter((l) => !abl.includes(l) && m.ableitungen && m.ableitungen[l] && zahl(m.ableitungen[l].st_mm) != null && !m.ableitungen[l]._unplausibel);
-      if (bekannt.length) {
-        const ziel = abl.length ? LEADS.indexOf(abl[0]) : LEADS.indexOf('II');
-        anfrage.anker = bekannt.reduce((a, b) => (Math.abs(LEADS.indexOf(b) - ziel) < Math.abs(LEADS.indexOf(a) - ziel) ? b : a));
-        punkte.push({ label: `Kontrolle: Ableitung ${anfrage.anker} mit aufs Foto nehmen`, hinweis: 'Damit prüft die App, dass das Detailfoto vom selben EKG stammt.' });
+  // ================= Bedarf: Was fehlt noch für eine Entscheidung? (spec 3) =================
+  // Wesentlich: alle 12 Ableitungen (ST), Zeitstrahl, PQ, QRS, QT. Optional: Achse, Schenkelblock.
+  const INTERVALL_KURZ = { pq_ms: 'pq', qrs_ms: 'qrs', qt_ms: 'qt' };
+  const INTERVALL_NAME = { pq_ms: 'PQ', qrs_ms: 'QRS', qt_ms: 'QT' };
+  const GRUPPEN_FOTO = [
+    { id: 'brust', leads: ['V1', 'V2', 'V3', 'V4', 'V5', 'V6'], titel: 'Brustwandableitungen' },
+    { id: 'extrem', leads: ['I', 'II', 'III', 'aVR', 'aVL', 'aVF'], titel: 'Extremitätenableitungen' },
+    { id: 'rhythmus', leads: [], titel: 'Rhythmusstreifen' },
+  ];
+  const MAX_VERSUCHE = 3;
+
+  function bedarf(m) {
+    const unsich = new Set(m.unsicher || []);
+    const a = m.ableitungen || {};
+    const leadFehlt = (l) => !a[l] || zahl(a[l].st_mm) == null || a[l]._unplausibel || unsich.has(l);
+    const schlaege = ((m.rhythmusstreifen && m.rhythmusstreifen.schlaege) || []).filter((s) => zahl(s.t_r_s) != null);
+    const zeitFehlt = (schlaege.length < 2 && zahl(m._hfManuell) == null) || unsich.has('rhythmusstreifen');
+    const ivFehlt = Object.keys(INTERVALL_KURZ).filter((k) => zahl((m.intervalle || {})[k]) == null || unsich.has(INTERVALL_KURZ[k]));
+    const achseFehlt = zahl(m.achse_grad) == null || unsich.has('achse');
+    const sbFehlt = !m.schenkelblock || m.schenkelblock === 'unklar' || unsich.has('schenkelblock');
+    const versuche = m._versuche || {};
+    const bekannt = LEADS.filter((l) => !leadFehlt(l));
+
+    const gruppen = [];
+    GRUPPEN_FOTO.forEach((g) => {
+      const leads = g.leads.filter(leadFehlt);
+      const anfrage = { _gruppe: g.id };
+      const punkte = [];
+      let wesentlich = false;
+      if (leads.length) { anfrage.ableitungen = leads; punkte.push(...leads); wesentlich = true; }
+      if (g.id === 'brust' && sbFehlt) { anfrage.schenkelblock = true; punkte.push('Schenkelblock (optional)'); }
+      if (g.id === 'extrem' && achseFehlt) { anfrage.achse = true; punkte.push('Achse (optional)'); }
+      if (g.id === 'rhythmus') {
+        if (zeitFehlt) { anfrage.rhythmusstreifen = true; punkte.push('Zeitstrahl / Frequenz'); wesentlich = true; }
+        if (ivFehlt.length) { anfrage.intervalle = ivFehlt; punkte.push(...ivFehlt.map((k) => INTERVALL_NAME[k])); wesentlich = true; }
       }
-    }
-    return { punkte, anfrage };
+      if (!punkte.length) return;
+      // Kontroll-Ableitung: bekannt, möglichst aus derselben Gruppe und nahe an der ersten fehlenden
+      const ziel = leads.length ? LEADS.indexOf(leads[0]) : LEADS.indexOf('II');
+      const kandidaten = bekannt.filter((l) => g.leads.includes(l));
+      const pool = g.id === 'rhythmus' ? (bekannt.includes('II') ? ['II'] : bekannt) : (kandidaten.length ? kandidaten : bekannt);
+      if (pool.length) anfrage.anker = pool.reduce((x, y) => (Math.abs(LEADS.indexOf(y) - ziel) < Math.abs(LEADS.indexOf(x) - ziel) ? y : x));
+      let anweisung;
+      if (g.id === 'rhythmus') anweisung = 'Den langen Rhythmusstreifen (meist unten, Ableitung II) komplett, nah und scharf fotografieren.';
+      else if (leads.length) anweisung = `${g.titel} ${leads.join(', ')} nah, scharf und gerade fotografieren.`;
+      else anweisung = `${g.titel} ${g.leads.join(', ')} fotografieren.`;
+      if (anfrage.anker) anweisung += ` Bitte ${anfrage.anker} zur Kontrolle mit aufs Foto nehmen.`;
+      gruppen.push({ id: g.id, titel: g.titel, anweisung, anfrage, punkte, wesentlich, versuche: versuche[g.id] || 0 });
+    });
+    gruppen.sort((x, y) => Number(y.wesentlich) - Number(x.wesentlich));
+    const wesentlich = [
+      ...LEADS.filter(leadFehlt),
+      ...(zeitFehlt ? ['Zeitstrahl'] : []),
+      ...ivFehlt.map((k) => INTERVALL_NAME[k]),
+    ];
+    // Alles Fehlende in einer Anfrage (für „mehrere Fotos auf einmal“); Kontrolle über alle bekannten Ableitungen
+    const gesamt = { _gruppen: gruppen.map((g) => g.id), kontrolle: bekannt };
+    gruppen.forEach((g) => {
+      const a = g.anfrage;
+      if (a.ableitungen) gesamt.ableitungen = [...(gesamt.ableitungen || []), ...a.ableitungen];
+      if (a.intervalle) gesamt.intervalle = [...new Set([...(gesamt.intervalle || []), ...a.intervalle])];
+      ['rhythmusstreifen', 'achse', 'schenkelblock'].forEach((k) => { if (a[k]) gesamt[k] = true; });
+    });
+    return { gruppen, wesentlich, gesamt };
   }
 
   function zusammenfuehren(m, n, anfrage) {
@@ -1768,7 +1845,7 @@
     neu.intervalle = neu.intervalle || {};
     (anfrage.intervalle || []).forEach((k) => {
       const v = zahl(n.intervalle && n.intervalle[k]);
-      if (v != null) { neu.intervalle[k] = v; geholt.push({ pq_ms: 'PQ', qrs_ms: 'QRS', qt_ms: 'QT' }[k]); }
+      if (v != null) { neu.intervalle[k] = v; geholt.push(INTERVALL_NAME[k]); }
     });
     if (anfrage.rhythmusstreifen && n.rhythmusstreifen && (n.rhythmusstreifen.schlaege || []).length >= 2) {
       neu.rhythmusstreifen = n.rhythmusstreifen;
@@ -1777,94 +1854,203 @@
     }
     if (anfrage.achse && zahl(n.achse_grad) != null) { neu.achse_grad = n.achse_grad; geholt.push('Achse'); }
     if (anfrage.schenkelblock && ['keiner', 'RSB', 'LSB'].includes(n.schenkelblock)) { neu.schenkelblock = n.schenkelblock; geholt.push('Schenkelblock'); }
+    // „unsicher“-Liste: nur Teile, die wirklich neu geholt wurden, gelten als geklärt – außer die KI meldet sie wieder als unsicher
+    const KURZ = { PQ: 'pq', QRS: 'qrs', QT: 'qt', Zeitstrahl: 'rhythmusstreifen', Achse: 'achse', Schenkelblock: 'schenkelblock' };
+    const geholtKeys = new Set(geholt.map((g) => KURZ[g] || g));
+    neu.unsicher = [...(neu.unsicher || []).filter((k) => !geholtKeys.has(k)), ...((n.unsicher || []).filter((k) => geholtKeys.has(k)))];
     neu.unsicherheiten = [...(neu.unsicherheiten || []), ...((n.unsicherheiten || []).filter(Boolean).map((x) => 'Detailfoto: ' + x))];
     neu._nachgemessen = [...(m._nachgemessen || []), ...geholt];
+    neu._versuche = { ...(m._versuche || {}) };
+    (anfrage._gruppen || [anfrage._gruppe]).forEach((g) => { neu._versuche[g] = (neu._versuche[g] || 0) + 1; });
+    if (!geholt.length) neu._nachgemessen = m._nachgemessen || [];
     return { neu, geholt };
   }
 
   const ANKER_TOLERANZ = { st_mm: 1.0, t_neg_mm: 1.5 }; // je Messung ca. ±0,5 mm Ablesefehler
   let nachLaeuft = false;
-  function detailfoto(anfrage) {
-    if (nachLaeuft || !letzteMessung) return;
+
+  function nachFehler(text, art = 'fehler') {
+    const f = $('nachFehler');
+    if (f) { f.textContent = text; f.hidden = !text; f.className = 'meldung ' + art; }
+  }
+
+  function fotoWaehlen(mehrere, weiter) {
     const inp = document.createElement('input');
-    inp.type = 'file'; inp.accept = 'image/*'; inp.setAttribute('capture', 'environment');
-    inp.addEventListener('change', () => {
-      const f = inp.files && inp.files[0];
-      if (!f) return;
-      const url = URL.createObjectURL(f);
-      const img = new Image();
-      img.onload = () => { URL.revokeObjectURL(url); nachmessen(img, anfrage); };
-      img.onerror = () => { URL.revokeObjectURL(url); nachFehler('Das Detailfoto konnte nicht geöffnet werden.'); };
-      img.src = url;
-    });
+    inp.type = 'file'; inp.accept = 'image/*';
+    if (mehrere) inp.multiple = true; else inp.setAttribute('capture', 'environment');
+    inp.addEventListener('change', () => { const fs = [...(inp.files || [])]; if (fs.length) weiter(fs); });
     inp.click();
   }
 
-  function nachFehler(text) {
-    const f = $('nachFehler');
-    if (f) { f.textContent = text; f.hidden = !text; }
+  function ladeAlsCanvas(datei) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(datei);
+      const img = new Image();
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        const w0 = img.naturalWidth, h0 = img.naturalHeight;
+        const s = Math.min(1, MAX_KANTE / Math.max(w0, h0));
+        const c = document.createElement('canvas');
+        c.width = Math.round(w0 * s); c.height = Math.round(h0 * s);
+        const ctx = c.getContext('2d', { willReadFrequently: true });
+        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        resolve({ c, ctx, w0, h0 });
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Foto konnte nicht geöffnet werden')); };
+      img.src = url;
+    });
   }
 
-  async function nachmessen(img, anfrage) {
-    const w0 = img.naturalWidth, h0 = img.naturalHeight;
-    const s = Math.min(1, MAX_KANTE / Math.max(w0, h0));
-    const c = document.createElement('canvas');
-    c.width = Math.round(w0 * s); c.height = Math.round(h0 * s);
-    const ctx = c.getContext('2d', { willReadFrequently: true });
-    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
-    ctx.drawImage(img, 0, 0, c.width, c.height);
-    // dieselbe lokale Bildprüfung wie beim Hauptfoto
+  // Ein Detailfoto messen. Liefert die KI-Antwort oder wirft einen verständlichen Fehler.
+  async function messeDetail(datei, anfrage) {
+    const { c, ctx, w0, h0 } = await ladeAlsCanvas(datei);
     const check = bildPruefen(ctx.getImageData(0, 0, c.width, c.height), { w0, h0, winkel: 0 }, null);
     const schlecht = check.punkte.filter((x) => x.status === 'fail' && x.titel !== 'Ausrichtung');
-    if (schlecht.length) return nachFehler('Detailfoto nicht gut lesbar: ' + schlecht.map((x) => `${x.titel} – ${x.text}`).join('; ') + '. Bitte nochmal aufnehmen.');
+    if (schlecht.length) throw new Error('nicht gut lesbar (' + schlecht.map((x) => x.titel).join(', ') + ')');
+    if (DEMO) { await new Promise((r) => setTimeout(r, 800)); return DEMO_NACHMESSUNG(anfrage); }
+    const antwort = await fetch('/api/nachmessung', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ bild: c.toDataURL('image/jpeg', 0.9), fehlend: anfrage }),
+    }).catch(() => { throw new Error('Server nicht erreichbar'); });
+    const daten = await antwort.json().catch(() => ({}));
+    if (!antwort.ok || !daten.messung) throw new Error(daten.fehler || 'Nachmessung fehlgeschlagen');
+    return daten.messung;
+  }
 
+  // Gleiches EKG? Alle Kontroll-Ableitungen vergleichen, die auf beiden Messungen vorhanden sind.
+  function kontrolliere(n, anfrage) {
+    const leads = [...new Set([...(anfrage.anker ? [anfrage.anker] : []), ...(anfrage.kontrolle || [])])];
+    const alt = letzteMessung.ableitungen || {};
+    const vergleich = leads.filter((l) => n.ableitungen && n.ableitungen[l] && zahl(n.ableitungen[l].st_mm) != null && alt[l] && zahl(alt[l].st_mm) != null);
+    if (!vergleich.length) {
+      return { ok: false, text: anfrage.anker ? `Kontroll-Ableitung ${anfrage.anker} ist auf dem Foto nicht ablesbar – bitte mit aufs Foto nehmen.` : 'keine schon bekannte Ableitung auf dem Foto – Zuordnung zum EKG nicht prüfbar.' };
+    }
+    for (const l of vergleich) {
+      const a = alt[l], b = n.ableitungen[l];
+      const abwST = Math.abs(b.st_mm - a.st_mm);
+      const abwT = Math.abs(Math.abs(zahl(b.t_neg_mm) ?? 0) - Math.abs(zahl(a.t_neg_mm) ?? 0));
+      if (abwST > ANKER_TOLERANZ.st_mm || abwT > ANKER_TOLERANZ.t_neg_mm || Boolean(b.qs) !== Boolean(a.qs)) {
+        return { ok: false, text: `passt nicht zum ersten EKG (Kontroll-Ableitung ${l}: ST ${a.st_mm} → ${b.st_mm} mm). Ist es dasselbe EKG?` };
+      }
+    }
+    return { ok: true, text: 'Kontrolle über ' + vergleich.join(', ') };
+  }
+
+  function ladeAnzeige(an) {
+    el.befund.hidden = an; el.befundPruefung.hidden = an; el.laden.hidden = !an;
+  }
+
+  // Einzelnes Detailfoto für eine Gruppe
+  function detailfoto(anfrage) {
+    if (nachLaeuft || !letzteMessung) return;
+    fotoWaehlen(false, (dateien) => verarbeiteFotos(dateien, anfrage));
+  }
+
+  // Mehrere Fotos auf einmal: alles Fehlende anfragen, Kontrolle über alle bekannten Ableitungen
+  function mehrereFotos(gesamt) {
+    if (nachLaeuft || !letzteMessung) return;
+    fotoWaehlen(true, (dateien) => verarbeiteFotos(dateien, gesamt));
+  }
+
+  async function verarbeiteFotos(dateien, anfrage) {
     nachLaeuft = true;
-    nachFehler('');
-    el.befund.hidden = true;
-    el.befundPruefung.hidden = true;
-    el.laden.hidden = false;
+    ladeAnzeige(true);
     const start = Date.now();
-    el.sekunden.textContent = '0';
     const uhr = setInterval(() => { el.sekunden.textContent = Math.floor((Date.now() - start) / 1000); }, 250);
+    const bericht = [];
+    let m = letzteMessung, alleGeholt = [];
     try {
-      let n;
-      if (DEMO) {
-        await new Promise((r) => setTimeout(r, 1000));
-        n = DEMO_NACHMESSUNG(anfrage);
-      } else {
-        const antwort = await fetch('/api/nachmessung', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ bild: c.toDataURL('image/jpeg', 0.9), fehlend: anfrage }),
-        }).catch(() => { throw new Error('Der Server ist nicht erreichbar.'); });
-        const daten = await antwort.json().catch(() => ({}));
-        if (!antwort.ok || !daten.messung) throw new Error(daten.fehler || 'Die Nachmessung ist fehlgeschlagen.');
-        n = daten.messung;
-      }
-      // Gleiches EKG? Kontroll-Ableitung vergleichen (Papier-mm, gleiche Verstärkung)
-      if (anfrage.anker) {
-        const alt = (letzteMessung.ableitungen || {})[anfrage.anker] || {};
-        const neuA = n.ableitungen && n.ableitungen[anfrage.anker];
-        if (!neuA || zahl(neuA.st_mm) == null) {
-          throw new Error(`Kontroll-Ableitung ${anfrage.anker} ist auf dem Detailfoto nicht ablesbar. Bitte ${anfrage.anker} mit aufs Foto nehmen und erneut versuchen.`);
-        }
-        const abwST = Math.abs(neuA.st_mm - (zahl(alt.st_mm) ?? 0));
-        const abwT = Math.abs(Math.abs(zahl(neuA.t_neg_mm) ?? 0) - Math.abs(zahl(alt.t_neg_mm) ?? 0));
-        if (abwST > ANKER_TOLERANZ.st_mm || abwT > ANKER_TOLERANZ.t_neg_mm || Boolean(neuA.qs) !== Boolean(alt.qs)) {
-          throw new Error(`Detailfoto passt nicht zum ersten EKG: Kontroll-Ableitung ${anfrage.anker} weicht ab (ST ${alt.st_mm} → ${neuA.st_mm} mm). Ist es dasselbe EKG? Werte wurden NICHT übernommen.`);
+      for (let i = 0; i < dateien.length; i++) {
+        const nr = dateien.length > 1 ? `Foto ${i + 1}: ` : '';
+        try {
+          const n = await messeDetail(dateien[i], anfrage);
+          const k = kontrolliere(n, anfrage);
+          if (!k.ok) { bericht.push(nr + 'nicht übernommen – ' + k.text); continue; }
+          const { neu, geholt } = zusammenfuehren(m, n, anfrage);
+          m = neu; letzteMessung = m; alleGeholt.push(...geholt);
+          bericht.push(nr + (geholt.length ? 'übernommen: ' + geholt.join(', ') : 'nichts Neues ablesbar'));
+        } catch (err) {
+          bericht.push(nr + err.message);
         }
       }
-      const { neu, geholt } = zusammenfuehren(letzteMessung, n, anfrage);
-      zeigeBefund(neu);
-      if (!geholt.length) nachFehler('Auch auf dem Detailfoto konnte die KI diese Punkte nicht ablesen. Bitte näher heran oder bessere Beleuchtung.');
-    } catch (err) {
-      el.befund.hidden = false;
-      el.befundPruefung.hidden = false;
-      nachFehler(err.message);
     } finally {
       clearInterval(uhr);
-      el.laden.hidden = true;
+      ladeAnzeige(false);
       nachLaeuft = false;
     }
+    zeigeBefund(m);
+    nachFehler(bericht.join(' · '), alleGeholt.length ? 'info' : 'fehler');
+  }
+
+  // ================= Werte selbst eingeben =================
+  function eingabeFormular(gruppen, ziel) {
+    ziel.innerHTML = '';
+    const felder = [];
+    const feld = (key, label, einheit, hinweis) => {
+      const z = txt('label', '', 'eingabe-zeile');
+      z.appendChild(txt('span', label));
+      const inp = document.createElement('input');
+      inp.type = 'text'; inp.inputMode = key.startsWith('st:') ? 'text' : 'decimal'; inp.dataset.key = key; // ST braucht ein Minuszeichen (iPhone-Zahlentastatur hat keins) inp.placeholder = hinweis || '';
+      z.appendChild(inp);
+      z.appendChild(txt('span', einheit, 'leise'));
+      ziel.appendChild(z);
+      felder.push(inp);
+    };
+    const alle = new Set();
+    gruppen.forEach((g) => {
+      (g.anfrage.ableitungen || []).forEach((l) => { if (!alle.has(l)) { alle.add(l); feld('st:' + l, `ST ${l}`, 'mm', '+ Hebung / − Senkung'); } });
+      if (g.anfrage.rhythmusstreifen && !alle.has('hf')) { alle.add('hf'); feld('hf', 'Herzfrequenz', '/min'); }
+      (g.anfrage.intervalle || []).forEach((k) => { if (!alle.has(k)) { alle.add(k); feld('iv:' + k, INTERVALL_NAME[k], 'ms'); } });
+      if (g.anfrage.achse && !alle.has('achse')) { alle.add('achse'); feld('achse', 'Achse (optional)', '°'); }
+    });
+    if (gruppen.some((g) => g.anfrage.schenkelblock)) {
+      const z = txt('label', '', 'eingabe-zeile');
+      z.appendChild(txt('span', 'Schenkelblock (optional)'));
+      const sel = document.createElement('select');
+      sel.dataset.key = 'sb';
+      [['', '—'], ['keiner', 'keiner'], ['RSB', 'RSB'], ['LSB', 'LSB']].forEach(([v, t]) => { const o = document.createElement('option'); o.value = v; o.textContent = t; sel.appendChild(o); });
+      z.appendChild(sel);
+      ziel.appendChild(z);
+      felder.push(sel);
+    }
+    const fe = txt('div', '', 'meldung fehler'); fe.hidden = true;
+    const ok = txt('button', 'Werte übernehmen', 'knopf haupt');
+    ok.addEventListener('click', () => {
+      const r = eingabeUebernehmen(felder);
+      if (r) { fe.textContent = r; fe.hidden = false; }
+    });
+    ziel.appendChild(ok);
+    ziel.appendChild(fe);
+    ziel.hidden = false;
+    felder[0] && felder[0].focus();
+  }
+
+  function eingabeUebernehmen(felder) {
+    const neu = JSON.parse(JSON.stringify(letzteMessung));
+    neu.ableitungen = neu.ableitungen || {}; neu.intervalle = neu.intervalle || {};
+    const fehler = [], geholt = [], keys = new Set();
+    const bereich = { hf: PLAUSI.hf, pq_ms: PLAUSI.pq_ms, qrs_ms: PLAUSI.qrs_ms, qt_ms: PLAUSI.qt_ms, achse: PLAUSI.achse_grad, st: PLAUSI.st_mm };
+    felder.forEach((f) => {
+      const roh = String(f.value || '').trim().replace(',', '.').replace('−', '-');
+      if (!roh) return;
+      const key = f.dataset.key;
+      if (key === 'sb') { neu.schenkelblock = roh; geholt.push('Schenkelblock'); keys.add('schenkelblock'); return; }
+      const v = Number(roh);
+      const [art, name] = key.split(':');
+      const b = art === 'st' ? bereich.st : art === 'iv' ? bereich[name] : bereich[art];
+      if (!isFinite(v) || v < b[0] || v > b[1]) { fehler.push(`${f.parentElement.firstChild.textContent}: „${f.value}“ (erlaubt ${b[0]} bis ${b[1]})`); return; }
+      if (art === 'st') { neu.ableitungen[name] = { ...(neu.ableitungen[name] || {}), st_mm: v, _manuell: true }; delete neu.ableitungen[name]._unplausibel; geholt.push(name); keys.add(name); }
+      else if (art === 'iv') { neu.intervalle[name] = v; geholt.push(INTERVALL_NAME[name]); keys.add(INTERVALL_KURZ[name]); }
+      else if (art === 'hf') { neu._hfManuell = v; geholt.push('Frequenz'); keys.add('rhythmusstreifen'); }
+      else if (art === 'achse') { neu.achse_grad = v; geholt.push('Achse'); keys.add('achse'); }
+    });
+    if (fehler.length) return 'Bitte prüfen: ' + fehler.join('; ');
+    if (!geholt.length) return 'Bitte mindestens einen Wert eintragen.';
+    neu.unsicher = (neu.unsicher || []).filter((k) => !keys.has(k));
+    neu._nachgemessen = [...(neu._nachgemessen || []), ...geholt.map((g) => '✍ ' + g)];
+    zeigeBefund(neu);
+    return null;
   }
 
   // Abgleich: KI-Frequenz gegen lokal gemessene Kurve (Schritt 2)
@@ -1896,7 +2082,7 @@
     }
     const yBasis = 78;
     ctx.strokeStyle = '#999'; ctx.beginPath(); ctx.moveTo(X(0), yBasis); ctx.lineTo(X(dauer), yBasis); ctx.stroke();
-    if (!s.length) { ctx.fillStyle = '#666'; ctx.fillText('Keine Schläge gemessen', 20, 40); return; }
+    if (!s.length) { ctx.fillStyle = '#666'; ctx.fillText(zahl(m._hfManuell) != null ? `Kein Zeitstrahl – Frequenz von Hand: ${m._hfManuell}/min` : 'Keine Schläge gemessen', 20, 40); return; }
     s.forEach((b, i) => {
       const breitQ = zahl(b.qrs_ms) != null && b.qrs_ms >= REGEL.qrs_breit_ab;
       ctx.strokeStyle = breitQ ? '#c62828' : '#111'; ctx.lineWidth = breitQ ? 4 : 2.5;
@@ -2016,7 +2202,7 @@
   ];
   // Demo: Detailfoto liefert die angefragten Werte
   const DEMO_NACHMESSUNG = (a) => ({
-    ableitungen: Object.fromEntries([...(a.ableitungen || []), ...(a.anker ? [a.anker] : [])].map((l) => [l, { st_mm: 0, t_neg_mm: 0, q_ms: 0, q_tief_mm: 0, qs: false, r_dominant: true, t_spitz_hoch: false }])),
+    ableitungen: Object.fromEntries([...(a.ableitungen || []), ...(a.anker ? [a.anker] : []), ...(a.kontrolle || [])].map((l) => (letzteMessung && letzteMessung.ableitungen && letzteMessung.ableitungen[l] && !(a.ableitungen || []).includes(l)) ? [l, letzteMessung.ableitungen[l]] : [l, { st_mm: 0, t_neg_mm: 0, q_ms: 0, q_tief_mm: 0, qs: false, r_dominant: true, t_spitz_hoch: false }])),
     intervalle: Object.fromEntries((a.intervalle || []).map((k) => [k, { pq_ms: 160, qrs_ms: 90, qt_ms: 390 }[k]])),
     rhythmusstreifen: a.rhythmusstreifen ? { ableitung: 'II', dauer_s: 10, schlaege: demoSchlaege(0.86, 11), p_ohne_qrs_s: [] } : undefined,
     rhythmus: a.rhythmusstreifen ? demoRhythmus : undefined,

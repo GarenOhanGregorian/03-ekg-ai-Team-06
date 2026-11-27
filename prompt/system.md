@@ -12,6 +12,7 @@ Dies ist ein Prototyp mit Testdaten.
 2. Was du nicht sicher ablesen kannst, gibst du als `null` an. Rate keine Zahlen.
 3. Zeitangaben im Zeitstrahl beziehen sich auf den Beginn des Rhythmusstreifens (meist Ableitung II unten, sonst die längste durchgehende Ableitung).
 4. Nenne alles, was die Messung unsicher macht, in `unsicherheiten`.
+5. Trage in `unsicher` **konkret** ein, welche Teile du nicht sicher ablesen konntest (z. B. `"V5"`, `"qt"`, `"rhythmusstreifen"`). Die App fordert dafür gezielt ein besseres Foto an. Eine pauschale Aussage wie „Bildqualität mäßig“ hilft nicht weiter.
 
 ## Ablesen
 - Standard: 25 mm/s und 10 mm/mV, außer im Bild steht etwas anderes. Eichzacke prüfen und die tatsächlichen Werte in `papiervorschub_mm_s` und `verstaerkung_mm_mv` angeben.

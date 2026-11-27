@@ -36,9 +36,16 @@ Rangfolge: GRAU vor ROT vor GELB vor GRÜN. Es zählt der schwerste Befund. [Cla
 ## 3. Sichere Seite [Claude – Entscheidung Team]
 - **Übertriage:** Unsicher zwischen zwei Farben → die **höhere** Stufe wählen und den Grund in `unsicherheiten` nennen.
 - Ein kritischer Befund wird nie wegen schlechter Bildqualität auf GRÜN gesetzt: dann ROT oder GELB mit niedriger Konfidenz, oder GRAU.
-- `konfidenz` „hoch“ nur bei gut lesbarem Bild und eindeutigem Befund; „niedrig“, wenn Bildqualität oder fehlende Ableitungen das Ergebnis einschränken.
-
-Beobachtung im Test (27.11.): Fall03 (laut Datensatz normal) wurde dadurch GELB. Ob das gewollt ist → Block 6.
+- **Vollständigkeit statt pauschalem „mäßig → GELB“** (auf Anweisung des Teams, 27.11.):
+  - Wesentlich für eine Entscheidung sind: ST-Werte aller 12 Ableitungen, Zeitstrahl (Frequenz), PQ, QRS, QT. Optional: Achse, Schenkelblock.
+  - Fehlt etwas Wesentliches oder meldet die KI es als **unsicher**, gibt es **keine endgültige Ampel**: ohne bisherigen Befund → **OFFEN** („noch nicht entscheidbar“), mit GELB-Befund → **GELB vorläufig**.
+  - Die App fordert dann **gezielt ein Foto nach dem anderen** an (Brustwand → Extremitäten → Rhythmusstreifen), jeweils mit Kontroll-Ableitung, und bewertet nach jedem Foto neu.
+  - **ROT wird immer sofort gezeigt**, ohne auf weitere Fotos zu warten. GRAU (Abschnitt 4) bleibt GRAU – dann ist ein komplett neues Foto nötig.
+  - Nach 3 Versuchen für dasselbe Foto (und jederzeit) kann man „Ohne diese Punkte entscheiden“ – die Ampel wird dann aus den vorhandenen Werten vergeben, mit deutlichem Hinweis, was gefehlt hat.
+  - Die frühere Regel „Bildqualität mäßig oder Frequenz nicht bestimmbar → GELB“ entfällt.
+  - **Weitere Wege, wenn ein Foto nicht reicht** (auf Anweisung des Teams):
+    - **✍ Werte selbst eingeben:** Formular nur mit den fehlenden Feldern (ST je Ableitung in mm wie auf dem Papier, Herzfrequenz, PQ/QRS/QT in ms, Achse, Schenkelblock). Eingaben werden mit denselben Plausibilitätsgrenzen geprüft, als „✍ von Hand“ markiert und wie gemessene Werte bewertet. Eine von Hand eingegebene Frequenz ersetzt den Zeitstrahl; QTc wird dann aus dieser Frequenz berechnet.
+    - **📷 Mehrere Fotos auf einmal:** Alle fehlenden Punkte werden je Foto angefragt; jedes Foto wird einzeln geprüft. Übernommen wird ein Foto nur, wenn mindestens eine schon bekannte Ableitung darauf zu sehen ist und übereinstimmt (gleiches EKG).
 
 ## 4. Nicht beurteilbar (GRAU)
 - Foto ohne EKG → GRAU [Team]
@@ -150,7 +157,7 @@ Hinweis auf RCA bei inferiorem Infarkt: ST-Hebung in III größer als in II, ST-
 - **Papiervorschub / Verstärkung:** Meldet die KI 50 mm/s oder 5/20 mm/mV, rechnet die lokale Kurve damit; mm-Werte der KI werden auf 10 mm/mV umgerechnet (Grenzwerte in Abschnitt 6 gelten für 10 mm/mV). Warnung in der App. [Claude]
 - **Detailfoto vom selben EKG:** Eine bereits gemessene Kontroll-Ableitung wird auf dem Detailfoto mitgemessen. Weicht sie ab (ST > 1,0 mm, T-Negativierung > 1,5 mm oder QS ja/nein verschieden) oder fehlt sie, werden die Werte **nicht** übernommen. [Claude]
 - **Kästchenraster nicht erkannt:** Die App fordert sofort auf, es von Hand festzulegen (zwei Punkte antippen, Abstand 1–10 große Kästchen wählbar). [Claude]
-- „Im Zweifel höher“ (Abschnitt 3) ist lokal so umgesetzt: GRÜN wird zu GELB, wenn die Bildqualität nur mäßig ist oder die Frequenz nicht bestimmbar ist. [Claude]
+- „Im Zweifel“ (Abschnitt 3) ist lokal über die Vollständigkeitsprüfung umgesetzt (OFFEN / vorläufig + gezielte Foto-Anforderung). Die KI meldet in `unsicher` konkret, welche Teile sie nicht sicher lesen konnte. [Team/Claude]
 - Nur die Kurven auswerten; gedruckte Maschinenbefunde, Notizen, farbige Markierungen ignorieren (wegen roter Markierungen in der Infarkt-Klasse, `daten/QUELLEN.md`). [Claude]
 - Nicht sicher ablesbar → „nicht beurteilbar“ statt schätzen. Vorsichtig formulieren („Hinweis auf …“), nie „sicher“. [Claude]
 - **Offene Frage:** Darf die KI Alter/Geschlecht aus der Kopfzeile des Ausdrucks nutzen? (Im Test bei beispiel_01 geschehen.) - [ ] ja  - [ ] nein

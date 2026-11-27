@@ -57,6 +57,7 @@ Zahlen als Zahl (nicht als Text). Nicht sicher ablesbar → null.
     "st_senkung_v1_v3_mit_hohem_r": false, "de_winter": false, "konkordante_st_hebung_bei_lsb": false,
     "sinuswelle": false, "linksherzhypertrophie": false
   },
+  "unsicher": ["V5", "qt"],
   "unsicherheiten": [""]
 }
 
@@ -65,6 +66,9 @@ Erklärung der Felder:
 - p_ohne_qrs_s: Zeitpunkte von P-Wellen, auf die kein QRS-Komplex folgt.
 - ableitungen: für alle 12 Ableitungen dieselben Felder; nicht auswertbare Ableitung → null.
   st_mm positiv = Hebung, negativ = Senkung. r_dominant = deutliche R-Zacke bzw. R/S > 1. t_spitz_hoch = hohe, spitze, schmalbasige T-Welle.
+- unsicher: alle Teile, die du nicht sicher ablesen konntest – auch wenn du einen Wert angegeben hast.
+  Erlaubte Einträge: Ableitungsnamen (I, II, III, aVR, aVL, aVF, V1–V6), "rhythmusstreifen", "pq", "qrs", "qt", "achse", "schenkelblock".
+  Benenne immer konkret, WAS unsicher ist. Eine allgemeine Aussage wie „Bildqualität mäßig“ reicht nicht.
 - Keine Diagnose, keine Ampel, keine Dringlichkeit.`;
 
 // ---------- Hilfsfunktionen ----------
@@ -181,11 +185,21 @@ function nachmessAnweisung(fehlend) {
   // Kontroll-Ableitung (bereits gemessen) wird mitgemessen, damit der Browser prüfen kann, ob es dasselbe EKG ist
   const anker = LEADS.includes(f.anker) && !abl.includes(f.anker) ? f.anker : null;
   if (anker) abl.push(anker);
+  // Mehrere Fotos: alle bekannten Ableitungen dienen zur Kontrolle, soweit auf dem Foto sichtbar
+  const kontrolle = Array.isArray(f.kontrolle) ? f.kontrolle.filter((l) => LEADS.includes(l) && !abl.includes(l)) : [];
   const teile = [];
   const format = {};
   if (abl.length) {
     teile.push(`- Ableitungen ${abl.join(', ')}${anker ? ` (${anker} dient zur Kontrolle)` : ''}: je Ableitung st_mm, t_neg_mm, q_ms, q_tief_mm, qs, r_dominant, t_spitz_hoch` + (abl.some((l) => l === 'V1' || l === 'V2') ? ' (bei V1/V2 zusätzlich r_ms und r_s)' : ''));
     format.ableitungen = Object.fromEntries(abl.map((l) => [l, ABL]));
+  }
+  if (kontrolle.length) {
+    teile.push(`- Zur Kontrolle zusätzlich, NUR falls auf diesem Foto sichtbar: Ableitungen ${kontrolle.join(', ')} mit denselben Feldern (nicht sichtbar → null)`);
+    format.ableitungen = { ...(format.ableitungen || {}), ...Object.fromEntries(kontrolle.map((l) => [l, ABL])) };
+  }
+  if (Array.isArray(f.kontrolle) || abl.length) {
+    teile.push('- Welche Ableitungen sind auf diesem Foto überhaupt zu sehen? (sichtbare_ableitungen)');
+    format.sichtbare_ableitungen = ['II'];
   }
   if (iv.length) {
     teile.push(`- Intervalle: ${iv.join(', ')}`);
@@ -199,13 +213,14 @@ function nachmessAnweisung(fehlend) {
   if (f.achse) { teile.push('- Elektrische Achse in Grad (achse_grad)'); format.achse_grad = 0; }
   if (f.schenkelblock) { teile.push('- Schenkelblock: keiner, RSB, LSB oder unklar'); format.schenkelblock = 'keiner'; }
   if (!teile.length) return null;
+  format.unsicher = [];
   format.unsicherheiten = [''];
   return `Dies ist ein zusätzliches Detailfoto eines Teils desselben 12-Kanal-EKGs.
-Bei der ersten Messung konnten folgende Punkte nicht abgelesen werden. Miss NUR diese Punkte:
+Bei der ersten Messung konnten folgende Punkte nicht sicher abgelesen werden. Miss NUR diese Punkte – soweit sie auf DIESEM Foto zu sehen sind (sonst null):
 ${teile.join('\n')}
 
 Antworte ausschließlich mit einem einzigen JSON-Objekt in genau diesem Aufbau (nur diese Felder).
-Zahlen als Zahl. Auch auf diesem Foto nicht sicher ablesbar → null.
+Zahlen als Zahl. Auch auf diesem Foto nicht ablesbar → null. Nur unsicher ablesbar → Wert angeben UND in "unsicher" eintragen (Ableitungsname bzw. rhythmusstreifen, pq, qrs, qt, achse, schenkelblock).
 ${JSON.stringify(format, null, 1)}
 
 Keine Diagnose, keine Ampel, keine Dringlichkeit.`;
