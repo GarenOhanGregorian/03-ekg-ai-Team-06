@@ -13,7 +13,8 @@ import numpy as np, torch
 from PIL import Image
 
 torch.set_num_threads(4)
-DATEN = 'C:/Users/garen/ekg_ptbxl_daten'
+# Modelle liegen im Projekt (experimente/npe_ptbxl/modelle); anderer Ort über Umgebungsvariable NPE_MODELLE
+DATEN = os.environ.get('NPE_MODELLE') or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'modelle')
 ENTSCHEIDUNG = DATEN + '/npe_entscheidung.pkl'
 KLASSEN = ['normal', 'akuter Infarkt', 'Zustand nach Infarkt', 'abnormaler Herzschlag']
 AMPEL = ['GRÜN', 'ROT', 'GELB', 'GELB']
@@ -31,10 +32,12 @@ def merkmale(S, R):
 
 
 def exportieren():
+    # braucht die Trainingsdaten (nur auf dem Rechner, auf dem trainiert wurde)
+    from stufe3 import DATEN as TRAININGSDATEN
     from sklearn.linear_model import LogisticRegression
     from sklearn.preprocessing import StandardScaler
     from sklearn.pipeline import make_pipeline
-    m = np.load(DATEN + '/mendeley_entwicklung.npz')
+    m = np.load(TRAININGSDATEN + '/mendeley_entwicklung.npz')
     w = np.array([1.0 / (m['G'] == g).sum() for g in m['G']])
     mod = make_pipeline(StandardScaler(), LogisticRegression(C=0.1, max_iter=5000, class_weight='balanced'))
     mod.fit(merkmale(m['S'], m['R']), m['Y'], logisticregression__sample_weight=w)

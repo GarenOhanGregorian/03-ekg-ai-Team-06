@@ -11,3 +11,7 @@ experimente/**/*.log
 experimente/**/__pycache__/
 experimente/npe_minitest/bilder/
 experimente/**/sbi-logs/
+# NPE-Modelle (klein, ~7,6 MB) werden mitgeliefert, damit die Zweitauswertung bei allen läuft
+!experimente/npe_ptbxl/modelle/
+!experimente/npe_ptbxl/modelle/*.pt
+!experimente/npe_ptbxl/modelle/*.npz

@@ -1,0 +1,8 @@
+# Für die NPE-Zweitauswertung (Python 3.10 oder neuer)
+# Installation: python -m pip install -r experimente/npe_ptbxl/requirements.txt
+numpy>=2.0
+scipy>=1.11
+torch>=2.2
+scikit-learn>=1.5
+pillow>=10
+sbi>=0.23
