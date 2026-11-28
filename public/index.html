@@ -555,6 +555,11 @@
       <div class="beispiele" id="beispiele" hidden>
         <span class="leise">Testbild:</span>
       </div>
+      <div class="beispiele" id="datensatz" hidden>
+        <label class="leise" for="datensatzKlasse">Gelabeltes EKG (Mendeley):</label>
+        <select id="datensatzKlasse" class="knopf klein"></select>
+        <button type="button" class="knopf klein" id="datensatzLaden">Zufälliges Bild laden</button>
+      </div>
     </div>
 
     <div id="mitBild" hidden>
@@ -862,7 +867,9 @@
   }
 
   // ================= Bild laden =================
+  let datensatzInfo = '';
   el.datei.addEventListener('change', () => {
+    datensatzInfo = '';
     const f = el.datei.files && el.datei.files[0];
     if (f) ladeDatei(f);
     el.datei.value = '';
@@ -939,7 +946,7 @@
     zeigeBildCheck();
 
     el.bildmeta.textContent = `${c.width} × ${c.height} Pixel · ${Math.round(bildDataUrl.length * 0.75 / 1024)} KB · ` +
-      (raster ? `Raster erkannt: ${raster.pxProMm.toFixed(2).replace('.', ',')} Pixel pro mm` : 'Raster nicht automatisch erkannt');
+      (raster ? `Raster erkannt: ${raster.pxProMm.toFixed(2).replace('.', ',')} Pixel pro mm` : 'Raster nicht automatisch erkannt') + datensatzInfo;
     zeigeBildFehler('');
 
     el.leer.hidden = true;
@@ -1115,11 +1122,32 @@
       b.className = 'knopf klein';
       b.textContent = 'Beispiel ' + (i + 1) + (/handschrift/i.test(name) ? ' (mit Notizen)' : '');
       b.title = name;
-      b.addEventListener('click', () => { zeigeBildFehler(''); ladeUrl('/beispiel/' + encodeURIComponent(name)); });
+      b.addEventListener('click', () => { zeigeBildFehler(''); datensatzInfo = ''; ladeUrl('/beispiel/' + encodeURIComponent(name)); });
       el.beispiele.appendChild(b);
     });
     el.beispiele.hidden = false;
   }).catch(() => {});
+
+  // Gelabelte Mendeley-EKGs (für Demo/Pitch; Blind-Fälle ausgeblendet). Mit diesen Bildern läuft auch die NPE-Zweitauswertung.
+  const KLASSEN_NAME = { normal: 'normal', myokardinfarkt: 'akuter Infarkt', zustand_nach_myokardinfarkt: 'Zustand nach Infarkt', abnormaler_herzschlag: 'abnormaler Herzschlag' };
+  let datensatzBilder = [];
+  fetch('/api/datensatz').then((r) => r.json()).then(({ bilder }) => {
+    datensatzBilder = bilder || [];
+    if (!datensatzBilder.length) return;
+    const sel = $('datensatzKlasse');
+    sel.appendChild(Object.assign(document.createElement('option'), { value: '', textContent: 'alle Klassen' }));
+    [...new Set(datensatzBilder.map((b) => b.klasse))].forEach((k) => sel.appendChild(Object.assign(document.createElement('option'), { value: k, textContent: KLASSEN_NAME[k] || k })));
+    $('datensatz').hidden = false;
+  }).catch(() => {});
+  $('datensatzLaden').addEventListener('click', () => {
+    const k = $('datensatzKlasse').value;
+    const auswahl = datensatzBilder.filter((b) => !k || b.klasse === k);
+    if (!auswahl.length) return;
+    const b = auswahl[Math.floor(Math.random() * auswahl.length)];
+    zeigeBildFehler('');
+    datensatzInfo = ` · Datensatz: ${b.datei.split('/').pop()} – Klasse laut Datensatz: ${KLASSEN_NAME[b.klasse] || b.klasse}`;
+    ladeUrl('/datensatz/' + b.datei.split('/').map(encodeURIComponent).join('/'));
+  });
 
   // ================= Vorschau mit Auswahl =================
   function zeichneVorschau() {
@@ -2040,7 +2068,8 @@
     const chips = txt('div', '', 'daten-zusammenfassung');
     const chip = (t, ok) => chips.appendChild(txt('span', (ok ? '✓ ' : '! ') + t, 'chip ' + (ok ? 'ok' : 'fehlt')));
     chip('Bildqualität ' + String(m.bild?.qualitaet ?? '—').replace('maessig', 'mäßig'), m.bild?.qualitaet === 'gut');
-    chip(e.werte.auswertbar + ' von 12 Ableitungen', e.werte.auswertbar === 12 && !LEADS.some((l) => fehlt.includes(l)));
+    const ablUnsicher = LEADS.filter((l) => fehlt.includes(l)).length - (12 - e.werte.auswertbar);
+    chip(e.werte.auswertbar + ' von 12 Ableitungen' + (ablUnsicher > 0 ? ' · ' + ablUnsicher + ' unsicher' : ''), e.werte.auswertbar === 12 && ablUnsicher <= 0);
     chip('Zeitstrahl / Frequenz', !fehlt.includes('Zeitstrahl'));
     chip('PQ · QRS · QT', !['PQ', 'QRS', 'QT'].some((x) => fehlt.includes(x)));
     zus.appendChild(chips);
