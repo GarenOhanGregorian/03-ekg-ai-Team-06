@@ -21,27 +21,31 @@ Ziel > 90 % ist **knapp nicht erreicht** (88,3 % je EKG, Obergrenze des Vertraue
 | Zustand nach Infarkt | 36 / 42 (86 %) |
 | abnormaler Herzschlag | 102 / 113 (90 %) |
 
-## 1:1-Vergleich mit der App (Sprach-KI + originales REGELWERK) – Ampel
+## 1:1-Vergleich mit der App (Sprach-KI + originales REGELWERK) – Ampel, alle 454 gesperrten Bilder
 
 Gleiche gesperrte Bilder, gleicher Weg wie die App (1600 px JPEG → `/api/analyse` → `public/index.html`-REGELWERK, in Node ausgeführt).
 Wahrheit: normal → GRÜN, akuter Infarkt → ROT, Zustand nach Infarkt / abnormaler Herzschlag → GELB.
+454 Bilder / 239 EKGs (69 normal, 15 akuter Infarkt, 42 Zustand nach Infarkt, 113 abnormaler Herzschlag).
 
-**Abgebrochen nach 253 von 454 Bildern: API-Guthaben aufgebraucht** („credit balance is too low“).
-Ausgewertet auf den 253 Bildern / 139 EKGs, die beide Ansätze bekommen haben
-(Zusammensetzung je EKG: 113 abnormaler Herzschlag, 15 akuter Infarkt, 11 normal, **0 Zustand nach Infarkt** → nicht repräsentativ).
-
-| | NPE | Sprach-KI (App, OFFEN = keine Entscheidung) | Sprach-KI (App, „ohne Nachfrage entschieden“) |
+| je EKG | **NPE** | Sprach-KI-App (mit Foto-Nachfrage, OFFEN = keine Entscheidung) | Sprach-KI-App (sofort entschieden) |
 |---|---|---|---|
-| Ampel richtig je Bild | **88,1 %** | 56,5 % | 63,2 % |
-| Ampel richtig je EKG | **94,2 %** | 58,3 % | 64,8 % |
-| akuter Infarkt als ROT (je EKG) | **12 / 15** | 10 / 15 | 10 / 15 |
-| fälschlich ROT (je EKG) | **0 / 124** | 18 / 124 | 18 / 124 |
-| OFFEN (Foto-Nachfrage) | – | 55 Bilder | – |
+| **Ampel richtig** | **92,0 %** (95 %: 87,9–94,9) | 41,8 % (35,8–48,2) | 63,6 % (57,3–69,4) |
+| je Bild | 88,5 % | 39,0 % | 63,7 % |
+| GRÜN erkannt | **61/69 (88 %)** | 0/69 (0 %) | 52/69 (75 %) |
+| GELB erkannt | **147/155 (95 %)** | 90/155 (58 %) | 90/155 (58 %) |
+| ROT erkannt | **12/15 (80 %)** | 10/15 (67 %) | 10/15 (67 %) |
+| **ROT übersehen** | **3/15** | 5/15 | 5/15 |
+| **Fehlalarm ROT** | **2/224** | 37/224 | 37/224 |
+| GELB als GRÜN unterschätzt | 7/155 | 0/155 | 32/155 |
+| keine Entscheidung (OFFEN, Bilder) | 0 | 172 | 0 |
 
-McNemar-Test (gepaart, gleiche Fälle), je EKG: nur NPE richtig 54 vs. nur Sprach-KI richtig 4, **p ≈ 3·10⁻¹²**
-(„ohne Nachfrage“: 46 vs. 5, p ≈ 2·10⁻⁹). Der Unterschied ist damit statistisch sehr deutlich – auf diesem Teil der Daten.
+Je Mendeley-Klasse (Ampel richtig, je EKG): NPE normal 61/69, akuter Infarkt 12/15, Zustand nach Infarkt 38/42, abnormaler Herzschlag 109/113 ·
+Sprach-KI (sofort) 52/69, 10/15, 19/42, 71/113.
 
-Fortsetzen nach Aufladen des Guthabens: `python -I -X utf8 vergleich_sprachki.py` (macht nur die fehlenden 201 Bilder), dann `python -I -X utf8 vergleich_auswerten.py`.
+McNemar (gepaart, je EKG): nur NPE richtig 124 vs. nur Sprach-KI richtig 4 (mit Nachfrage), **p ≈ 6·10⁻³²**; 78 vs. 10 (sofort entschieden), **p ≈ 3·10⁻¹⁴**.
+
+**Lesart:** Die App mit Foto-Nachfrage gibt bei normalen EKGs nie GRÜN – fast immer meldet die KI etwas als fehlend/unsicher, die Ampel bleibt OFFEN.
+Sofort entschieden unterschätzt sie häufiger GELB (32-mal GRÜN) und hat 37 Fehlalarme ROT. Das NPE ist in allen Ampelfarben besser, übersieht aber ebenfalls 3 von 15 akuten Infarkten.
 
 ## Wichtige Befunde unterwegs
 

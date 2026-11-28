@@ -9,7 +9,8 @@ from PIL import Image
 
 ORDNER = os.path.dirname(os.path.abspath(__file__))
 B = os.path.join(ORDNER, '..', '..', 'daten', 'mendeley_ekg_bilder')
-ROH = os.path.join(ORDNER, 'sprachki_roh.jsonl')
+ROH = os.path.join(ORDNER, os.environ.get('ROH', 'sprachki_roh.jsonl'))
+LISTE = os.environ.get('LISTE', 'validierung.csv')
 PARALLEL = int(os.environ.get('PARALLEL', 4))
 
 
@@ -36,7 +37,7 @@ def anfrage(datei):
 
 
 if __name__ == '__main__':
-    rows = list(csv.DictReader(open(os.path.join(ORDNER, 'validierung.csv'), encoding='utf-8'), delimiter=';'))
+    rows = list(csv.DictReader(open(os.path.join(ORDNER, LISTE), encoding='utf-8'), delimiter=';'))
     erledigt = set()
     if os.path.exists(ROH):
         for z in open(ROH, encoding='utf-8'):

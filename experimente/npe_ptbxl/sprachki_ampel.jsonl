@@ -452,3 +452,204 @@
 {"datei":"zustand_nach_myokardinfarkt/PMI_127.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
 {"datei":"zustand_nach_myokardinfarkt/PMI_042.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
 {"datei":"zustand_nach_myokardinfarkt/PMI_128.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_075.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","V2","V3","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_211.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","V1","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_217.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","V2","V3","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_036.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVR","aVL","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_055.jpg","ampel":"OFFEN","regeln":[],"fehlt":["V1","V2","V4","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_197.jpg","ampel":"ROT","regeln":["ROT: Bradykardie 38/min (< 40/min)"],"fehlt":["V1","V4","Zeitstrahl","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"normal/Normal_118.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)"],"fehlt":["V1","V2","V3","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"normal/Normal_178.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVL","V1","V2","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_260.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","V2","V3","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_077.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","V2","V3","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_017.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVL","V3","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_159.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVL","V4","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_219.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","V2","V3","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_072.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","V1","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_049.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","V1","V6","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_214.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","V1","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_191.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","V6","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_133.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","V1","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_275.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","V1","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_009.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","V2","V3","V4","V5","V6","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_151.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","V1","V2","V3","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_139.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","V3","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_050.jpg","ampel":"GELB","regeln":["GELB: Bradykardie 49/min"],"fehlt":["III","aVF","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"normal/Normal_281.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","V2","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_192.jpg","ampel":"GELB","regeln":["GELB: Bradykardie 50/min","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["III","aVF","V2","V3","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"normal/Normal_044.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","V1","V4","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_186.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVF","V1","V3","V4","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_058.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V1","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_082.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","V5","V6","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_224.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","V5","V6","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_200.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V2","V3","V4","V5","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_107.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V1","V2","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_080.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V1","V2","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_249.jpg","ampel":"GELB","regeln":["GELB: Bradykardie 59/min"],"fehlt":["aVL","V1","V2","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"normal/Normal_222.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V1","V2","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_109.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","V2","V3","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_251.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVL","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_064.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V2","V3","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_019.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_161.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)"],"fehlt":["III","aVF","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"normal/Normal_206.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V1","V2","V3","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_060.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V1","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_202.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V1","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_034.jpg","ampel":"GELB","regeln":["GELB: Bradykardie 54/min"],"fehlt":["aVL","Zeitstrahl","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"normal/Normal_176.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V1","V2","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_015.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","V5","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_157.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","V5","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_074.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVL","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_216.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVL","V1","V2","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_126.jpg","ampel":"OFFEN","regeln":[],"fehlt":["V1","V2","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_104.jpg","ampel":"GELB","regeln":["GELB: Bradykardie 53/min","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["III","aVF","V1","V2","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"normal/Normal_246.jpg","ampel":"GELB","regeln":["GELB: Bradykardie 53/min"],"fehlt":["III","aVF","V2","V3","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"normal/Normal_268.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V1","V2","V3","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_026.jpg","ampel":"OFFEN","regeln":[],"fehlt":["I","aVL","V2","V3","V4","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_168.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V2","V3","V4","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_066.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","V1","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_208.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","V2","V3","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_063.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVL","aVF","V2","V3","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_023.jpg","ampel":"GELB","regeln":["GELB: Bradykardie 48/min","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["aVR","aVL","V1","V2","V6","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"normal/Normal_205.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)"],"fehlt":["III","aVF","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"normal/Normal_165.jpg","ampel":"GELB","regeln":["GELB: Bradykardie 59/min","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["V2","V6","Zeitstrahl","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"normal/Normal_076.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","V2","V3","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_218.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","V2","V3","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_031.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V1","V2","Zeitstrahl","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_173.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVR","V1","V2","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_124.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V2","V3","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_266.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V2","V3","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_006.jpg","ampel":"GELB","regeln":["GELB: Bradykardie 59/min","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["III","aVR","V1","V2","Zeitstrahl","PQ"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"normal/Normal_148.jpg","ampel":"GELB","regeln":["GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["III","aVR","aVL","V1","V2","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"normal/Normal_113.jpg","ampel":"OFFEN","regeln":[],"fehlt":["I","aVR","aVL","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_255.jpg","ampel":"OFFEN","regeln":[],"fehlt":["I","V2","V3","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_059.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","V2","V3","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_201.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","V3","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_093.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V2","V3","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_235.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V2","V3","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_090.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVR","aVF","V1","V2","Zeitstrahl","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_232.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVR","V2","V3","Zeitstrahl","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_163.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_021.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_071.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V3","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_213.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V1","V2","V3","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_115.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_257.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_068.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V1","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_210.jpg","ampel":"OFFEN","regeln":[],"fehlt":["I","aVL","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_183.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVR","aVF","Zeitstrahl","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_041.jpg","ampel":"OFFEN","regeln":[],"fehlt":["II","III","aVF","V1","V4","V5","V6","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_057.jpg","ampel":"GELB","regeln":["GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["III","aVL","aVF","V1","V2","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"normal/Normal_199.jpg","ampel":"GELB","regeln":["GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["III","aVF","V2","V3","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"normal/Normal_095.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVL","aVF","V1","V2","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_237.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVL","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_027.jpg","ampel":"GELB","regeln":["GELB: Bradykardie 52/min"],"fehlt":["V2","V3","Zeitstrahl","PQ"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"normal/Normal_169.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_091.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","V2","V3","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_233.jpg","ampel":"GELB","regeln":["GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["III","aVF","V2","V3","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"normal/Normal_038.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","V3","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_180.jpg","ampel":"OFFEN","regeln":[],"fehlt":["II","III","aVF","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_101.jpg","ampel":"GELB","regeln":["GELB: Bradykardie 56/min"],"fehlt":["III","aVR","aVF","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"normal/Normal_243.jpg","ampel":"GELB","regeln":["GELB: Bradykardie 57/min"],"fehlt":["III","aVF","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"normal/Normal_007.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","V1","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_028.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","V1","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_149.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVL","V1","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_170.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","V1","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_252.jpg","ampel":"GELB","regeln":["GELB: Bradykardie 59/min","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["aVL","V1","V2","V4","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"normal/Normal_110.jpg","ampel":"GELB","regeln":["GELB: Bradykardie 58/min","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["aVL","V1","V2","V3","V4","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"normal/Normal_121.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVR","aVL","V2","V3","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_263.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V2","V3","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_172.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","V1","V2","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_079.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","V5","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_221.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","V5","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_030.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_025.jpg","ampel":"OFFEN","regeln":[],"fehlt":["I","III","aVL","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_167.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVL","V1","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_056.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_198.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVR","aVF","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_123.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVL","V1","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_265.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVL","V3","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_125.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V4","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_039.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V2","V3","V4","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_034.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V1","V2","V3","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_120.jpg","ampel":"OFFEN","regeln":[],"fehlt":["I","aVL","V1","V2","V3","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_005.jpg","ampel":"GELB","regeln":["GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["I","aVL","V1","V2","V3","V4","Zeitstrahl","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_091.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["aVL","V1","V2","V3","V4","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_014.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","V1","V2","V3","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_100.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVF","V1","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_028.jpg","ampel":"GELB","regeln":["GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["aVL","V1","V2","V3","V4","V5","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_023.jpg","ampel":"GELB","regeln":["GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["I","III","V2","V3","V5","V6","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_114.jpg","ampel":"GELB","regeln":["GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["aVL","V1","V2","V3","V4","V5","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_109.jpg","ampel":"GELB","regeln":["GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["I","II","III","aVF","V3","V4","V5","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_060.jpg","ampel":"GELB","regeln":["GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["I","II","III","aVR","aVF","V1","V4","V5","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_146.jpg","ampel":"GELB","regeln":["GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["I","II","III","aVR","aVF","V4","V5","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_010.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["aVL","V2","V3","V4","V5","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_096.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["aVL","V3","V4","V5","Zeitstrahl","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_131.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["II","III","aVF","V1","V2","V3","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_022.jpg","ampel":"OFFEN","regeln":[],"fehlt":["I","II","aVR","V1","V2","V3","V4","V5","V6","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_108.jpg","ampel":"GELB","regeln":["GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["I","II","aVR","aVL","V4","V5","V6","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_045.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)","GELB: überdrehter Linkstyp"],"fehlt":["V1","V3","V4","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_033.jpg","ampel":"GELB","regeln":["GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["aVR","aVL","aVF","V1","V2","V3","V4","Zeitstrahl","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_172.jpg","ampel":"OFFEN","regeln":[],"fehlt":["I","aVL","V1","V2","V3","V4","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_119.jpg","ampel":"GELB","regeln":["GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["aVR","aVL","aVF","V1","V2","V3","V4","Zeitstrahl","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_086.jpg","ampel":"GELB","regeln":["GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["I","aVL","V1","V2","V3","V4","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_066.jpg","ampel":"OFFEN","regeln":[],"fehlt":["II","III","aVF","V1","V6","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_152.jpg","ampel":"OFFEN","regeln":[],"fehlt":["II","III","aVF","V1","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_026.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V1","V2","V3","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_112.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V1","V2","V3","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_044.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["V1","V2","V3","V4","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_130.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["II","III","aVF","V1","V2","V4","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_089.jpg","ampel":"OFFEN","regeln":[],"fehlt":["II","III","aVF","V1","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_003.jpg","ampel":"GELB","regeln":["GELB: überdrehter Linkstyp"],"fehlt":["II","III","aVF","V1","V3","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_021.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["III","aVF","V4","V5","V6","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_107.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["III","aVF","V4","V5","V6","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_072.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 103/min"],"fehlt":["III","aVF","V1","V2","V3","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_158.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 103/min"],"fehlt":["III","aVL","V2","V3","V4","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_134.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Bradykardie 53/min","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)","GELB: überdrehter Linkstyp"],"fehlt":["V1","V2","V3","V5","V6","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_048.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Bradykardie 53/min","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)","GELB: überdrehter Linkstyp"],"fehlt":["I","II","III","V1","V2","V3","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_064.jpg","ampel":"GRAU","regeln":["GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["III","aVF","V1","V2","V3","V4","V5","V6","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRAU"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_150.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["III","aVR","aVF","V1","V2","V3","V4","V5","V6","Zeitstrahl","PQ","QRS","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_080.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)","GELB: QTc 468 ms verlängert"],"fehlt":["II","III","aVF","V2","V3","V4","V5","V6","PQ","QRS","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_165.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)","GELB: überdrehter Linkstyp"],"fehlt":["V1","V2","V3","V4","PQ","QRS","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_079.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)","GELB: überdrehter Linkstyp"],"fehlt":["II","III","aVL","aVF","V1","V2","V3","V4","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_166.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)","GELB: QTc 468 ms verlängert"],"fehlt":["III","aVR","aVL","aVF","V1","V5","V6","PQ","QRS","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_013.jpg","ampel":"GELB","regeln":["GELB: T-Negativierung ≥ 1 mm in ≥ 2 benachbarten Ableitungen"],"fehlt":["V1","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_099.jpg","ampel":"GELB","regeln":["GELB: Bradykardie 43/min","GELB: T-Negativierung ≥ 1 mm in ≥ 2 benachbarten Ableitungen"],"fehlt":["III","aVR","aVF","V1","V2","V3","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_001.jpg","ampel":"GELB","regeln":["GELB: Bradykardie 52/min","GELB: überdrehter Linkstyp"],"fehlt":["II","aVR","V1","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_087.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","V1","V2","V3","V4","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_035.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","V4","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_121.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","V2","V3","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_078.jpg","ampel":"OFFEN","regeln":[],"fehlt":["I","aVL","V1","V2","V3","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_164.jpg","ampel":"OFFEN","regeln":[],"fehlt":["I","aVL","V1","V2","V3","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_113.jpg","ampel":"GELB","regeln":["GELB: T-Negativierung ≥ 1 mm in ≥ 2 benachbarten Ableitungen"],"fehlt":["III","aVF","V1","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_027.jpg","ampel":"GELB","regeln":["GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)","GELB: ST-Senkung ≥ 0,5 mm in ≥ 2 benachbarten Ableitungen"],"fehlt":["III","aVF","V1","V2","V3","V4","V5","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_077.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)","GELB: überdrehter Linkstyp"],"fehlt":["II","III","aVF","V1","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_163.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)","GELB: QTc 465 ms verlängert","GELB: überdrehter Linkstyp"],"fehlt":["III","aVF","V1","V2","V3","V4","V5","V6","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_142.jpg","ampel":"GELB","regeln":["GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["V2","V5","V6","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_007.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_093.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)"],"fehlt":["III","aVL","aVF","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_056.jpg","ampel":"GELB","regeln":["GELB: T-Negativierung ≥ 1 mm in ≥ 2 benachbarten Ableitungen"],"fehlt":["aVL","V1","V2","V3","V4","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_043.jpg","ampel":"GELB","regeln":["GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["III","aVR","V1","V2","V3","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_047.jpg","ampel":"GELB","regeln":["GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["I","aVR","aVL","V1","V2","V3","V4","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_129.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVR","V1","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_133.jpg","ampel":"GELB","regeln":["GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["I","III","aVL","V1","V2","V3","V4","V5","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_037.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Bradykardie 46/min","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["I","II","III","aVR","aVL","aVF","V1","V2","V3","V4","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_123.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","ROT: Bradykardie 33/min (< 40/min)"],"fehlt":["I","II","III","aVR","aVL","aVF","V1","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_068.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["aVL","V1","V2","V3","V4","V5","V6","Zeitstrahl","PQ","QRS","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_154.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["aVL","V1","V2","V3","V4","V5","V6","Zeitstrahl","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_069.jpg","ampel":"GELB","regeln":["GELB: ST-Senkung ≥ 0,5 mm in ≥ 2 benachbarten Ableitungen","GELB: T-Negativierung ≥ 1 mm in ≥ 2 benachbarten Ableitungen"],"fehlt":["III","V1","V2","V3","V4","V5","V6","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_155.jpg","ampel":"GELB","regeln":["GELB: ST-Senkung ≥ 0,5 mm in ≥ 2 benachbarten Ableitungen","GELB: T-Negativierung ≥ 1 mm in ≥ 2 benachbarten Ableitungen"],"fehlt":["III","V1","V2","V3","V4","V5","V6","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_055.jpg","ampel":"GELB","regeln":["GELB: T-Negativierung ≥ 1 mm in ≥ 2 benachbarten Ableitungen"],"fehlt":["V2","V3","V4","V5","V6","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_141.jpg","ampel":"GELB","regeln":["GELB: ST-Senkung ≥ 0,5 mm in ≥ 2 benachbarten Ableitungen","GELB: T-Negativierung ≥ 1 mm in ≥ 2 benachbarten Ableitungen"],"fehlt":["III","V2","V3","V4","V5","V6","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_058.jpg","ampel":"GELB","regeln":["GELB: Bradykardie 44/min"],"fehlt":["III","aVL","V2","V3","V4","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_144.jpg","ampel":"GELB","regeln":["GELB: Bradykardie 44/min","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["III","aVL","V1","V2","V3","V4","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_065.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["III","V1","V2","V4","V5","V6","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_151.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["III","aVR","V1","V2","V4","V5","V6","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_124.jpg","ampel":"OFFEN","regeln":[],"fehlt":["I","aVL","V1","V2","V3","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_038.jpg","ampel":"OFFEN","regeln":[],"fehlt":["I","aVL","V1","V2","V3","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_161.jpg","ampel":"GELB","regeln":["GELB: T-Negativierung ≥ 1 mm in ≥ 2 benachbarten Ableitungen","GELB: QTc 464 ms verlängert"],"fehlt":["I","aVL","V1","V2","V3","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_075.jpg","ampel":"GELB","regeln":["GELB: T-Negativierung ≥ 1 mm in ≥ 2 benachbarten Ableitungen"],"fehlt":["I","aVL","V1","V6","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_041.jpg","ampel":"GELB","regeln":["GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)","GELB: QTc 462 ms verlängert"],"fehlt":["I","aVR","aVL","V5","V6","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_127.jpg","ampel":"GELB","regeln":["GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["I","II","III","aVR","aVL","aVF","V5","V6","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_042.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["II","III","aVR","aVF","V4","V5","V6","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"zustand_nach_myokardinfarkt/PMI_128.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["II","III","aVF","V4","V5","V6","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}

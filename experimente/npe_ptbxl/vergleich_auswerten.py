@@ -5,7 +5,13 @@ Wahrheit: normal → GRÜN, akuter Infarkt → ROT, Zustand nach Infarkt / abnor
 """
 import os, csv, json, subprocess
 import numpy as np
-from math import comb
+from math import comb, sqrt
+
+
+def wilson(k, n, z=1.96):
+    if not n: return (0, 0)
+    p = k / n; d = 1 + z * z / n; c = p + z * z / (2 * n); h = z * sqrt(p * (1 - p) / n + z * z / (4 * n * n))
+    return (round((c - h) / d * 100, 1), round((c + h) / d * 100, 1))
 
 ORDNER = os.path.dirname(os.path.abspath(__file__))
 WAHR = {'normal': 'GRÜN', 'myokardinfarkt': 'ROT', 'zustand_nach_myokardinfarkt': 'GELB', 'abnormaler_herzschlag': 'GELB'}
@@ -51,7 +57,20 @@ erg = {'bilder': len(dateien), 'ekgs': len(gs), 'klassen_im_teil_je_ekg': {k: in
 for name, a in [('NPE', a_npe), ('Sprach-KI (App, mit Nachfrage)', a_ki), ('Sprach-KI (App, ohne Nachfrage entschieden)', a_ki_ohne)]:
     ag = je_ekg(a); ag = np.array([ag[g] for g in gs])
     rot = wahr == 'ROT'; rot_g = wahr_g == 'ROT'
+    FARBEN = ['GRÜN', 'GELB', 'ROT']
+    spalten = FARBEN + ['OFFEN', 'GRAU']
+    tab = {w: {s: int(np.sum((wahr_g == w) & (ag == s))) for s in spalten} for w in FARBEN}
+    je_farbe = {w: f'{tab[w][w]}/{int(np.sum(wahr_g == w))} ({100 * tab[w][w] / max(1, np.sum(wahr_g == w)):.1f} %)' for w in FARBEN}
+    k_ok = int(np.sum(ag == wahr_g))
+    klassen_g = np.array([klasse[next(d for d in dateien if gruppe[d] == g)] for g in gs])
+    je_klasse = {k: f'{int(np.sum((klassen_g == k) & (ag == wahr_g)))}/{int(np.sum(klassen_g == k))}' for k in WAHR}
     erg[name] = {
+        'je_ekg_95%_bereich': wilson(k_ok, len(gs)),
+        'je_farbe_erkannt_je_ekg': je_farbe,
+        'je_mendeley_klasse_ampel_richtig_je_ekg': je_klasse,
+        'ROT_uebersehen_je_ekg': f'{int(np.sum((wahr_g == "ROT") & (ag != "ROT")))}/{int(np.sum(wahr_g == "ROT"))}',
+        'GELB_als_GRUEN_je_ekg': f'{tab["GELB"]["GRÜN"]}/{int(np.sum(wahr_g == "GELB"))}',
+        'fehlertabelle_je_ekg_zeile_wahr': tab,
         'ampel_richtig_je_bild': round(float((a == wahr).mean()), 4),
         'ampel_richtig_je_ekg': round(float((ag == wahr_g).mean()), 4),
         'akuter_infarkt_als_ROT_je_ekg': f'{int(np.sum(ag[rot_g] == "ROT"))}/{int(rot_g.sum())}',
