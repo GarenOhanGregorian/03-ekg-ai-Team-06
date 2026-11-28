@@ -271,6 +271,7 @@
   .npe-st div b { display: block; font-size: 12px; color: var(--text-2); }
   .npe-st div.hoch { background: var(--fehler-bg); color: var(--fehler-text); border-color: var(--rot); }
   .npe-st div.tief { background: var(--akzent-hell); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .demo-marke { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--hinweis-bg); color: var(--hinweis-text); margin-bottom: 10px; }
 
   /* Statistik */
@@ -406,6 +407,72 @@
     .pruefung .knopfreihe { flex: 1 1 100%; flex-wrap: nowrap; }
     .bildrahmen { padding: 6px; }
   }
+
+  /* =========================================================
+     Assistent: immer nur ein Schritt sichtbar
+     ========================================================= */
+  .schritte { display: flex !important; gap: 0; margin-left: auto; list-style: none; padding: 0; margin-top: 0; margin-bottom: 0; align-items: center; }
+  .schritte li { background: none; border: none; padding: 0; display: flex; align-items: center; }
+  .schritte li.aktiv, .schritte li.fertig { background: none; border: none; color: inherit; }
+  .schritte li + li::before { content: ''; width: 28px; height: 2px; background: var(--linie); margin: 0 6px; border-radius: 2px; }
+  .schritte li.fertig + li::before, .schritte li.aktiv::before { background: var(--akzent); }
+  .schritte button { all: unset; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--text-2); padding: 4px 2px; border-radius: 8px; }
+  .schritte button:disabled { cursor: default; opacity: .6; }
+  .schritte button:focus-visible { outline: 3px solid var(--akzent); outline-offset: 2px; }
+  .schritte .kreis { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 14px; border: 2px solid var(--linie); background: var(--flaeche); color: var(--text-2); }
+  .schritte li.aktiv .kreis { background: var(--akzent); border-color: var(--akzent); color: var(--akzent-text); }
+  .schritte li.aktiv button { color: var(--text); }
+  .schritte li.fertig .kreis { border-color: var(--akzent); color: var(--akzent); }
+  .schritt-seite { display: grid; gap: 16px; }
+  .seiten-titel { margin: 4px 2px 0; }
+  .seiten-titel h1 { font-size: 26px; margin: 0; letter-spacing: -.01em; }
+  .seiten-titel p { margin: 4px 0 0; color: var(--text-2); font-size: 15px; }
+  main { padding-bottom: 120px; }
+  .aktionsleiste, .pruefung { position: static; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--flaeche-2); }
+  .schritt-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: var(--glas); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid var(--linie); }
+  .schritt-nav .innen { max-width: 1240px; margin: 0 auto; display: flex; gap: 10px; align-items: center; }
+  .schritt-nav .hinweis { flex: 1 1 auto; font-size: 14px; color: var(--text-2); }
+  .schritt-nav .hinweis.warn { color: var(--hinweis-text); background: var(--hinweis-bg); border-radius: 10px; padding: 6px 10px; }
+  .schritt-nav .knopf { min-height: 54px; }
+  .schritt-nav .knopf.haupt { padding: 0 26px; }
+  .daten-zusammenfassung { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .daten-zusammenfassung .chip { font-size: 14px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--linie); background: var(--flaeche-2); }
+  .daten-zusammenfassung .chip.ok { border-color: var(--gruen); }
+  .daten-zusammenfassung .chip.fehlt { border-color: var(--gelb); background: var(--hinweis-bg); color: var(--hinweis-text); }
+  .daten-status-zeile { font-weight: 700; margin: 0 0 12px; }
+  #datenStatus > * + * { margin-top: 12px; }
+  details.details-block { margin-top: 18px; border: 1px solid var(--linie); border-radius: 12px; background: var(--flaeche-2); }
+  details.details-block > summary { cursor: pointer; padding: 14px 16px; font-weight: 700; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  details.details-block > summary::after { content: '▾'; color: var(--text-2); transition: transform .15s; }
+  details.details-block[open] > summary::after { transform: rotate(180deg); }
+  details.details-block > .innen { padding: 0 16px 16px; }
+  .vor-auswahl { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .vor-auswahl .knopf { min-height: 90px; font-size: 18px; flex-direction: column; gap: 4px; }
+  .vor-auswahl .knopf small { font-weight: 500; font-size: 13px; color: inherit; opacity: .8; }
+  .vor-auswahl input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  #vorVorschau { max-width: 100%; border-radius: 10px; border: 1px solid var(--linie); background: #fff; display: block; }
+  .vor-datum { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 12px 0; font-size: 15px; }
+  .vor-datum input { font: inherit; min-height: 44px; padding: 0 10px; border-radius: 10px; border: 1.5px solid var(--linie); background: var(--flaeche-2); color: var(--text); }
+  .ampel { padding: 20px 22px; }
+  .ampel .farbe { font-size: 28px; }
+  #befund .handlung { font-size: 17px; }
+  @media (max-width: 680px) {
+    .leiste-innen { flex-direction: column; align-items: stretch; gap: 6px; }
+    .schritte { margin-left: 0; justify-content: space-between; }
+    .schritte .text { font-size: 13px; }
+    .schritte li + li::before { width: 14px; margin: 0 4px; }
+    .seiten-titel h1 { font-size: 22px; }
+    .schritt-nav .innen { flex-wrap: wrap; }
+    .schritt-nav .hinweis { display: none; }
+    .schritt-nav .hinweis.warn { display: block; order: -1; flex: 1 1 100%; font-size: 13px; }
+    .schritt-nav .knopf { flex: 1 1 0; min-height: 50px; }
+    .marke .logo { height: 38px; }
+    .leiste-innen { padding-top: 4px; padding-bottom: 6px; }
+    .prototyp { padding: 5px 12px; font-size: 13px; }
+    .demo-band { padding: 4px 12px; font-size: 12px; }
+    main { padding-top: 12px; }
+  }
 </style>
 </head>
 <body>
@@ -418,9 +485,9 @@
         <img class="logo" src="logo.svg" alt="EKaiG – EKG · KI-Assistenz" width="138" height="53">
       </div>
       <ol class="schritte" aria-label="Ablauf">
-        <li id="s1" class="aktiv">1 · Bild</li>
-        <li id="s2">2 · Kurve prüfen</li>
-        <li id="s3">3 · Befund</li>
+        <li id="s1" class="aktiv"><button type="button" data-schritt="1"><span class="kreis">1</span><span class="text">Erfassen</span></button></li>
+        <li id="s2"><button type="button" data-schritt="2" disabled><span class="kreis">2</span><span class="text">Vor-EKG</span></button></li>
+        <li id="s3"><button type="button" data-schritt="3" disabled><span class="kreis">3</span><span class="text">Befund</span></button></li>
       </ol>
     </div>
   </div>
@@ -428,10 +495,13 @@
 </header>
 
 <main>
+  <!-- =================== SCHRITT 1: ERFASSEN =================== -->
+  <div class="schritt-seite" id="seite1">
+  <div class="seiten-titel"><h1>EKG erfassen</h1><p>Foto aufnehmen, prüfen lassen und messen. Fehlende Angaben werden hier ergänzt.</p></div>
   <!-- ========== 1 · Bild ========== -->
   <section class="karte" id="karteBild" aria-labelledby="h1">
     <div class="karte-kopf">
-      <span class="nr">1</span>
+      <span class="nr">📷</span>
       <div><h2 id="h1">EKG-Bild</h2><p>Wird nicht gespeichert.</p></div>
     </div>
 
@@ -482,7 +552,7 @@
         <button class="knopf klein" id="drehen" title="Bild um 90° drehen">↻</button>
         <button class="knopf haupt" id="analysieren">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l2-5 4 10 3-7 2 2h5"/></svg>
-          <span id="analysierenText">Analysieren</span>
+          <span id="analysierenText">Messen</span>
         </button>
       </div>
     </div>
@@ -492,8 +562,8 @@
   <!-- ========== 2 · Kurve prüfen ========== -->
   <section class="karte" id="karteKurve" aria-labelledby="h2" hidden>
     <div class="karte-kopf">
-      <span class="nr">2</span>
-      <div><h2 id="h2">Kurve prüfen</h2><p>Ohne KI aus dem Bild gemessen.</p></div>
+      <span class="nr">◎</span>
+      <div><h2 id="h2">Kurve prüfen <span class="leise">(optional)</span></h2><p>Ohne KI aus dem Bild gemessen.</p></div>
       <button class="knopf klein kopf-knopf" id="csv">CSV</button>
     </div>
 
@@ -519,19 +589,52 @@
     </div>
   </section>
 
-  <!-- ========== 3 · Befund ========== -->
-  <section class="karte" id="karteBefund" aria-labelledby="h3" hidden>
+  <!-- ========== Messung & Datenqualität ========== -->
+  <section class="karte" id="karteDaten" hidden aria-labelledby="hd">
     <div class="karte-kopf">
-      <span class="nr">3</span>
-      <div><h2 id="h3">Befund</h2><p>Die KI misst nur. Die Ampel vergibt die App lokal nach den Regeln aus spec.md – immer ärztlich prüfen.</p></div>
+      <span class="nr">✓</span>
+      <div><h2 id="hd">Messung &amp; Datenqualität</h2><p>Was gemessen wurde und was noch fehlt.</p></div>
     </div>
-    <div id="npeZeile" class="npe-zeile" hidden></div>
     <div id="laden" class="laden" hidden><div class="kreisel" aria-hidden="true"></div><div>KI misst das EKG aus … <span id="sekunden">0</span>&nbsp;s</div></div>
     <div id="befundFehler" class="meldung fehler" role="alert" hidden>
       <div id="befundFehlerText"></div>
       <button class="knopf klein" id="erneut">Erneut versuchen</button>
     </div>
+    <div id="datenStatus"></div>
+  </section>
+  </div>
+
+  <!-- =================== SCHRITT 2: VOR-EKG =================== -->
+  <div class="schritt-seite" id="seite2" hidden>
+  <div class="seiten-titel"><h1>Gibt es ein Vor-EKG?</h1><p>Ein früheres EKG desselben Patienten hilft, neue Veränderungen zu erkennen.</p></div>
+  <section class="karte" id="karteVor" aria-label="Vor-EKG">
+    <div id="vorLeer">
+      <div class="vor-auswahl">
+        <label class="knopf haupt">📷 Vor-EKG hochladen<small>Foto oder Datei</small><input type="file" id="vorDatei" accept="image/*" capture="environment"></label>
+        <button class="knopf" id="vorKeins" type="button">Kein Vor-EKG vorhanden<small>direkt zum Befund</small></button>
+      </div>
+    </div>
+    <div id="vorMit" hidden>
+      <canvas id="vorVorschau"></canvas>
+      <label class="vor-datum">Datum des Vor-EKGs (optional): <input type="date" id="vorDatum"></label>
+      <div class="bildpruefung" id="vorPruefung"></div>
+      <div class="meldung info">Im Prototyp wird das Vor-EKG noch nicht ausgewertet – es dient nur als Platzhalter für den späteren Vergleich. Es wird nicht gespeichert.</div>
+      <div class="knopfreihe" style="margin-top:12px">
+        <label class="knopf klein">Anderes Vor-EKG<input type="file" id="vorDatei2" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0"></label>
+        <button class="knopf klein" id="vorEntfernen" type="button">Entfernen</button>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <!-- =================== SCHRITT 3: BEFUND =================== -->
+  <div class="schritt-seite" id="seite3" hidden>
+  <div class="seiten-titel"><h1>Befund</h1><p>Ampel und Handlungsvorschlag – immer ärztlich prüfen.</p></div>
+  <!-- ========== 3 · Befund ========== -->
+  <section class="karte" id="karteBefund" aria-labelledby="h3" hidden>
+    <h2 id="h3" class="sr-only">Einstufung</h2>
     <div id="befund" hidden></div>
+    <div id="npeZeile" class="npe-zeile" hidden style="margin-top:14px"></div>
     <div class="pruefung" id="befundPruefung" hidden>
       <p>Stimmt der Befund?</p>
       <div class="knopfreihe">
@@ -539,16 +642,6 @@
         <button class="knopf nein" id="befundFalsch">✗ Befund stimmt nicht</button>
       </div>
     </div>
-  </section>
-
-  <!-- ========== NPE-Zweitauswertung (eigene Seite) ========== -->
-  <section class="karte" id="npeSeite" hidden aria-labelledby="hnpe">
-    <div class="karte-kopf">
-      <span class="nr">🧠</span>
-      <div><h2 id="hnpe">NPE-Zweitauswertung</h2><p>Experimentell · lokal berechnet, ohne Internet und ohne KI-Anbieter.</p></div>
-    </div>
-    <div id="npeInhalt"></div>
-    <div class="knopfreihe" style="margin-top:16px"><button class="knopf" id="npeZurueck">← Zurück zur Hauptauswertung</button></div>
   </section>
 
   <!-- ========== Statistik ========== -->
@@ -560,7 +653,27 @@
     </div>
     <p class="leise stat-info">Scanfehler = Kurve falsch gelesen · KI-Fehler = Kurve richtig, Befund falsch · nur im Arbeitsspeicher</p>
   </section>
+  </div>
+
+  <!-- ========== NPE-Zweitauswertung (eigene Seite) ========== -->
+  <section class="karte" id="npeSeite" hidden aria-labelledby="hnpe">
+    <div class="karte-kopf">
+      <span class="nr">🧠</span>
+      <div><h2 id="hnpe">NPE-Zweitauswertung</h2><p>Experimentell · lokal berechnet, ohne Internet und ohne KI-Anbieter.</p></div>
+    </div>
+    <div id="npeInhalt"></div>
+    <div class="knopfreihe" style="margin-top:16px"><button class="knopf" id="npeZurueck">← Zurück zur Hauptauswertung</button></div>
+  </section>
+
 </main>
+
+<nav class="schritt-nav" id="schrittNav" aria-label="Schritt-Navigation">
+  <div class="innen">
+    <button class="knopf" id="navZurueck" type="button" hidden>← Zurück</button>
+    <div class="hinweis" id="navHinweis"></div>
+    <button class="knopf haupt" id="navWeiter" type="button" disabled>Weiter →</button>
+  </div>
+</nav>
 
 <footer>
   Daten: Khan AH, Hussain M. ECG Images dataset of Cardiac Patients. Mendeley Data V2, 2021 (CC BY 4.0) ·
@@ -616,6 +729,97 @@
       li.classList.toggle('aktiv', i === n);
       li.classList.toggle('fertig', i < n);
     });
+  }
+
+  // ================= Assistent: Schritte =================
+  let aktSchritt = 1;
+  const erlaubt = (n) => n === 1 || !!letzteMessung;
+  function geheZuSchritt(n) {
+    if (!erlaubt(n)) return;
+    aktSchritt = n;
+    [1, 2, 3].forEach((i) => { $('seite' + i).hidden = i !== n; });
+    schritt(n);
+    document.querySelectorAll('.schritte button').forEach((b) => { b.disabled = !erlaubt(Number(b.dataset.schritt)); });
+    if (n === 3 && letzteMessung) zeigeBefund(letzteMessung, false);   // neu zeichnen (Breiten stimmen erst, wenn sichtbar)
+    navAktualisieren();
+    window.scrollTo(0, 0);
+  }
+  function navAktualisieren() {
+    const z = $('navZurueck'), w = $('navWeiter'), hin = $('navHinweis');
+    z.hidden = aktSchritt === 1;
+    z.textContent = aktSchritt === 2 ? '← Erfassen' : '← Vor-EKG';
+    hin.className = 'hinweis'; hin.textContent = '';
+    if (aktSchritt === 1) {
+      w.textContent = 'Weiter: Vor-EKG →';
+      w.disabled = !letzteMessung || analyseLaeuft;
+      if (!bildCanvas) hin.textContent = 'Foto aufnehmen oder Bild wählen.';
+      else if (!letzteMessung) hin.textContent = analyseLaeuft ? 'Wird gemessen …' : 'Bild prüfen, dann „Messen“ tippen.';
+      else {
+        const e = bewerte(plausibilisiere(letzteMessung).m);
+        if (e.ampel === 'GRAU') { hin.className = 'hinweis warn'; hin.textContent = 'EKG nicht beurteilbar – besser neues Foto. Weiter geht trotzdem.'; }
+        else if (e.bedarf.wesentlich.length && !letzteMessung._ohne) { hin.className = 'hinweis warn'; hin.textContent = 'Es fehlen noch Angaben (' + e.bedarf.wesentlich.join(', ') + '). Weiter geht trotzdem – die Ampel bleibt dann vorläufig.'; }
+        else hin.textContent = 'Daten vollständig ✓';
+      }
+    } else if (aktSchritt === 2) {
+      w.disabled = false;
+      w.textContent = vorEkg ? 'Weiter: Befund →' : 'Ohne Vor-EKG weiter →';
+    } else {
+      w.disabled = false;
+      w.textContent = '＋ Neues EKG';
+    }
+  }
+  document.querySelectorAll('.schritte button').forEach((b) => b.addEventListener('click', () => geheZuSchritt(Number(b.dataset.schritt))));
+  $('navZurueck').addEventListener('click', () => geheZuSchritt(aktSchritt - 1));
+  $('navWeiter').addEventListener('click', () => {
+    if (aktSchritt < 3) geheZuSchritt(aktSchritt + 1);
+    else neuesEkg();
+  });
+
+  // ================= Schritt 2: Vor-EKG (Platzhalter) =================
+  let vorEkg = null;
+  async function vorLaden(datei) {
+    if (!datei) return;
+    try {
+      const { c, ctx, w0, h0 } = await ladeAlsCanvas(datei);
+      const daten = ctx.getImageData(0, 0, c.width, c.height);
+      const check = bildPruefen(daten, { w0, h0, winkel: 0 }, rasterErkennen(daten));
+      vorEkg = { check };
+      const v = $('vorVorschau'); v.width = c.width; v.height = c.height; v.getContext('2d').drawImage(c, 0, 0);
+      const box = $('vorPruefung'); box.innerHTML = ''; box.className = 'bildpruefung ' + check.gesamt;
+      const SYM = { ok: '✓', warn: '!', fail: '✗' };
+      const g = document.createElement('div'); g.className = 'gesamt';
+      g.innerHTML = '<span class="st ' + check.gesamt + '">' + SYM[check.gesamt] + '</span>';
+      g.appendChild(document.createTextNode({ ok: 'Vor-EKG gut lesbar', warn: 'Vor-EKG eingeschränkt lesbar', fail: 'Vor-EKG schlecht lesbar – Mängel:' }[check.gesamt]));
+      box.appendChild(g);
+      const ul = document.createElement('ul'); ul.className = 'pruefliste';
+      check.punkte.filter((x) => check.gesamt === 'ok' || x.status !== 'ok').forEach((x) => {
+        const li = document.createElement('li');
+        li.innerHTML = '<span class="st ' + x.status + '">' + SYM[x.status] + '</span><div><b></b><small></small></div>';
+        li.querySelector('b').textContent = x.titel; li.querySelector('small').textContent = x.text; ul.appendChild(li);
+      });
+      box.appendChild(ul);
+      $('vorLeer').hidden = true; $('vorMit').hidden = false;
+    } catch {
+      alert('Das Vor-EKG konnte nicht geöffnet werden.');
+    }
+    navAktualisieren();
+  }
+  function vorZuruecksetzen() {
+    vorEkg = null; $('vorLeer').hidden = false; $('vorMit').hidden = true; $('vorDatum').value = '';
+    ['vorDatei', 'vorDatei2'].forEach((id) => { $(id).value = ''; });
+    navAktualisieren();
+  }
+  ['vorDatei', 'vorDatei2'].forEach((id) => $(id).addEventListener('change', (ev) => vorLaden(ev.target.files && ev.target.files[0])));
+  $('vorKeins').addEventListener('click', () => { vorZuruecksetzen(); geheZuSchritt(3); });
+  $('vorEntfernen').addEventListener('click', vorZuruecksetzen);
+
+  function neuesEkg() {
+    archiviereFall();
+    bildCanvas = bildDaten = bildDataUrl = null;
+    el.leer.hidden = false; el.mitBild.hidden = true; el.karteKurve.hidden = true;
+    $('karteDaten').hidden = true; $('datenStatus').innerHTML = '';
+    letzteMessung = null; vorZuruecksetzen(); zeigeBildFehler('');
+    geheZuSchritt(1);
   }
 
   // ================= Bild laden =================
@@ -704,7 +908,7 @@
     el.karteKurve.hidden = false;
     setzeModus('auswahl');
     zeichneVorschau();
-    schritt(2);
+    navAktualisieren();
     if (!raster && bildCheck.gesamt !== 'fail') {
       // Nachfrage: Raster sofort von Hand festlegen
       setzeModus('raster');
@@ -840,7 +1044,7 @@
     box.appendChild(ul);
     // Knöpfe je nach Ergebnis
     const schlecht = bildCheck.gesamt === 'fail';
-    $('analysierenText').textContent = schlecht ? 'Trotzdem analysieren' : 'Analysieren';
+    $('analysierenText').textContent = schlecht ? 'Trotzdem messen' : 'Messen';
     el.analysieren.classList.toggle('haupt', !schlecht);
     el.anderesBild.classList.toggle('haupt', schlecht);
   }
@@ -857,8 +1061,10 @@
     el.mitBild.hidden = true;
     el.karteKurve.hidden = true;
     el.karteBefund.hidden = true;
+    $('karteDaten').hidden = true; $('datenStatus').innerHTML = '';
+    letzteMessung = null; vorZuruecksetzen();
     zeigeBildFehler('');
-    schritt(1);
+    geheZuSchritt(1);
     el.datei.click();
   });
 
@@ -1359,13 +1565,15 @@
     starteNPE();
     analyseLaeuft = true;
     el.analysieren.disabled = true;
-    el.karteBefund.hidden = false;
+    $('karteDaten').hidden = false;
+    $('datenStatus').innerHTML = '';
     el.befund.hidden = true;
     el.befundPruefung.hidden = true;
     el.befundFehler.hidden = true;
     el.laden.hidden = false;
     setzeWahl('befund', null);
-    el.karteBefund.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    navAktualisieren();
+    $('karteDaten').scrollIntoView({ behavior: 'smooth', block: 'start' });
 
     const start = Date.now();
     el.sekunden.textContent = '0';
@@ -1396,7 +1604,6 @@
         befund = daten.messung;
       }
       zeigeBefund(befund);
-      schritt(3);
     } catch (e) {
       el.befundFehlerText.textContent = e.message;
       el.befundFehler.hidden = false;
@@ -1405,6 +1612,7 @@
       el.laden.hidden = true;
       analyseLaeuft = false;
       el.analysieren.disabled = false;
+      navAktualisieren();
     }
   }
 
@@ -1618,6 +1826,7 @@
   const block = (titel) => { const b = txt('div', '', 'block'); b.appendChild(txt('h3', titel)); return b; };
   const einh = (v, e) => (v == null ? '—' : `${String(v).replace('.', ',')} ${e}`);
   let letzteMessung = null;
+  let detailsOffen = false;
 
   // =====================================================================
   // PLAUSIBILITÄTSPRÜFUNG der KI-Messwerte (technisch, spec.md Abschnitt 9)
@@ -1759,12 +1968,26 @@
     const haupt = e.ampel === 'GRAU' ? 'Nicht beurteilbar: ' + e.grau.join('; ')
       : e.ampel === 'OFFEN' ? 'Noch nicht entscheidbar – fehlt oder unsicher: ' + e.bedarf.wesentlich.join(', ')
       : e.treffer.length ? (e.vorlaeufig ? 'Vorläufig: ' : '') + e.treffer.filter((x) => x.farbe === e.ampel).map((x) => x.text).join(' · ')
-      : 'Keine Regel aus spec.md ausgelöst';
+      : 'Unauffällige Messwerte – keine Regel für ROT oder GELB erfüllt';
     box.appendChild(txt('p', haupt, 'hauptbefund'));
     box.appendChild(txt('div', `KI-Messung: Bildqualität ${String(m.bild?.qualitaet ?? '—').replace('maessig', 'mäßig')} · ${e.werte.auswertbar} von 12 Ableitungen auswertbar`, 'konfidenz'));
-    if (m._nachgemessen && m._nachgemessen.length) box.appendChild(txt('div', 'Ergänzt (📷 = Detailfoto, ✍ = von Hand): ' + m._nachgemessen.join(', '), 'meldung info'));
+    // ---- Zusammenfassung Datenqualität (Schritt 1) ----
+    const zus = txt('div', ''); zus.dataset.ziel = 'daten';
+    const fehlt = e.bedarf.wesentlich;
+    zus.appendChild(txt('p', e.ampel === 'GRAU' ? 'Messung abgeschlossen – EKG nicht beurteilbar.'
+      : fehlt.length && !m._ohne ? 'Messung abgeschlossen – es fehlen noch Angaben.' : 'Messung abgeschlossen – Daten vollständig ✓', 'daten-status-zeile'));
+    const chips = txt('div', '', 'daten-zusammenfassung');
+    const chip = (t, ok) => chips.appendChild(txt('span', (ok ? '✓ ' : '! ') + t, 'chip ' + (ok ? 'ok' : 'fehlt')));
+    chip('Bildqualität ' + String(m.bild?.qualitaet ?? '—').replace('maessig', 'mäßig'), m.bild?.qualitaet === 'gut');
+    chip(e.werte.auswertbar + ' von 12 Ableitungen', e.werte.auswertbar === 12 && !LEADS.some((l) => fehlt.includes(l)));
+    chip('Zeitstrahl / Frequenz', !fehlt.includes('Zeitstrahl'));
+    chip('PQ · QRS · QT', !['PQ', 'QRS', 'QT'].some((x) => fehlt.includes(x)));
+    zus.appendChild(chips);
+    box.appendChild(zus);
+    if (m._nachgemessen && m._nachgemessen.length) { const i = txt('div', 'Ergänzt (📷 = Detailfoto, ✍ = von Hand): ' + m._nachgemessen.join(', '), 'meldung info'); i.dataset.ziel = 'daten'; box.appendChild(i); }
     if (pl.hinweise.length) {
       const bpl = txt('div', '', 'nachbessern block');
+      bpl.dataset.ziel = 'daten';
       bpl.appendChild(txt('h3', '⚠ Plausibilitätsprüfung der KI-Messung'));
       const u = document.createElement('ul');
       pl.hinweise.forEach((h) => u.appendChild(txt('li', h)));
@@ -1774,7 +1997,7 @@
 
     // GRAU: genau sagen, WAS fehlt – neues Foto oder fehlende Angaben ergänzen
     if (e.ampel === 'GRAU') {
-      const wf = txt('div', '', 'nachbessern anforderung block');
+      const wf = txt('div', '', 'nachbessern anforderung block'); wf.dataset.ziel = 'daten';
       if (e.grauFoto.length) {
         wf.appendChild(txt('h3', 'Was fehlt? – Neues Foto nötig'));
         const u = document.createElement('ul');
@@ -1798,7 +2021,7 @@
     if (gr.length && e.ampel !== 'ROT' && (e.ampel !== 'GRAU' || !e.grauFoto.length) && m.bild?.ekg_erkennbar !== false && !(m._ohne && !gr.some((g) => g.wesentlich))) {
       const g = gr[0];
       const wes = gr.filter((x) => x.wesentlich).length;
-      const nb = txt('div', '', 'nachbessern anforderung block');
+      const nb = txt('div', '', 'nachbessern anforderung block'); nb.dataset.ziel = 'daten';
       nb.appendChild(txt('h3', g.wesentlich && !m._ohne
         ? `Für eine sichere Entscheidung brauche ich noch ${wes} Foto${wes > 1 ? 's' : ''}`
         : 'Optional: genauere Werte'));
@@ -1835,7 +2058,7 @@
       box.appendChild(nb);
     }
 
-    const bh = block('Handlungshinweis');
+    const bh = block('Handlungsvorschlag'); bh.dataset.rolle = 'handlung';
     bh.appendChild(txt('div', HANDLUNG[e.ampel], 'handlung'));
     box.appendChild(bh);
 
@@ -1921,17 +2144,30 @@
 
     const uns = [...(m.bild?.probleme || []), ...(m.unsicherheiten || [])].filter(Boolean);
     if (uns.length) {
-      const bu = block('Unsicherheiten der Messung (KI)');
+      const bu = block('Unsicherheiten der Messung (KI)'); bu.dataset.ziel = 'daten';
       const u = document.createElement('ul');
       uns.forEach((x) => u.appendChild(txt('li', x)));
       bu.appendChild(u);
       box.appendChild(bu);
     }
 
+    // ---- Verteilen: Datenqualität → Schritt 1, Details aufklappbar ----
+    const ds = $('datenStatus'); ds.innerHTML = '';
+    box.querySelectorAll(':scope > [data-ziel="daten"]').forEach((x) => ds.appendChild(x));
+    const handlung = box.querySelector(':scope > [data-rolle="handlung"]');
+    if (handlung) {
+      const det = document.createElement('details'); det.className = 'details-block'; det.open = detailsOffen;
+      det.appendChild(txt('summary', 'Begründung, Messwerte & Zeitstrahl'));
+      const innen = txt('div', '', 'innen'); det.appendChild(innen);
+      while (handlung.nextSibling) innen.appendChild(handlung.nextSibling);
+      det.addEventListener('toggle', () => { detailsOffen = det.open; if (det.open) zeichneZeitstrahl(zc, m, e); });
+      box.appendChild(det);
+    }
     box.hidden = false;
     el.befundPruefung.hidden = false;
     zeichneZeitstrahl(zc, m, e);
-    if (scrollen) el.karteBefund.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    navAktualisieren();
+    if (scrollen && aktSchritt === 1) $('karteDaten').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   // ================= Nachmessung per Detailfoto =================
@@ -2307,11 +2543,8 @@
 
   function zeigeSeite(npeSeite) {
     $('npeSeite').hidden = !npeSeite;
-    document.querySelectorAll('main > section').forEach((s) => {
-      if (s.id === 'npeSeite') return;
-      if (npeSeite) { s.dataset.warSichtbar = s.hidden ? '0' : '1'; s.hidden = true; }
-      else if (s.dataset.warSichtbar) { s.hidden = s.dataset.warSichtbar === '0'; delete s.dataset.warSichtbar; }
-    });
+    [1, 2, 3].forEach((i) => { $('seite' + i).hidden = npeSeite || i !== aktSchritt; });
+    $('schrittNav').hidden = npeSeite;
     window.scrollTo(0, 0);
   }
 
@@ -2408,6 +2641,8 @@
     $('vorschub').value = '25'; $('verstaerkung').value = '10';
     el.kurveErgebnis.hidden = true;
     el.karteBefund.hidden = true;
+    $('karteDaten').hidden = true; $('datenStatus').innerHTML = '';
+    if (typeof geheZuSchritt === 'function' && aktSchritt !== 1) geheZuSchritt(1); else if (typeof navAktualisieren === 'function') navAktualisieren();
     el.kurveAnleitung.innerHTML = 'Ziehen Sie im Bild ein Rechteck um <u>eine</u> Ableitung, z.&nbsp;B. den Rhythmusstreifen II ganz unten.';
     el.rasterAuto.hidden = true;
     zeigeKurveFehler('');
@@ -2484,6 +2719,7 @@
     schenkelblock: a.schenkelblock ? 'keiner' : undefined,
     unsicherheiten: [],
   });
+  navAktualisieren();
 })();
 </script>
 </body>
