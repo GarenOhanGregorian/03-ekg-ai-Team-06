@@ -193,21 +193,53 @@
   @media (prefers-reduced-motion: reduce) { .kreisel { animation: none; } }
 
   /* Befund */
+  /* Ampel als getönte Karte (Design-Variante B) */
+  :root {
+    --t-rot-bg: #fcebeb; --t-rot-rand: #f09595; --t-rot-text: #791f1f;
+    --t-gelb-bg: #fff6d6; --t-gelb-rand: #f0d48a; --t-gelb-text: #5c4100;
+    --t-gruen-bg: #eaf3de; --t-gruen-rand: #97c459; --t-gruen-text: #27500a;
+    --t-grau-bg: #f1f2f3; --t-grau-rand: #b8c0c6; --t-grau-text: #3c464e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --t-rot-bg: #3b1717; --t-rot-rand: #8a2b2b; --t-rot-text: #ffc9c4;
+      --t-gelb-bg: #3a2e0c; --t-gelb-rand: #6e5714; --t-gelb-text: #ffe3a1;
+      --t-gruen-bg: #1c3014; --t-gruen-rand: #3b6d11; --t-gruen-text: #c8e6a8;
+      --t-grau-bg: #232d34; --t-grau-rand: #4a5862; --t-grau-text: #d5dde2;
+    }
+  }
   .ampel {
-    display: flex; align-items: center; gap: 16px; border-radius: 12px; padding: 16px 18px; color: #fff; margin-bottom: 18px;
+    --a-bg: var(--t-grau-bg); --a-rand: var(--t-grau-rand); --a-text: var(--t-grau-text); --a-farbe: var(--grau);
+    display: flex; align-items: flex-start; gap: 14px; border-radius: 14px; padding: 16px 18px; margin-bottom: 12px;
+    background: var(--a-bg); border: 1px solid var(--a-rand); color: var(--a-text);
   }
   .ampel .zeichen {
-    flex: none; width: 52px; height: 52px; border-radius: 50%; background: rgba(255,255,255,.22);
-    display: grid; place-items: center; font-size: 30px; font-weight: 900; line-height: 1;
+    flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--a-farbe); color: #fff;
+    display: grid; place-items: center; font-size: 20px; font-weight: 800; line-height: 1;
   }
-  .ampel .farbe { font-size: 24px; font-weight: 800; letter-spacing: .02em; }
-  .ampel .bedeutung { font-size: 16px; font-weight: 600; opacity: .95; }
-  .ampel.ROT { background: var(--rot); }
-  .ampel.GELB { background: var(--gelb); color: #2b2100; }
-  .ampel.GELB .zeichen { background: rgba(0,0,0,.12); }
-  .ampel.GRÜN { background: var(--gruen); }
-  .ampel.GRAU { background: var(--grau); }
-  .ampel.OFFEN { background: repeating-linear-gradient(135deg, #546e7a 0 14px, #607d8b 14px 28px); }
+  .ampel .farbe { font-size: 22px; font-weight: 700; letter-spacing: .01em; line-height: 1.2; }
+  .ampel .bedeutung { font-size: 15px; font-weight: 500; }
+  .ampel .haupt { font-size: 17px; font-weight: 600; margin-top: 8px; line-height: 1.35; }
+  .ampel .meta { font-size: 13px; margin-top: 6px; opacity: .8; }
+  .ampel.ROT { --a-bg: var(--t-rot-bg); --a-rand: var(--t-rot-rand); --a-text: var(--t-rot-text); --a-farbe: var(--rot); }
+  .ampel.GELB { --a-bg: var(--t-gelb-bg); --a-rand: var(--t-gelb-rand); --a-text: var(--t-gelb-text); --a-farbe: var(--gelb); }
+  .ampel.GELB .zeichen { color: #2b2100; }
+  .ampel.GRÜN { --a-bg: var(--t-gruen-bg); --a-rand: var(--t-gruen-rand); --a-text: var(--t-gruen-text); --a-farbe: var(--gruen); }
+  .ampel.OFFEN { border-style: dashed; }
+  /* Eine abgestimmte Palette: kräftige Statusfarben + passende Tönungen; Hinweis/Fehler nutzen dieselben Töne */
+  :root {
+    --rot: #d14343; --gelb: #e3a812; --gruen: #3f8f3a; --grau: #75818a;
+    --hinweis-bg: var(--t-gelb-bg); --hinweis-text: var(--t-gelb-text); --hinweis-linie: var(--t-gelb-rand);
+    --fehler-bg: var(--t-rot-bg); --fehler-text: var(--t-rot-text);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --rot: #e06464; --gelb: #e8b93a; --gruen: #5aa954; --grau: #8f9ba5; }
+  }
+  .werte-kacheln { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+  .werte-kachel { background: var(--flaeche-2); border: 1px solid var(--linie); border-radius: 10px; padding: 8px 6px; text-align: center; }
+  .werte-kachel .k { font-size: 12px; color: var(--text-2); }
+  .werte-kachel .w { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .werte-kachel .e { font-size: 12px; color: var(--text-2); font-weight: 500; }
   .anforderung { border-color: var(--akzent); }
   .eingabe { display: grid; gap: 8px; margin-top: 12px; padding: 12px; border-radius: 10px; background: var(--flaeche); border: 1px solid var(--linie); }
   .eingabe-zeile { display: grid; grid-template-columns: minmax(110px, 1fr) minmax(90px, 140px) auto; gap: 8px; align-items: center; font-size: 16px; }
@@ -220,11 +252,20 @@
   .block h3 { font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-2); margin-bottom: 8px; }
   .block ul { margin: 0; padding-left: 20px; }
   .block li { margin: 3px 0; }
-  .handlung { background: var(--akzent-hell); border-left: 5px solid var(--akzent); padding: 12px 14px; border-radius: 8px; font-weight: 600; }
+  .handlung { background: var(--akzent-hell); border-left: 3px solid var(--akzent); padding: 12px 14px; border-radius: 8px; font-weight: 600; }
   table.param { width: 100%; border-collapse: collapse; font-size: 16px; }
   table.param th, table.param td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--linie); vertical-align: top; }
   table.param th { width: 38%; color: var(--text-2); font-weight: 600; }
   table.param td { font-variant-numeric: tabular-nums; }
+  .abl-hinweis { background: var(--flaeche-2); color: var(--text); border: 1px solid var(--linie); border-radius: 14px; padding: 14px 16px; margin: 4px 0 14px; }
+  .abl-hinweis-kopf { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; font-size: 15px; }
+  .abl-hinweis-icon { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; line-height: 1; background: var(--t-gelb-bg); color: var(--t-gelb-text); border: 1px solid var(--t-gelb-rand); }
+  .abl-raster { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 12px 0 10px; max-width: 340px; }
+  .abl-kachel { text-align: center; font-size: 13px; font-weight: 600; padding: 5px 4px; border-radius: 8px; border: 1px solid; }
+  .abl-kachel.da { color: var(--t-gruen-text); border-color: var(--t-gruen-rand); background: var(--t-gruen-bg); }
+  .abl-kachel.fehlt { color: var(--text-2); border-color: var(--t-grau-rand); border-style: dashed; background: transparent; text-decoration: line-through; }
+  .abl-hinweis-tipp { font-size: 14px; color: var(--text-2); }
+  .abl-hinweis-knopf { margin-top: 10px; width: 100%; }
   .ableitung { display: inline-block; font-size: 13px; font-weight: 700; padding: 1px 7px; margin: 0 3px 3px 0; border-radius: 6px; background: var(--flaeche-2); border: 1px solid var(--linie); }
   .einstellungen { flex: 1 1 100%; }
   .einstellungen summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--akzent); padding: 4px 0; }
@@ -232,7 +273,7 @@
   .aktionsleiste #drehen { flex: 0 0 auto; padding: 0 16px; font-size: 20px; }
   .anzahl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 15px; color: var(--text-2); }
   .anzahl select { font: inherit; min-height: 44px; padding: 0 10px; border-radius: 10px; border: 1.5px solid var(--akzent); background: var(--flaeche); color: var(--text); }
-  .nachbessern { border: 2px dashed var(--gelb); border-radius: 12px; padding: 12px 14px; background: var(--flaeche-2); }
+  .nachbessern { border: 1px dashed var(--t-gelb-rand); border-radius: 12px; padding: 12px 14px; background: var(--flaeche-2); }
   .nachbessern ul { margin: 6px 0 10px; padding-left: 20px; }
   .nachbessern li small { display: block; color: var(--text-2); }
   .bildpruefung { border: 1px solid var(--linie); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; background: var(--flaeche-2); }
@@ -454,8 +495,6 @@
   #vorVorschau { max-width: 100%; border-radius: 10px; border: 1px solid var(--linie); background: #fff; display: block; }
   .vor-datum { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 12px 0; font-size: 15px; }
   .vor-datum input { font: inherit; min-height: 44px; padding: 0 10px; border-radius: 10px; border: 1.5px solid var(--linie); background: var(--flaeche-2); color: var(--text); }
-  .ampel { padding: 20px 22px; }
-  .ampel .farbe { font-size: 28px; }
   #befund .handlung { font-size: 17px; }
   @media (max-width: 680px) {
     .leiste-innen { flex-direction: column; align-items: stretch; gap: 6px; }
@@ -1791,6 +1830,12 @@
       if (m._ohne) eingeschraenkt = true, hinweise.push('Bewusst entschieden OHNE: ' + bed.wesentlich.join(', ') + ' – Ergebnis eingeschränkt.');
       else { vorlaeufig = true; if (ampel === 'GRÜN') ampel = 'OFFEN'; }
     }
+    // Fehlende Ableitungen bewusst nicht ausgewertet → Ergebnis gilt nur eingeschränkt
+    const ohneAbl = m._ohneAbl ? LEADS.filter((l) => !(abl[l] && zahl(abl[l].st_mm) != null)) : [];
+    if (ohneAbl.length && ampel !== 'GRAU') {
+      eingeschraenkt = true;
+      hinweise.push('Bewusst NICHT ausgewertet: Ableitungen ' + ohneAbl.join(', ') + ' – Ergebnis eingeschränkt.');
+    }
 
     // Lokalisation (spec 7) nur bei ST-Hebung oder Q-Zacken
     const lokal = [];
@@ -1799,7 +1844,7 @@
 
     treffer.sort((a, b) => RANG[b.farbe] - RANG[a.farbe]);
     return {
-      ampel, vorlaeufig, eingeschraenkt, bedarf: bed, treffer, grau, grauFoto, hinweise, lokal, abl, schlaege, rr,
+      ampel, vorlaeufig, eingeschraenkt, ohneAbl, bedarf: bed, treffer, grau, grauFoto, hinweise, lokal, abl, schlaege, rr,
       werte: { hf, rrMed, pq, qrs, qt, qtc, achse, lagetyp: lt, schenkelblock: sb, auswertbar: auswertbar.length },
       markiert: new Set(treffer.flatMap((x) => x.ableitungen)),
     };
@@ -1958,18 +2003,34 @@
     const amp = document.createElement('div');
     amp.className = 'ampel ' + e.ampel;
     amp.setAttribute('role', 'status');
-    amp.innerHTML = '<div class="zeichen" aria-hidden="true"></div><div><div class="farbe"></div><div class="bedeutung"></div></div>';
+    amp.innerHTML = '<div class="zeichen" aria-hidden="true"></div><div><div class="farbe"></div><div class="bedeutung"></div><div class="haupt"></div><div class="meta"></div></div>';
     amp.querySelector('.zeichen').textContent = AMPEL[e.ampel].zeichen;
     amp.querySelector('.farbe').textContent = e.ampel;
-    amp.querySelector('.bedeutung').textContent = AMPEL[e.ampel].text + (e.vorlaeufig && e.ampel === 'GELB' ? ' · VORLÄUFIG – Fotos fehlen' : '') + (e.eingeschraenkt ? ' · EINGESCHRÄNKT – ohne ' + e.bedarf.wesentlich.join(', ') : '') + ' · lokal entschieden nach spec.md';
-    box.appendChild(amp);
-
-    // Hauptbefund = wichtigste Regel
+    amp.querySelector('.bedeutung').textContent = AMPEL[e.ampel].text;
+    // Hauptbefund = wichtigste Regel (steht jetzt direkt in der Ampel-Karte)
     const haupt = e.ampel === 'GRAU' ? 'Nicht beurteilbar: ' + e.grau.join('; ')
       : e.ampel === 'OFFEN' ? 'Noch nicht entscheidbar – fehlt oder unsicher: ' + e.bedarf.wesentlich.join(', ')
       : e.treffer.length ? (e.vorlaeufig ? 'Vorläufig: ' : '') + e.treffer.filter((x) => x.farbe === e.ampel).map((x) => x.text).join(' · ')
       : 'Unauffällige Messwerte – keine Regel für ROT oder GELB erfüllt';
-    box.appendChild(txt('p', haupt, 'hauptbefund'));
+    amp.querySelector('.haupt').textContent = haupt;
+    amp.querySelector('.meta').textContent = [
+      e.vorlaeufig && e.ampel === 'GELB' ? 'VORLÄUFIG – Fotos fehlen' : '',
+      e.eingeschraenkt ? 'EINGESCHRÄNKT – ohne ' + [...(m._ohne ? e.bedarf.wesentlich : []), ...e.ohneAbl].filter((x, i, a) => a.indexOf(x) === i).join(', ') : '',
+      'lokal entschieden nach spec.md',
+    ].filter(Boolean).join(' · ');
+    box.appendChild(amp);
+
+    // Wichtigste Werte als Kacheln
+    const kacheln = txt('div', '', 'werte-kacheln');
+    [['Frequenz', e.werte.hf, '/min'], ['PQ', e.werte.pq, 'ms'], ['QRS', e.werte.qrs, 'ms'], ['QTc', e.werte.qtc, 'ms']].forEach(([k, w, ein]) => {
+      const kc = txt('div', '', 'werte-kachel');
+      kc.appendChild(txt('div', k, 'k'));
+      const wz = txt('div', w == null ? '—' : String(w), 'w');
+      if (w != null) wz.appendChild(txt('span', ' ' + ein, 'e'));
+      kc.appendChild(wz);
+      kacheln.appendChild(kc);
+    });
+    box.appendChild(kacheln);
     box.appendChild(txt('div', `KI-Messung: Bildqualität ${String(m.bild?.qualitaet ?? '—').replace('maessig', 'mäßig')} · ${e.werte.auswertbar} von 12 Ableitungen auswertbar`, 'konfidenz'));
     // ---- Zusammenfassung Datenqualität (Schritt 1) ----
     const zus = txt('div', ''); zus.dataset.ziel = 'daten';
@@ -1984,6 +2045,55 @@
     chip('PQ · QRS · QT', !['PQ', 'QRS', 'QT'].some((x) => fehlt.includes(x)));
     zus.appendChild(chips);
     box.appendChild(zus);
+    // Hinweis mit Grafik, wenn nicht alle 12 Ableitungen sichtbar/auswertbar sind (reine Anzeige, ändert die Ampel nicht)
+    const fehlendeAbl = LEADS.filter((l) => !(e.abl[l] && zahl(e.abl[l].st_mm) != null));
+    if (fehlendeAbl.length) {
+      const hw = txt('div', '', 'abl-hinweis'); hw.dataset.ziel = 'daten';
+      hw.setAttribute('role', 'note');
+      const kopf = txt('div', '', 'abl-hinweis-kopf');
+      kopf.appendChild(txt('span', '⚠', 'abl-hinweis-icon'));
+      kopf.appendChild(txt('span', `Nicht alle Ableitungen sichtbar – ${12 - fehlendeAbl.length} von 12 erkannt. Fehlend: ${fehlendeAbl.join(', ')}`));
+      hw.appendChild(kopf);
+      const raster = txt('div', '', 'abl-raster');
+      // Anordnung wie auf dem EKG-Ausdruck: 3 Zeilen × 4 Spalten
+      ['I', 'aVR', 'V1', 'V4', 'II', 'aVL', 'V2', 'V5', 'III', 'aVF', 'V3', 'V6'].forEach((l) => {
+        const fehlt = fehlendeAbl.includes(l);
+        const k = txt('div', (fehlt ? '✕ ' : '✓ ') + l, 'abl-kachel ' + (fehlt ? 'fehlt' : 'da'));
+        k.title = fehlt ? `${l}: nicht sichtbar oder nicht auswertbar` : `${l}: erkannt`;
+        raster.appendChild(k);
+      });
+      hw.appendChild(raster);
+      if (m._ohneAbl) {
+        // Nutzer hat entschieden, die fehlenden Ableitungen nicht auszuwerten
+        hw.appendChild(txt('div', 'Sie haben gewählt, diese Ableitungen nicht auszuwerten. Der Befund gilt deshalb nur eingeschränkt.', 'abl-hinweis-tipp'));
+        const zurueck = txt('button', '↩ Doch auswerten (2. Bild möglich)', 'knopf klein abl-hinweis-knopf');
+        zurueck.type = 'button';
+        zurueck.addEventListener('click', () => { delete letzteMessung._ohneAbl; zeigeBefund(letzteMessung); });
+        hw.appendChild(zurueck);
+        box.appendChild(hw);
+      } else {
+      hw.appendChild(txt('div', 'Tipp: Ein 2. Bild hochladen, auf dem die fehlenden Ableitungen gut zu sehen sind – die KI misst sie dann nach und ergänzt den Befund.', 'abl-hinweis-tipp'));
+      // 2. Bild: nutzt die vorhandene Nachmessung (Detailfoto) – Kontrolle über die schon erkannten Ableitungen
+      const bekannteAbl = LEADS.filter((l) => !fehlendeAbl.includes(l));
+      const anfrage2 = {
+        ableitungen: fehlendeAbl,
+        kontrolle: bekannteAbl,
+        _gruppen: GRUPPEN_FOTO.filter((g) => g.leads.some((l) => fehlendeAbl.includes(l))).map((g) => g.id),
+      };
+      const kn2 = txt('button', '📷 2. Bild hochladen', 'knopf haupt abl-hinweis-knopf');
+      kn2.type = 'button';
+      kn2.addEventListener('click', () => {
+        if (nachLaeuft || !letzteMessung) return;
+        fotoWaehlen(true, (dateien) => verarbeiteFotos(dateien, anfrage2));
+      });
+      hw.appendChild(kn2);
+      const ohneKn = txt('button', 'Fehlende Ableitungen nicht auswerten – ohne sie weiter', 'knopf klein abl-hinweis-knopf');
+      ohneKn.type = 'button';
+      ohneKn.addEventListener('click', () => { if (nachLaeuft || !letzteMessung) return; letzteMessung._ohneAbl = true; zeigeBefund(letzteMessung); });
+      hw.appendChild(ohneKn);
+      box.appendChild(hw);
+      }
+    }
     if (m._nachgemessen && m._nachgemessen.length) { const i = txt('div', 'Ergänzt (📷 = Detailfoto, ✍ = von Hand): ' + m._nachgemessen.join(', '), 'meldung info'); i.dataset.ziel = 'daten'; box.appendChild(i); }
     if (pl.hinweise.length) {
       const bpl = txt('div', '', 'nachbessern block');
@@ -2186,6 +2296,8 @@
     const unsich = new Set(m.unsicher || []);
     const a = m.ableitungen || {};
     const leadFehlt = (l) => !a[l] || zahl(a[l].st_mm) == null || a[l]._unplausibel || unsich.has(l);
+    // Nutzer hat gewählt: fehlende Ableitungen nicht auswerten → nicht mehr anfordern (bleiben aber „nicht bekannt“)
+    const leadNoetig = (l) => leadFehlt(l) && !m._ohneAbl;
     const schlaege = ((m.rhythmusstreifen && m.rhythmusstreifen.schlaege) || []).filter((s) => zahl(s.t_r_s) != null);
     const zeitFehlt = (schlaege.length < 2 && zahl(m._hfManuell) == null) || unsich.has('rhythmusstreifen');
     const ivFehlt = Object.keys(INTERVALL_KURZ).filter((k) => zahl((m.intervalle || {})[k]) == null || unsich.has(INTERVALL_KURZ[k]));
@@ -2196,7 +2308,7 @@
 
     const gruppen = [];
     GRUPPEN_FOTO.forEach((g) => {
-      const leads = g.leads.filter(leadFehlt);
+      const leads = g.leads.filter(leadNoetig);
       const anfrage = { _gruppe: g.id };
       const punkte = [];
       let wesentlich = false;
@@ -2222,7 +2334,7 @@
     });
     gruppen.sort((x, y) => Number(y.wesentlich) - Number(x.wesentlich));
     const wesentlich = [
-      ...LEADS.filter(leadFehlt),
+      ...LEADS.filter(leadNoetig),
       ...(zeitFehlt ? ['Zeitstrahl'] : []),
       ...ivFehlt.map((k) => INTERVALL_NAME[k]),
     ];
