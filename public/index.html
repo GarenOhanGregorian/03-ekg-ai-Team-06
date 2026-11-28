@@ -225,6 +225,15 @@
   table.param th, table.param td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--linie); vertical-align: top; }
   table.param th { width: 38%; color: var(--text-2); font-weight: 600; }
   table.param td { font-variant-numeric: tabular-nums; }
+  .abl-hinweis { background: var(--hinweis-bg); color: var(--hinweis-text); border: 1px solid var(--hinweis-linie); border-left: 6px solid var(--gelb); border-radius: 10px; padding: 12px 14px; margin: 4px 0 14px; }
+  .abl-hinweis-kopf { display: flex; gap: 10px; align-items: flex-start; font-weight: 700; font-size: 16px; }
+  .abl-hinweis-icon { font-size: 20px; line-height: 1; }
+  .abl-raster { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 10px 0 8px; max-width: 360px; }
+  .abl-kachel { text-align: center; font-size: 14px; font-weight: 700; padding: 6px 4px; border-radius: 7px; border: 2px solid; }
+  .abl-kachel.da { color: var(--gruen); border-color: var(--gruen); background: var(--flaeche); }
+  .abl-kachel.fehlt { color: var(--grau); border-color: var(--grau); border-style: dashed; background: var(--flaeche-2); text-decoration: line-through; }
+  .abl-hinweis-tipp { font-size: 14px; }
+  .abl-hinweis-knopf { margin-top: 10px; width: 100%; }
   .ableitung { display: inline-block; font-size: 13px; font-weight: 700; padding: 1px 7px; margin: 0 3px 3px 0; border-radius: 6px; background: var(--flaeche-2); border: 1px solid var(--linie); }
   .einstellungen { flex: 1 1 100%; }
   .einstellungen summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--akzent); padding: 4px 0; }
@@ -1583,6 +1592,12 @@
       if (m._ohne) eingeschraenkt = true, hinweise.push('Bewusst entschieden OHNE: ' + bed.wesentlich.join(', ') + ' – Ergebnis eingeschränkt.');
       else { vorlaeufig = true; if (ampel === 'GRÜN') ampel = 'OFFEN'; }
     }
+    // Fehlende Ableitungen bewusst nicht ausgewertet → Ergebnis gilt nur eingeschränkt
+    const ohneAbl = m._ohneAbl ? LEADS.filter((l) => !(abl[l] && zahl(abl[l].st_mm) != null)) : [];
+    if (ohneAbl.length && ampel !== 'GRAU') {
+      eingeschraenkt = true;
+      hinweise.push('Bewusst NICHT ausgewertet: Ableitungen ' + ohneAbl.join(', ') + ' – Ergebnis eingeschränkt.');
+    }
 
     // Lokalisation (spec 7) nur bei ST-Hebung oder Q-Zacken
     const lokal = [];
@@ -1591,7 +1606,7 @@
 
     treffer.sort((a, b) => RANG[b.farbe] - RANG[a.farbe]);
     return {
-      ampel, vorlaeufig, eingeschraenkt, bedarf: bed, treffer, grau, grauFoto, hinweise, lokal, abl, schlaege, rr,
+      ampel, vorlaeufig, eingeschraenkt, ohneAbl, bedarf: bed, treffer, grau, grauFoto, hinweise, lokal, abl, schlaege, rr,
       werte: { hf, rrMed, pq, qrs, qt, qtc, achse, lagetyp: lt, schenkelblock: sb, auswertbar: auswertbar.length },
       markiert: new Set(treffer.flatMap((x) => x.ableitungen)),
     };
@@ -1752,7 +1767,7 @@
     amp.innerHTML = '<div class="zeichen" aria-hidden="true"></div><div><div class="farbe"></div><div class="bedeutung"></div></div>';
     amp.querySelector('.zeichen').textContent = AMPEL[e.ampel].zeichen;
     amp.querySelector('.farbe').textContent = e.ampel;
-    amp.querySelector('.bedeutung').textContent = AMPEL[e.ampel].text + (e.vorlaeufig && e.ampel === 'GELB' ? ' · VORLÄUFIG – Fotos fehlen' : '') + (e.eingeschraenkt ? ' · EINGESCHRÄNKT – ohne ' + e.bedarf.wesentlich.join(', ') : '') + ' · lokal entschieden nach spec.md';
+    amp.querySelector('.bedeutung').textContent = AMPEL[e.ampel].text + (e.vorlaeufig && e.ampel === 'GELB' ? ' · VORLÄUFIG – Fotos fehlen' : '') + (e.eingeschraenkt ? ' · EINGESCHRÄNKT – ohne ' + [...(m._ohne ? e.bedarf.wesentlich : []), ...e.ohneAbl].filter((x, i, a) => a.indexOf(x) === i).join(', ') : '') + ' · lokal entschieden nach spec.md';
     box.appendChild(amp);
 
     // Hauptbefund = wichtigste Regel
@@ -1762,6 +1777,55 @@
       : 'Keine Regel aus spec.md ausgelöst';
     box.appendChild(txt('p', haupt, 'hauptbefund'));
     box.appendChild(txt('div', `KI-Messung: Bildqualität ${String(m.bild?.qualitaet ?? '—').replace('maessig', 'mäßig')} · ${e.werte.auswertbar} von 12 Ableitungen auswertbar`, 'konfidenz'));
+    // Hinweis mit Grafik, wenn nicht alle 12 Ableitungen sichtbar/auswertbar sind (reine Anzeige, ändert die Ampel nicht)
+    const fehlendeAbl = LEADS.filter((l) => !(e.abl[l] && zahl(e.abl[l].st_mm) != null));
+    if (fehlendeAbl.length) {
+      const hw = txt('div', '', 'abl-hinweis');
+      hw.setAttribute('role', 'note');
+      const kopf = txt('div', '', 'abl-hinweis-kopf');
+      kopf.appendChild(txt('span', '⚠', 'abl-hinweis-icon'));
+      kopf.appendChild(txt('span', `Nicht alle Ableitungen sichtbar – ${12 - fehlendeAbl.length} von 12 erkannt. Fehlend: ${fehlendeAbl.join(', ')}`));
+      hw.appendChild(kopf);
+      const raster = txt('div', '', 'abl-raster');
+      // Anordnung wie auf dem EKG-Ausdruck: 3 Zeilen × 4 Spalten
+      ['I', 'aVR', 'V1', 'V4', 'II', 'aVL', 'V2', 'V5', 'III', 'aVF', 'V3', 'V6'].forEach((l) => {
+        const fehlt = fehlendeAbl.includes(l);
+        const k = txt('div', (fehlt ? '✕ ' : '✓ ') + l, 'abl-kachel ' + (fehlt ? 'fehlt' : 'da'));
+        k.title = fehlt ? `${l}: nicht sichtbar oder nicht auswertbar` : `${l}: erkannt`;
+        raster.appendChild(k);
+      });
+      hw.appendChild(raster);
+      if (m._ohneAbl) {
+        // Nutzer hat entschieden, die fehlenden Ableitungen nicht auszuwerten
+        hw.appendChild(txt('div', 'Sie haben gewählt, diese Ableitungen nicht auszuwerten. Der Befund gilt deshalb nur eingeschränkt.', 'abl-hinweis-tipp'));
+        const zurueck = txt('button', '↩ Doch auswerten (2. Bild möglich)', 'knopf klein abl-hinweis-knopf');
+        zurueck.type = 'button';
+        zurueck.addEventListener('click', () => { delete letzteMessung._ohneAbl; zeigeBefund(letzteMessung); });
+        hw.appendChild(zurueck);
+        box.appendChild(hw);
+      } else {
+      hw.appendChild(txt('div', 'Tipp: Ein 2. Bild hochladen, auf dem die fehlenden Ableitungen gut zu sehen sind – die KI misst sie dann nach und ergänzt den Befund.', 'abl-hinweis-tipp'));
+      // 2. Bild: nutzt die vorhandene Nachmessung (Detailfoto) – Kontrolle über die schon erkannten Ableitungen
+      const bekannteAbl = LEADS.filter((l) => !fehlendeAbl.includes(l));
+      const anfrage2 = {
+        ableitungen: fehlendeAbl,
+        kontrolle: bekannteAbl,
+        _gruppen: GRUPPEN_FOTO.filter((g) => g.leads.some((l) => fehlendeAbl.includes(l))).map((g) => g.id),
+      };
+      const kn2 = txt('button', '📷 2. Bild hochladen', 'knopf haupt abl-hinweis-knopf');
+      kn2.type = 'button';
+      kn2.addEventListener('click', () => {
+        if (nachLaeuft || !letzteMessung) return;
+        fotoWaehlen(true, (dateien) => verarbeiteFotos(dateien, anfrage2));
+      });
+      hw.appendChild(kn2);
+      const ohneKn = txt('button', 'Fehlende Ableitungen nicht auswerten – ohne sie weiter', 'knopf klein abl-hinweis-knopf');
+      ohneKn.type = 'button';
+      ohneKn.addEventListener('click', () => { if (nachLaeuft || !letzteMessung) return; letzteMessung._ohneAbl = true; zeigeBefund(letzteMessung); });
+      hw.appendChild(ohneKn);
+      box.appendChild(hw);
+      }
+    }
     if (m._nachgemessen && m._nachgemessen.length) box.appendChild(txt('div', 'Ergänzt (📷 = Detailfoto, ✍ = von Hand): ' + m._nachgemessen.join(', '), 'meldung info'));
     if (pl.hinweise.length) {
       const bpl = txt('div', '', 'nachbessern block');
@@ -1950,6 +2014,8 @@
     const unsich = new Set(m.unsicher || []);
     const a = m.ableitungen || {};
     const leadFehlt = (l) => !a[l] || zahl(a[l].st_mm) == null || a[l]._unplausibel || unsich.has(l);
+    // Nutzer hat gewählt: fehlende Ableitungen nicht auswerten → nicht mehr anfordern (bleiben aber „nicht bekannt“)
+    const leadNoetig = (l) => leadFehlt(l) && !m._ohneAbl;
     const schlaege = ((m.rhythmusstreifen && m.rhythmusstreifen.schlaege) || []).filter((s) => zahl(s.t_r_s) != null);
     const zeitFehlt = (schlaege.length < 2 && zahl(m._hfManuell) == null) || unsich.has('rhythmusstreifen');
     const ivFehlt = Object.keys(INTERVALL_KURZ).filter((k) => zahl((m.intervalle || {})[k]) == null || unsich.has(INTERVALL_KURZ[k]));
@@ -1960,7 +2026,7 @@
 
     const gruppen = [];
     GRUPPEN_FOTO.forEach((g) => {
-      const leads = g.leads.filter(leadFehlt);
+      const leads = g.leads.filter(leadNoetig);
       const anfrage = { _gruppe: g.id };
       const punkte = [];
       let wesentlich = false;
@@ -1986,7 +2052,7 @@
     });
     gruppen.sort((x, y) => Number(y.wesentlich) - Number(x.wesentlich));
     const wesentlich = [
-      ...LEADS.filter(leadFehlt),
+      ...LEADS.filter(leadNoetig),
       ...(zeitFehlt ? ['Zeitstrahl'] : []),
       ...ivFehlt.map((k) => INTERVALL_NAME[k]),
     ];
