@@ -1,0 +1,22 @@
+{
+ "D_posterior+rhythmus_C0.1_misch0.0": [
+  0.806,
+  0.845
+ ],
+ "D_posterior+rhythmus_C1_misch0.0": [
+  0.785,
+  0.829
+ ],
+ "B_posterior_C0.1_misch0.0": [
+  0.802,
+  0.829
+ ],
+ "B_posterior_C1_misch0.0": [
+  0.785,
+  0.833
+ ],
+ "C_posterior+einbettung_pca20_misch0.0": [
+  0.821,
+  0.825
+ ]
+}

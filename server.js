@@ -276,6 +276,68 @@ async function kiAnfrage(req, res, art) {
   }
 }
 
+// ---------- NPE-Zweitauswertung (lokal, ohne Internet/API) ----------
+// Startet bei Bedarf einen Python-Dienst (experimente/npe_ptbxl/npe_dienst.py), der das NPE einmal lädt.
+// Bilder gehen nur über eine Pipe im Arbeitsspeicher – nichts wird gespeichert oder geloggt.
+const { spawn } = require('node:child_process');
+const NPE_SKRIPT = path.join(ROOT, 'experimente', 'npe_ptbxl', 'npe_dienst.py');
+let npeProzess = null, npeBereit = null, npePuffer = '', npeNaechsteId = 1;
+const npeWartend = new Map();
+
+function npeStarten() {
+  if (npeBereit) return npeBereit;
+  npeBereit = new Promise((resolve, reject) => {
+    if (!fs.existsSync(NPE_SKRIPT)) return reject(new Error('NPE-Dienst nicht gefunden'));
+    const p = spawn(process.env.NPE_PYTHON || 'python', ['-I', '-X', 'utf8', NPE_SKRIPT], { stdio: ['pipe', 'pipe', 'ignore'] });
+    npeProzess = p;
+    const startZeit = setTimeout(() => reject(new Error('NPE-Start dauert zu lange')), 60_000);
+    p.on('error', () => { clearTimeout(startZeit); npeBereit = null; reject(new Error('Python nicht gefunden')); });
+    p.on('exit', () => {
+      npeBereit = null; npeProzess = null;
+      for (const [, w] of npeWartend) w.reject(new Error('NPE-Dienst beendet'));
+      npeWartend.clear();
+    });
+    p.stdout.setEncoding('utf8');
+    p.stdout.on('data', (stueck) => {
+      npePuffer += stueck;
+      let nl;
+      while ((nl = npePuffer.indexOf('\n')) >= 0) {
+        const zeile = npePuffer.slice(0, nl); npePuffer = npePuffer.slice(nl + 1);
+        let msg; try { msg = JSON.parse(zeile); } catch { continue; }
+        if (msg.bereit) { clearTimeout(startZeit); resolve(); continue; }
+        const w = npeWartend.get(msg.id);
+        if (w) { npeWartend.delete(msg.id); clearTimeout(w.timer); msg.fehler ? w.reject(new Error(msg.fehler)) : w.resolve(msg.ergebnis); }
+      }
+    });
+  });
+  npeBereit.catch(() => { npeBereit = null; });
+  return npeBereit;
+}
+
+async function npeAuswerten(bild) {
+  await npeStarten();
+  const id = npeNaechsteId++;
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => { npeWartend.delete(id); reject(new Error('NPE-Zeitüberschreitung')); }, 60_000);
+    npeWartend.set(id, { resolve, reject, timer });
+    npeProzess.stdin.write(JSON.stringify({ id, bild }) + '\n');
+  });
+}
+
+async function npeAnfrage(req, res) {
+  let body;
+  try { body = JSON.parse(await leseBody(req)); } catch (e) {
+    return sendeJson(res, e.code === 'ZU_GROSS' ? 413 : 400, { fehler: 'Das Bild konnte nicht gelesen werden.' });
+  }
+  const bild = String(body.bild || '');
+  if (!/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(bild)) return sendeJson(res, 400, { fehler: 'Bitte ein Foto im Format JPEG oder PNG wählen.' });
+  try {
+    return sendeJson(res, 200, { npe: await npeAuswerten(bild) });
+  } catch (e) {
+    return sendeJson(res, 503, { fehler: 'Die NPE-Zweitauswertung ist gerade nicht verfügbar.' });
+  }
+}
+
 // ---------- Server ----------
 
 const server = http.createServer(async (req, res) => {
@@ -283,6 +345,7 @@ const server = http.createServer(async (req, res) => {
 
   if (req.method === 'POST' && url.pathname === '/api/analyse') return kiAnfrage(req, res, 'analyse');
   if (req.method === 'POST' && url.pathname === '/api/nachmessung') return kiAnfrage(req, res, 'nachmessung');
+  if (req.method === 'POST' && url.pathname === '/api/npe') return npeAnfrage(req, res);
 
   if (req.method === 'GET' && url.pathname === '/api/beispiele') {
     let dateien = [];

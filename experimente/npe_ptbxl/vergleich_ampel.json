@@ -1,0 +1,74 @@
+{
+ "bilder": 253,
+ "ekgs": 139,
+ "klassen_im_teil_je_ekg": {
+  "normal": 11,
+  "myokardinfarkt": 15,
+  "zustand_nach_myokardinfarkt": 0,
+  "abnormaler_herzschlag": 113
+ },
+ "NPE": {
+  "ampel_richtig_je_bild": 0.8814,
+  "ampel_richtig_je_ekg": 0.9424,
+  "akuter_infarkt_als_ROT_je_ekg": "12/15",
+  "faelschlich_ROT_je_ekg": "0/124",
+  "OFFEN_je_bild": 0,
+  "GRAU_je_bild": 0,
+  "FEHLER": 0,
+  "verteilung": {
+   "GELB": 127,
+   "GRÜN": 31,
+   "ROT": 95
+  }
+ },
+ "Sprach-KI (App, mit Nachfrage)": {
+  "ampel_richtig_je_bild": 0.5652,
+  "ampel_richtig_je_ekg": 0.5827,
+  "akuter_infarkt_als_ROT_je_ekg": "10/15",
+  "faelschlich_ROT_je_ekg": "18/124",
+  "OFFEN_je_bild": 55,
+  "GRAU_je_bild": 4,
+  "FEHLER": 0,
+  "verteilung": {
+   "GELB": 104,
+   "GRAU": 4,
+   "OFFEN": 55,
+   "ROT": 90
+  }
+ },
+ "Sprach-KI (App, ohne Nachfrage entschieden)": {
+  "ampel_richtig_je_bild": 0.6324,
+  "ampel_richtig_je_ekg": 0.6475,
+  "akuter_infarkt_als_ROT_je_ekg": "10/15",
+  "faelschlich_ROT_je_ekg": "18/124",
+  "OFFEN_je_bild": 0,
+  "GRAU_je_bild": 4,
+  "FEHLER": 0,
+  "verteilung": {
+   "GELB": 104,
+   "GRAU": 4,
+   "GRÜN": 55,
+   "ROT": 90
+  }
+ },
+ "McNemar NPE vs. Sprach-KI (mit Nachfrage), je Bild": {
+  "nur_NPE_richtig": 95,
+  "nur_SprachKI_richtig": 15,
+  "p": 2.1416081364290228e-15
+ },
+ "McNemar NPE vs. Sprach-KI (mit Nachfrage), je EKG": {
+  "nur_NPE_richtig": 54,
+  "nur_SprachKI_richtig": 4,
+  "p": 3.1699504132731704e-12
+ },
+ "McNemar NPE vs. Sprach-KI (ohne Nachfrage), je Bild": {
+  "nur_NPE_richtig": 80,
+  "nur_SprachKI_richtig": 17,
+  "p": 6.007962189879816e-11
+ },
+ "McNemar NPE vs. Sprach-KI (ohne Nachfrage), je EKG": {
+  "nur_NPE_richtig": 46,
+  "nur_SprachKI_richtig": 5,
+  "p": 2.3280151140170346e-09
+ }
+}

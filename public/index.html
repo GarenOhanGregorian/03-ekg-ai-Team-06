@@ -256,6 +256,21 @@
   table.ableitungen thead th { font-size: 13px; }
   table.ableitungen tr.markiert { background: var(--hinweis-bg); }
   table.ableitungen tr.markiert th { color: var(--hinweis-text); }
+  /* NPE-Zweitauswertung */
+  .npe-zeile { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px; margin-bottom: 14px; border-radius: 12px; background: var(--flaeche-2); border: 1px solid var(--linie); font-size: 15px; }
+  .npe-zeile .titel { font-weight: 700; }
+  .npe-zeile .leise { font-size: 13px; }
+  .npe-chip { display: inline-block; font-weight: 800; font-size: 13px; padding: 2px 10px; border-radius: 999px; color: #fff; }
+  .npe-chip.ROT { background: var(--rot); } .npe-chip.GELB { background: var(--gelb); color: #2b2100; } .npe-chip.GRÜN { background: var(--gruen); }
+  .npe-zeile .knopf { margin-left: auto; }
+  .npe-balken { display: grid; grid-template-columns: minmax(150px, 1fr) 3fr auto; gap: 8px 10px; align-items: center; font-size: 15px; }
+  .npe-balken .spur { height: 12px; border-radius: 6px; background: var(--flaeche-2); border: 1px solid var(--linie); overflow: hidden; }
+  .npe-balken .fuell { height: 100%; background: var(--akzent); }
+  .npe-st { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .npe-st div { text-align: center; padding: 6px 2px; border-radius: 8px; background: var(--flaeche-2); border: 1px solid var(--linie); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .npe-st div b { display: block; font-size: 12px; color: var(--text-2); }
+  .npe-st div.hoch { background: var(--fehler-bg); color: var(--fehler-text); border-color: var(--rot); }
+  .npe-st div.tief { background: var(--akzent-hell); }
   .demo-marke { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--hinweis-bg); color: var(--hinweis-text); margin-bottom: 10px; }
 
   /* Statistik */
@@ -510,6 +525,7 @@
       <span class="nr">3</span>
       <div><h2 id="h3">Befund</h2><p>Die KI misst nur. Die Ampel vergibt die App lokal nach den Regeln aus spec.md – immer ärztlich prüfen.</p></div>
     </div>
+    <div id="npeZeile" class="npe-zeile" hidden></div>
     <div id="laden" class="laden" hidden><div class="kreisel" aria-hidden="true"></div><div>KI misst das EKG aus … <span id="sekunden">0</span>&nbsp;s</div></div>
     <div id="befundFehler" class="meldung fehler" role="alert" hidden>
       <div id="befundFehlerText"></div>
@@ -523,6 +539,16 @@
         <button class="knopf nein" id="befundFalsch">✗ Befund stimmt nicht</button>
       </div>
     </div>
+  </section>
+
+  <!-- ========== NPE-Zweitauswertung (eigene Seite) ========== -->
+  <section class="karte" id="npeSeite" hidden aria-labelledby="hnpe">
+    <div class="karte-kopf">
+      <span class="nr">🧠</span>
+      <div><h2 id="hnpe">NPE-Zweitauswertung</h2><p>Experimentell · lokal berechnet, ohne Internet und ohne KI-Anbieter.</p></div>
+    </div>
+    <div id="npeInhalt"></div>
+    <div class="knopfreihe" style="margin-top:16px"><button class="knopf" id="npeZurueck">← Zurück zur Hauptauswertung</button></div>
   </section>
 
   <!-- ========== Statistik ========== -->
@@ -1330,6 +1356,7 @@
 
   async function analysieren() {
     if (analyseLaeuft || !bildDataUrl) return;
+    starteNPE();
     analyseLaeuft = true;
     el.analysieren.disabled = true;
     el.karteBefund.hidden = false;
@@ -2219,6 +2246,112 @@
     pOhne.forEach((tp) => { ctx.fillStyle = '#e65100'; ctx.beginPath(); ctx.arc(X(tp), yBasis - 8, 5, 0, Math.PI * 2); ctx.fill(); });
   }
 
+  // ================= NPE-Zweitauswertung =================
+  let npe = { status: null };       // null | 'laeuft' | 'fertig' | 'layout' | 'fehler'
+
+  async function starteNPE() {
+    const bild = bildDataUrl;
+    npe = { status: 'laeuft' }; npeZeile();
+    try {
+      const r = await fetch('/api/npe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ bild }) });
+      const d = await r.json().catch(() => ({}));
+      if (bild !== bildDataUrl) return;                      // inzwischen anderes Bild
+      if (!r.ok || !d.npe) npe = { status: 'fehler', text: d.fehler || 'nicht verfügbar' };
+      else if (!d.npe.layout_ok) npe = { status: 'layout', text: d.npe.grund };
+      else npe = { status: 'fertig', e: d.npe };
+    } catch {
+      npe = { status: 'fehler', text: 'Server nicht erreichbar' };
+    }
+    npeZeile();
+    if (location.hash === '#npe') zeigeNPESeite();
+  }
+
+  function npeZeile() {
+    const z = $('npeZeile');
+    if (!npe.status) { z.hidden = true; return; }
+    z.hidden = false; z.innerHTML = '';
+    z.appendChild(txt('span', 'Zweitauswertung (NPE, experimentell):', 'titel'));
+    if (npe.status === 'laeuft') z.appendChild(txt('span', 'rechnet …', 'leise'));
+    else if (npe.status === 'fertig') {
+      z.appendChild(txt('span', npe.e.ampel, 'npe-chip ' + npe.e.ampel));
+      z.appendChild(txt('span', npe.e.befund[0].name + ' (' + Math.round(npe.e.befund[0].p * 100) + ' %)', 'leise'));
+      const k = txt('button', 'ansehen →', 'knopf klein');
+      k.addEventListener('click', () => { location.hash = 'npe'; });
+      z.appendChild(k);
+    } else z.appendChild(txt('span', npe.status === 'layout' ? 'nicht möglich – unbekanntes Ausdruck-Layout' : 'nicht verfügbar', 'leise'));
+    if (el.karteBefund.hidden && npe.status) el.karteBefund.hidden = false;
+  }
+
+  function zeigeSeite(npeSeite) {
+    $('npeSeite').hidden = !npeSeite;
+    document.querySelectorAll('main > section').forEach((s) => {
+      if (s.id === 'npeSeite') return;
+      if (npeSeite) { s.dataset.warSichtbar = s.hidden ? '0' : '1'; s.hidden = true; }
+      else if (s.dataset.warSichtbar) { s.hidden = s.dataset.warSichtbar === '0'; delete s.dataset.warSichtbar; }
+    });
+    window.scrollTo(0, 0);
+  }
+
+  function zeigeNPESeite() {
+    const box = $('npeInhalt'); box.innerHTML = '';
+    if (npe.status !== 'fertig') {
+      box.appendChild(txt('div', npe.status === 'laeuft' ? 'Die NPE-Auswertung rechnet noch …' : npe.status === 'layout'
+        ? 'Dieses Bild kann das NPE nicht auswerten: ' + npe.text + '. Es kennt derzeit nur 12-Kanal-Ausdrucke im Layout 4 × 2,5 s + Rhythmusstreifen (25 mm/s, 10 mm/mV).'
+        : 'Die NPE-Auswertung ist nicht verfügbar (' + (npe.text || '') + ').', 'meldung info'));
+      return;
+    }
+    const e = npe.e;
+    const amp = document.createElement('div');
+    amp.className = 'ampel ' + e.ampel;
+    amp.innerHTML = '<div class="zeichen" aria-hidden="true"></div><div><div class="farbe"></div><div class="bedeutung"></div></div>';
+    amp.querySelector('.zeichen').textContent = AMPEL[e.ampel].zeichen;
+    amp.querySelector('.farbe').textContent = e.ampel;
+    amp.querySelector('.bedeutung').textContent = 'wahrscheinlichster Befund: ' + e.befund[0].name;
+    box.appendChild(amp);
+
+    const b1 = block('Befund-Schätzung');
+    const bal = txt('div', '', 'npe-balken');
+    e.befund.forEach((b) => {
+      bal.appendChild(txt('span', b.name));
+      const spur = txt('div', '', 'spur'); const fuell = txt('div', '', 'fuell'); fuell.style.width = Math.round(b.p * 100) + '%'; spur.appendChild(fuell);
+      bal.appendChild(spur); bal.appendChild(txt('b', Math.round(b.p * 100) + ' %'));
+    });
+    b1.appendChild(bal); box.appendChild(b1);
+
+    const b2 = block('Messwerte (Schätzung ± Unsicherheit)');
+    const tab = document.createElement('table'); tab.className = 'param';
+    Object.entries(e.messwerte).forEach(([n, v]) => {
+      const tr = document.createElement('tr'); tr.appendChild(txt('th', n));
+      tr.appendChild(txt('td', Math.round(v.wert) + ' ± ' + Math.round(v.pm) + ' ' + v.einheit)); tab.appendChild(tr);
+    });
+    b2.appendChild(tab); box.appendChild(b2);
+
+    const b3 = block('ST-Strecke je Ableitung (mm)');
+    const grid = txt('div', '', 'npe-st');
+    Object.entries(e.st_mm).forEach(([l, v]) => {
+      const c = document.createElement('div');
+      const grenze = (l === 'V2' || l === 'V3') ? 1.5 : 1.0;
+      if (v >= grenze) c.className = 'hoch'; else if (v <= -0.5) c.className = 'tief';
+      c.appendChild(txt('b', l)); c.appendChild(document.createTextNode((v > 0 ? '+' : '') + String(v).replace('.', ',')));
+      grid.appendChild(c);
+    });
+    b3.appendChild(grid);
+    b3.appendChild(txt('div', 'Rot = Hebung über STEMI-Grenze, blau = Senkung ≥ 0,5 mm.', 'leise'));
+    box.appendChild(b3);
+
+    const b4 = block('Kriterien (spec.md)');
+    const ul = document.createElement('ul');
+    Object.entries(e.kriterien).forEach(([n, v]) => ul.appendChild(txt('li', (v ? '✓ ' : '– ') + n + (v ? ' erfüllt' : ' nicht erfüllt'))));
+    b4.appendChild(ul); box.appendChild(b4);
+
+    box.appendChild(txt('p', 'Getestet auf 239 ungesehenen EKGs: Gesamteinordnung 88 %, Ampel 92 %. Einzelwerte wie PQ, QRS oder Q-Zacken sind noch unzuverlässig. Nur für den bekannten 12-Kanal-Ausdruck. Kein Ersatz für die Hauptauswertung oder ärztliche Beurteilung.', 'leise'));
+  }
+
+  $('npeZurueck').addEventListener('click', () => { history.length > 1 && location.hash === '#npe' ? history.back() : (location.hash = ''); });
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#npe') { zeigeSeite(true); zeigeNPESeite(); } else zeigeSeite(false);
+  });
+
   // ================= Bewertung & Zähler =================
   function setzeWahl(art, wert) {
     fall[art] = wert;
@@ -2248,6 +2381,7 @@
   function neuerFall() {
     archiviereFall();
     auswahl = null; kurve = null; letzteMessung = null;
+    npe = { status: null }; npeZeile(); zeigeSeite(false);
     $('vorschub').value = '25'; $('verstaerkung').value = '10';
     el.kurveErgebnis.hidden = true;
     el.karteBefund.hidden = true;

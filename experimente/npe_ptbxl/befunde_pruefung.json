@@ -1,0 +1,88 @@
+{
+ "testteil": "PTB-XL Fold 10",
+ "ekgs": 1578,
+ "messwerte": {
+  "HR_Ventr_Global": {
+   "MAE": 5.027,
+   "Einheit": "/min",
+   "Korrelation": 0.924
+  },
+  "PR_Int_Global": {
+   "MAE": 18.488,
+   "Einheit": "ms",
+   "Korrelation": 0.444
+  },
+  "QRS_Dur_Global": {
+   "MAE": 8.833,
+   "Einheit": "ms",
+   "Korrelation": 0.753
+  },
+  "QT_IntBazett_Global": {
+   "MAE": 19.144,
+   "Einheit": "ms",
+   "Korrelation": 0.644
+  },
+  "R_AxisFrontal_Global": {
+   "MAE": 14.173,
+   "Einheit": "°",
+   "Korrelation": 0.773
+  },
+  "ST_Amp_V2": {
+   "MAE": 0.04,
+   "Einheit": "mV",
+   "Korrelation": 0.757
+  },
+  "ST_Amp_II": {
+   "MAE": 0.022,
+   "Einheit": "mV",
+   "Korrelation": 0.716
+  },
+  "Q_Dur_III": {
+   "MAE": 17.018,
+   "Einheit": "ms",
+   "Korrelation": 0.617
+  },
+  "T_Amp_V4": {
+   "MAE": 0.115,
+   "Einheit": "mV",
+   "Korrelation": 0.811
+  }
+ },
+ "befunde": {
+  "AV-Block I° (PQ > 200 ms)": {
+   "Fälle (ärztlich)": 55,
+   "NPE": "Sens 0.04 / Spez 0.99",
+   "Gerätemessung, gleiches Kriterium": "Sens 0.75 / Spez 0.94"
+  },
+  "Schenkelblock komplett (QRS ≥ 120 ms)": {
+   "Fälle (ärztlich)": 58,
+   "NPE": "Sens 0.52 / Spez 0.98",
+   "Gerätemessung, gleiches Kriterium": "Sens 0.97 / Spez 0.95"
+  },
+  "Tachykardie (> 100/min)": {
+   "Fälle (ärztlich)": 82,
+   "NPE": "Sens 0.41 / Spez 0.98",
+   "Gerätemessung, gleiches Kriterium": "Sens 0.96 / Spez 0.96"
+  },
+  "Bradykardie (< 60/min)": {
+   "Fälle (ärztlich)": 64,
+   "NPE": "Sens 0.86 / Spez 0.88",
+   "Gerätemessung, gleiches Kriterium": "Sens 0.97 / Spez 0.85"
+  },
+  "Hinterwand-Infarkt (Q ≥ 40 ms in II/III/aVF)": {
+   "Fälle (ärztlich)": 323,
+   "NPE": "Sens 0.09 / Spez 1.00",
+   "Gerätemessung, gleiches Kriterium": "Sens 0.29 / Spez 0.99"
+  },
+  "Vorderwand-Infarkt (Q ≥ 40 ms in V1–V4)": {
+   "Fälle (ärztlich)": 282,
+   "NPE": "Sens 0.00 / Spez 1.00",
+   "Gerätemessung, gleiches Kriterium": "Sens 0.40 / Spez 0.99"
+  },
+  "Linkstyp überdreht (Achse < −30°)": {
+   "Fälle (ärztlich)": 87,
+   "NPE": "Sens 0.32 / Spez 0.99",
+   "Gerätemessung, gleiches Kriterium": "Sens 0.93 / Spez 0.94"
+  }
+ }
+}

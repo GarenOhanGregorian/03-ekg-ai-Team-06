@@ -1,0 +1,454 @@
+{"datei":"myokardinfarkt/MI_020.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)"],"fehlt":["aVL","V1","V2","V3","V4","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_050.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)"],"fehlt":["aVL","V1","V2","V3","V4","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_080.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["V1","V2","V3","V4","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"abnormaler_herzschlag/HB_222.jpg","ampel":"GELB","regeln":["GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["III","V2","V3","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"myokardinfarkt/MI_110.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["aVL","V1","V2","V3","V4","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_170.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["II","III","aVF","V1","V2","V3","V4","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_140.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["aVL","V1","V2","V3","V4","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_200.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)"],"fehlt":["aVL","V1","V2","V3","V4","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"normal/Normal_053.jpg","ampel":"GELB","regeln":["GELB: Bradykardie 48/min"],"fehlt":["aVL","V1","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"myokardinfarkt/MI_230.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)"],"fehlt":["aVL","V1","V2","V3","V4","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"normal/Normal_195.jpg","ampel":"GELB","regeln":["GELB: Bradykardie 41/min"],"fehlt":["III","aVL","V3","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_176.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)"],"fehlt":["III","aVL","V1","V2","V3","V4","V5","V6","PQ","QRS","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"abnormaler_herzschlag/HB_194.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V2","Zeitstrahl","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"abnormaler_herzschlag/HB_163.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","V2","V3","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"abnormaler_herzschlag/HB_228.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 103/min","GELB: überdrehter Linkstyp"],"fehlt":["V1","V2","V3","V4","QRS","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_056.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 125/min"],"fehlt":["III","aVL","V1","V2","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_126.jpg","ampel":"GELB","regeln":["GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["II","III","aVR","aVF","V1","V2","V4","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_079.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 118/min"],"fehlt":["V4","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_034.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 111/min"],"fehlt":["aVL","V2","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_232.jpg","ampel":"OFFEN","regeln":[],"fehlt":["II","III","V1","V2","V3","V5","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"abnormaler_herzschlag/HB_052.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 103/min"],"fehlt":["aVL","V2","V3","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_075.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 133/min"],"fehlt":["III","aVF","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_188.jpg","ampel":"GELB","regeln":["GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["aVL","V1","V2","V5","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_161.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 113/min"],"fehlt":["III","aVF","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_009.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 118/min","GELB: ST-Senkung ≥ 0,5 mm in ≥ 2 benachbarten Ableitungen","GELB: Zeichen der Linksherzhypertrophie"],"fehlt":["I","II","aVR","V4","V5","V6","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_048.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 107/min"],"fehlt":["aVL","V1","V2","V3","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_010.jpg","ampel":"GELB","regeln":["GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["III","aVR","aVF","V2","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_179.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 105/min","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["aVL","V1","V2","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_166.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 103/min"],"fehlt":["I","III","aVL","aVF","V1","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_020.jpg","ampel":"OFFEN","regeln":[],"fehlt":["I","aVL","V2","V3","V4","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"abnormaler_herzschlag/HB_146.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVL","Zeitstrahl","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"abnormaler_herzschlag/HB_219.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 103/min","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["III","aVL","V1","V2","Zeitstrahl","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_100.jpg","ampel":"OFFEN","regeln":[],"fehlt":["I","aVL","V2","V3","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"abnormaler_herzschlag/HB_003.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: ST-Senkung ≥ 0,5 mm in ≥ 2 benachbarten Ableitungen","GELB: T-Negativierung ≥ 1 mm in ≥ 2 benachbarten Ableitungen"],"fehlt":["aVL","V1","V2","V3","V4","V5","V6","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"abnormaler_herzschlag/HB_221.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVR","aVF","V1","V2","V3","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"abnormaler_herzschlag/HB_023.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 136/min"],"fehlt":["III","aVF","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_049.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 118/min"],"fehlt":["aVL","V2","V3","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_147.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVL","aVF","V2","V3","V4","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"abnormaler_herzschlag/HB_150.jpg","ampel":"GELB","regeln":["GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["V1","V2","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_116.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","ROT: Breitkomplextachykardie (QRS 140 ms, 105/min) – bis zum Beweis des Gegenteils VT","GELB: ST-Senkung ≥ 0,5 mm in ≥ 2 benachbarten Ableitungen","GELB: T-Negativierung ≥ 1 mm in ≥ 2 benachbarten Ableitungen"],"fehlt":["I","III","aVL","aVF","V1","V2","V3","V4","V5","V6","Zeitstrahl","PQ","QRS","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"abnormaler_herzschlag/HB_061.jpg","ampel":"GELB","regeln":["GELB: überdrehter Linkstyp"],"fehlt":["aVL","V1","V2","V3","Zeitstrahl","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_035.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVR","aVL","aVF","V1","V2","Zeitstrahl","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"abnormaler_herzschlag/HB_055.jpg","ampel":"ROT","regeln":["ROT: Tachykardie 200/min (> 150/min)"],"fehlt":["III","V3","V4","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"abnormaler_herzschlag/HB_225.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 109/min"],"fehlt":["aVL","V4","V5","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_059.jpg","ampel":"OFFEN","regeln":[],"fehlt":["V1","V2","V3","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"abnormaler_herzschlag/HB_017.jpg","ampel":"GELB","regeln":["GELB: überdrehter Linkstyp"],"fehlt":["aVR","V1","V2","V5","V6","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_051.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 102/min"],"fehlt":["I","III","V3","V4","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_197.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 125/min"],"fehlt":["V2","V3","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_032.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 115/min"],"fehlt":["III","V2","V3","V4","V5","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_011.jpg","ampel":"ROT","regeln":["ROT: Breitkomplextachykardie (QRS 160 ms, 136/min) – bis zum Beweis des Gegenteils VT","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)","GELB: überdrehter Linkstyp"],"fehlt":["II","III","aVR","aVL","aVF","V1","V2","V3","V4","V5","V6","Zeitstrahl","PQ","QRS","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"abnormaler_herzschlag/HB_213.jpg","ampel":"OFFEN","regeln":[],"fehlt":["I","aVF","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"abnormaler_herzschlag/HB_168.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)"],"fehlt":["aVL","V1","V2","V3","V4","V5","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"abnormaler_herzschlag/HB_218.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Tachykardie 122/min"],"fehlt":["III","aVF","V1","V2","V3","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"abnormaler_herzschlag/HB_200.jpg","ampel":"GELB","regeln":["GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["III","aVF","V1","V2","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_207.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"abnormaler_herzschlag/HB_071.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 150/min"],"fehlt":["III","V1","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_204.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 118/min"],"fehlt":["III","aVL","aVF","V3","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_128.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 122/min","GELB: überdrehter Linkstyp"],"fehlt":["I","aVR","V1","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_074.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 120/min","GELB: überdrehter Linkstyp"],"fehlt":["II","III","aVF","V5","V6","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_018.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 113/min"],"fehlt":["III","aVF","V2","V3","Zeitstrahl","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_133.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V6","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"abnormaler_herzschlag/HB_039.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)","GELB: ST-Senkung ≥ 0,5 mm in ≥ 2 benachbarten Ableitungen","GELB: T-Negativierung ≥ 1 mm in ≥ 2 benachbarten Ableitungen"],"fehlt":["I","aVR","aVL","aVF","V1","V2","V3","Zeitstrahl","PQ","QRS","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"abnormaler_herzschlag/HB_203.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V2","V3","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"abnormaler_herzschlag/HB_095.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 111/min"],"fehlt":["aVL","V4","V5","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_045.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 113/min"],"fehlt":["III","aVF","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_187.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 128/min"],"fehlt":["III","aVF","V2","V3","V4","V5","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_089.jpg","ampel":"ROT","regeln":["ROT: Tachykardie 158/min (> 150/min)","GELB: überdrehter Linkstyp"],"fehlt":["II","III","aVF","V3","V4","V5","V6","Zeitstrahl","PQ","QRS","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"abnormaler_herzschlag/HB_155.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)"],"fehlt":["I","III","aVL","aVF","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"abnormaler_herzschlag/HB_084.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 105/min"],"fehlt":["III","aVL","aVF","V1","V2","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_106.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 125/min","GELB: überdrehter Linkstyp"],"fehlt":["aVR","V4","V5","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_177.jpg","ampel":"ROT","regeln":["ROT: Tachykardie 187/min (> 150/min)"],"fehlt":["III","aVF","V1","V2","V3","V4","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"abnormaler_herzschlag/HB_098.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 143/min"],"fehlt":["aVL","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_119.jpg","ampel":"GELB","regeln":["GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["III","V1","V2","V4","V5","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_214.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 120/min","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["III","aVL","V1","V2","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_012.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 107/min"],"fehlt":["aVL","V2","V3","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_169.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 115/min"],"fehlt":["III","V1","V2","V4","V5","V6","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_130.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Tachykardie 133/min","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["III","aVR","aVL","aVF","V1","V2","V3","V4","V5","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"abnormaler_herzschlag/HB_174.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 120/min"],"fehlt":["I","aVL","V1","V2","V3","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_140.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 103/min","GELB: überdrehter Linkstyp"],"fehlt":["aVR","aVL","V1","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_026.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V1","V2","V6","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"abnormaler_herzschlag/HB_063.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 120/min"],"fehlt":["I","III","aVL","aVF","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_190.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 125/min","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["I","aVL","V1","V2","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_144.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 143/min"],"fehlt":["I","aVL","V1","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_013.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: ST-Senkung ≥ 0,5 mm in ≥ 2 benachbarten Ableitungen","GELB: T-Negativierung ≥ 1 mm in ≥ 2 benachbarten Ableitungen","GELB: überdrehter Linkstyp"],"fehlt":["I","aVL","V1","V2","V3","Zeitstrahl","PQ","QRS","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"abnormaler_herzschlag/HB_191.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V2","V3","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"abnormaler_herzschlag/HB_078.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 105/min"],"fehlt":["II","III","aVF","V2","V3","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_019.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V2","V3","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"abnormaler_herzschlag/HB_167.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 105/min"],"fehlt":["I","III","aVL","V1","V2","V3","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_086.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 109/min"],"fehlt":["aVL","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_087.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 125/min","GELB: überdrehter Rechtstyp"],"fehlt":["I","aVF","V1","V2","PQ","QRS","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_165.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","V2","V3","V4","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"abnormaler_herzschlag/HB_092.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 113/min"],"fehlt":["III","aVF","V1","V2","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_060.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V2","V3","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"abnormaler_herzschlag/HB_173.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 103/min"],"fehlt":["I","III","aVL","V2","V3","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_096.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)"],"fehlt":["III","aVL","aVF","V1","V2","V3","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"abnormaler_herzschlag/HB_058.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 103/min","GELB: ST-Senkung ≥ 0,5 mm in ≥ 2 benachbarten Ableitungen"],"fehlt":["V2","V4","V5","V6","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_069.jpg","ampel":"OFFEN","regeln":[],"fehlt":["II","III","aVF","V2","V3","V6","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"abnormaler_herzschlag/HB_198.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 115/min"],"fehlt":["aVL","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_088.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 113/min"],"fehlt":["III","V2","V3","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_107.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 109/min"],"fehlt":["III","aVL","aVF","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_136.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 122/min"],"fehlt":["III","aVL","V1","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_202.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["II","III","aVR","aVF","V1","V2","V3","V4","V5","V6","Zeitstrahl","PQ","QRS","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"abnormaler_herzschlag/HB_196.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVR","V3","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"abnormaler_herzschlag/HB_206.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V1","V2","V3","Zeitstrahl","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"abnormaler_herzschlag/HB_031.jpg","ampel":"ROT","regeln":["ROT: ST-Senkung ≥ 1 mm in 6 Ableitungen + ST-Hebung in aVR (Hinweis auf Hauptstamm-/Mehrgefäßischämie)","ROT: Tachykardie 214/min (> 150/min)","GELB: ST-Senkung ≥ 0,5 mm in ≥ 2 benachbarten Ableitungen"],"fehlt":["II","III","aVR","aVF","V2","V3","V4","V5","V6","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"abnormaler_herzschlag/HB_083.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 107/min"],"fehlt":["III","aVL","V1","V2","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_230.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V3","V4","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"abnormaler_herzschlag/HB_091.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 103/min"],"fehlt":["III","V1","V2","V3","V6","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_212.jpg","ampel":"GELB","regeln":["GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["aVL","aVF","V1","V2","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_015.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 109/min","GELB: überdrehter Linkstyp"],"fehlt":["I","III","aVL","aVF","V1","V2","V3","V5","V6","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_077.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 111/min"],"fehlt":["I","III","aVR","aVL","V1","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_148.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 115/min"],"fehlt":["I","aVR","aVL","V1","V2","V3","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_215.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 109/min"],"fehlt":["III","aVF","V1","V2","V3","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_114.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 115/min"],"fehlt":["II","III","aVR","aVF","V1","V2","V3","V4","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_008.jpg","ampel":"GELB","regeln":["GELB: überdrehter Linkstyp"],"fehlt":["V1","V2","V3","V4","V5","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_085.jpg","ampel":"ROT","regeln":["ROT: Tachykardie 176/min (> 150/min)"],"fehlt":["aVL","V4","V5","V6","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"abnormaler_herzschlag/HB_002.jpg","ampel":"GELB","regeln":["GELB: ST-Senkung ≥ 0,5 mm in ≥ 2 benachbarten Ableitungen","GELB: T-Negativierung ≥ 1 mm in ≥ 2 benachbarten Ableitungen"],"fehlt":["III","V2","V3","V4","V5","V6","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_113.jpg","ampel":"OFFEN","regeln":[],"fehlt":["I","aVR","aVL","V2","V3","V4","V5","V6","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"abnormaler_herzschlag/HB_185.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 120/min"],"fehlt":["I","II","III","aVR","aVF","V1","V2","V3","V4","V5","V6","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_081.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 107/min","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)","GELB: ST-Senkung ≥ 0,5 mm in ≥ 2 benachbarten Ableitungen"],"fehlt":["II","III","aVF","V1","V2","V3","V4","V5","V6","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_042.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 130/min","GELB: überdrehter Linkstyp"],"fehlt":["aVR","V1","V2","V3","Zeitstrahl","PQ","QRS","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"abnormaler_herzschlag/HB_016.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","ROT: Breitkomplextachykardie (QRS 130 ms, 109/min) – bis zum Beweis des Gegenteils VT","GELB: Linksschenkelblock","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["I","II","III","aVR","aVF","V4","V5","V6","Zeitstrahl","PQ","QRS","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"abnormaler_herzschlag/HB_205.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 122/min"],"fehlt":["I","II","III","aVF","V2","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"myokardinfarkt/MI_007.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVR","V1","V2","V3","V4","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"myokardinfarkt/MI_037.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","V2","V3","V4","V5","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"myokardinfarkt/MI_097.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVR","aVF","V1","V2","V3","V4","V5","V6","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"myokardinfarkt/MI_067.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","V2","V3","V4","V5","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"myokardinfarkt/MI_127.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","V2","V3","V4","V5","V6","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"myokardinfarkt/MI_157.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVR","V2","V3","V4","V5","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"myokardinfarkt/MI_187.jpg","ampel":"OFFEN","regeln":[],"fehlt":["II","III","aVR","aVF","V1","V2","V3","V4","V5","V6","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"myokardinfarkt/MI_217.jpg","ampel":"OFFEN","regeln":[],"fehlt":["II","III","aVR","aVF","V1","V2","V3","V4","V5","V6","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"myokardinfarkt/MI_021.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Tachykardie 128/min","GELB: ST-Senkung ≥ 0,5 mm in ≥ 2 benachbarten Ableitungen"],"fehlt":["III","aVL","aVF","V1","V2","V3","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_051.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)"],"fehlt":["III","aVF","V1","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_081.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)"],"fehlt":["III","aVR","aVL","aVF","V1","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_111.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Tachykardie 120/min"],"fehlt":["II","III","aVR","aVL","aVF","V1","V2","V3","V4","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_141.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Tachykardie 109/min"],"fehlt":["III","aVF","V1","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_171.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)"],"fehlt":["III","aVL","aVF","V1","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_201.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)"],"fehlt":["III","aVL","V1","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_003.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Bradykardie 52/min","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)","GELB: ST-Senkung ≥ 0,5 mm in ≥ 2 benachbarten Ableitungen"],"fehlt":["aVL","V1","V2","V3","V6","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_231.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)"],"fehlt":["III","V1","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_033.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Bradykardie 53/min","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["I","aVR","aVL","V1","V6","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_093.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","ROT: Bradykardie 35/min (< 40/min)","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)","GELB: ST-Senkung ≥ 0,5 mm in ≥ 2 benachbarten Ableitungen"],"fehlt":["aVR","aVL","V1","V2","V3","V6","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_063.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Bradykardie 55/min","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["II","III","aVF","V1","V2","V6","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_123.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Bradykardie 54/min","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["III","aVF","V1","V2","V6","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_153.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","ROT: ST-Senkung V1–V3 mit hohen R-Zacken (Hinweis auf Hinterwandinfarkt)","GELB: Bradykardie 57/min","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["aVL","V1","V2","V3","V6","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_183.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Bradykardie 57/min","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)","GELB: ST-Senkung ≥ 0,5 mm in ≥ 2 benachbarten Ableitungen"],"fehlt":["aVR","aVL","V1","V2","V3","V6","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_213.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Bradykardie 56/min","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)","GELB: ST-Senkung ≥ 0,5 mm in ≥ 2 benachbarten Ableitungen"],"fehlt":["aVR","aVL","V2","V3","V6","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_005.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Bradykardie 50/min","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["III","aVF","V1","V2","V3","V4","V5","V6","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_035.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Bradykardie 50/min","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["III","V2","V4","V5","V6","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_065.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","ROT: ST-Senkung V1–V3 mit hohen R-Zacken (Hinweis auf Hinterwandinfarkt)","GELB: Bradykardie 51/min","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["II","III","aVF","V1","V2","V4","V5","V6","Zeitstrahl","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_155.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","ROT: ST-Senkung V1–V3 mit hohen R-Zacken (Hinweis auf Hinterwandinfarkt)","GELB: Bradykardie 50/min","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["II","III","aVF","V1","V2","V4","V5","V6","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_125.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Bradykardie 51/min","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["III","V2","V4","V5","V6","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_095.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Bradykardie 51/min","GELB: PQ 300 ms (> 200 ms, AV-Block I°)","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["II","III","aVF","V2","V4","V5","V6","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_185.jpg","ampel":"GELB","regeln":["GELB: Bradykardie 52/min","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["III","aVF","V2","V4","V5","V6","Zeitstrahl","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"myokardinfarkt/MI_058.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 103/min","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["I","III","aVL","V1","V2","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"myokardinfarkt/MI_118.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 103/min","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["I","III","aVL","aVF","V1","V2","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"myokardinfarkt/MI_088.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 103/min","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["I","III","V1","V2","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"myokardinfarkt/MI_028.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 103/min"],"fehlt":["I","aVR","aVL","V1","V2","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"myokardinfarkt/MI_148.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 103/min","GELB: T-Negativierung ≥ 1 mm in ≥ 2 benachbarten Ableitungen"],"fehlt":["I","III","aVR","aVL","V1","V2","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"myokardinfarkt/MI_178.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 103/min","GELB: T-Negativierung ≥ 1 mm in ≥ 2 benachbarten Ableitungen"],"fehlt":["I","III","V1","V2","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"myokardinfarkt/MI_238.jpg","ampel":"GELB","regeln":["GELB: Tachykardie 103/min","GELB: T-Negativierung ≥ 1 mm in ≥ 2 benachbarten Ableitungen"],"fehlt":["I","aVL","V1","V2","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"myokardinfarkt/MI_208.jpg","ampel":"GRAU","regeln":["GELB: Tachykardie 103/min"],"fehlt":["II","III","aVR","aVL","aVF","V1","V2","V3","Zeitstrahl","PQ","QRS","QT"],"ampel_ohne_nachfrage":"GRAU"}
+{"datei":"myokardinfarkt/MI_054.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","ROT: Breitkomplextachykardie (QRS 120 ms, 103/min) – bis zum Beweis des Gegenteils VT"],"fehlt":["I","aVL","V1","V2","V3","V4","V5","V6","Zeitstrahl","PQ","QRS","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_084.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","ROT: Breitkomplextachykardie (QRS 120 ms, 105/min) – bis zum Beweis des Gegenteils VT"],"fehlt":["V2","V3","V4","V5","Zeitstrahl","PQ","QRS","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_024.jpg","ampel":"ROT","regeln":["ROT: Breitkomplextachykardie (QRS 120 ms, 105/min) – bis zum Beweis des Gegenteils VT"],"fehlt":["I","aVR","V1","V2","V3","V4","V5","V6","Zeitstrahl","PQ","QRS","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_114.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Tachykardie 105/min"],"fehlt":["I","aVR","aVL","V1","V2","V3","V4","V5","V6","Zeitstrahl","PQ","QRS","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_204.jpg","ampel":"GRAU","regeln":["GELB: Tachykardie 107/min"],"fehlt":["I","II","III","aVR","aVL","aVF","V1","V2","V3","V4","V5","V6","Zeitstrahl","PQ","QRS","QT"],"ampel_ohne_nachfrage":"GRAU"}
+{"datei":"myokardinfarkt/MI_174.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Tachykardie 105/min"],"fehlt":["aVL","V1","V2","V3","V4","V5","Zeitstrahl","PQ","QRS","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_144.jpg","ampel":"GRAU","regeln":["GELB: Tachykardie 105/min"],"fehlt":["I","II","III","aVR","aVL","aVF","V1","V2","V3","V4","V5","V6","Zeitstrahl","PQ","QRS","QT"],"ampel_ohne_nachfrage":"GRAU"}
+{"datei":"myokardinfarkt/MI_234.jpg","ampel":"GRAU","regeln":["GELB: Tachykardie 103/min"],"fehlt":["I","II","III","aVR","aVL","aVF","V1","V2","V3","V4","V5","V6","Zeitstrahl","PQ","QRS","QT"],"ampel_ohne_nachfrage":"GRAU"}
+{"datei":"myokardinfarkt/MI_014.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)"],"fehlt":["V2","V3","V4","V5","V6","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_044.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)"],"fehlt":["V1","V2","V3","V4","V5","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_074.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)"],"fehlt":["V2","V3","V4","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_104.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)"],"fehlt":["V1","V2","V3","V4","V5","V6","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_134.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)"],"fehlt":["V2","V3","V4","V5","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_164.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)"],"fehlt":["V2","V3","V4","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_194.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)"],"fehlt":["III","V2","V3","V4","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_224.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)"],"fehlt":["V2","V3","V4","V5","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_006.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)"],"fehlt":["III","aVF","V4","V5","V6","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_096.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["I","aVL","V3","V4","V5","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_036.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["V1","V2","V3","V4","V5","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_066.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["V2","V3","V4","V5","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_186.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["V1","V3","V4","V5","V6","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_126.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["III","V1","V4","V5","V6","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_216.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["V1","V2","V4","V5","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_156.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)"],"fehlt":["III","V2","V3","V4","V5","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_009.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)"],"fehlt":["II","III","aVR","aVL","aVF","V1","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_039.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)"],"fehlt":["III","aVR","aVL","V1","V2","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_069.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)"],"fehlt":["I","II","III","aVR","aVL","aVF","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_099.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)"],"fehlt":["II","III","aVL","aVF","V6","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_129.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)"],"fehlt":["II","III","aVL","aVF","V1","V6","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_159.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)"],"fehlt":["II","III","aVR","aVL","aVF","V2","V3","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_189.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)"],"fehlt":["III","aVL","aVF","V2","V3","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_219.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)"],"fehlt":["II","III","aVL","aVF","V2","V3","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_025.jpg","ampel":"GELB","regeln":["GELB: Bradykardie 56/min"],"fehlt":["III","aVL","V1","V2","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"myokardinfarkt/MI_055.jpg","ampel":"GELB","regeln":["GELB: Bradykardie 57/min"],"fehlt":["III","aVL","V1","V2","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"myokardinfarkt/MI_085.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVL","V1","V2","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"myokardinfarkt/MI_115.jpg","ampel":"GELB","regeln":["GELB: Bradykardie 59/min"],"fehlt":["III","aVL","V1","V2","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"myokardinfarkt/MI_145.jpg","ampel":"GELB","regeln":["GELB: Bradykardie 57/min"],"fehlt":["aVL","V1","V2","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"myokardinfarkt/MI_175.jpg","ampel":"GELB","regeln":["GELB: Bradykardie 57/min"],"fehlt":["III","aVL","V1","V2","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"myokardinfarkt/MI_235.jpg","ampel":"GELB","regeln":["GELB: Bradykardie 55/min"],"fehlt":["III","aVL","V1","V2","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"myokardinfarkt/MI_205.jpg","ampel":"GELB","regeln":["GELB: Bradykardie 55/min"],"fehlt":["III","aVL","V1","V2","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"myokardinfarkt/MI_043.jpg","ampel":"GELB","regeln":["GELB: Bradykardie 52/min","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["III","aVL","aVF","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"myokardinfarkt/MI_013.jpg","ampel":"GELB","regeln":["GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["I","III","aVL","aVF","V1","V2","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"myokardinfarkt/MI_103.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V2","V3","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"myokardinfarkt/MI_073.jpg","ampel":"GELB","regeln":["GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["I","III","aVL","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"myokardinfarkt/MI_133.jpg","ampel":"OFFEN","regeln":[],"fehlt":["I","II","III","aVL","aVF","V1","V2","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"myokardinfarkt/MI_163.jpg","ampel":"GELB","regeln":["GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["I","II","III","aVR","aVL","aVF","V2","V3","Zeitstrahl","PQ"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"myokardinfarkt/MI_193.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVL","V1","V2","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"myokardinfarkt/MI_223.jpg","ampel":"OFFEN","regeln":[],"fehlt":["I","II","III","aVL","aVF","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"myokardinfarkt/MI_027.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Tachykardie 107/min","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)"],"fehlt":["III","aVL","V1","V3","V4","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_057.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Tachykardie 107/min"],"fehlt":["III","aVL","aVF","V1","V2","V3","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_087.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Tachykardie 105/min"],"fehlt":["III","aVR","aVF","V1","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_117.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Tachykardie 107/min"],"fehlt":["III","aVL","aVF","V1","V2","V3","V5","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_147.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Tachykardie 105/min"],"fehlt":["III","aVL","aVF","V1","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_177.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Tachykardie 107/min"],"fehlt":["III","aVL","aVF","V1","V4","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_237.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Tachykardie 107/min"],"fehlt":["III","aVL","aVF","V1","V2","V3","V4","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_207.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Tachykardie 105/min"],"fehlt":["III","aVR","aVL","V1","V2","V3","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_064.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","ROT: Bradykardie 38/min (< 40/min)","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["II","III","aVR","aVF","V1","V2","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_034.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Bradykardie 52/min","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)","GELB: ST-Senkung ≥ 0,5 mm in ≥ 2 benachbarten Ableitungen"],"fehlt":["II","III","aVF","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_094.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Bradykardie 52/min","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["II","III","aVF","V2","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_004.jpg","ampel":"GELB","regeln":["GELB: Bradykardie 52/min","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["II","V1","V2","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"myokardinfarkt/MI_124.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Bradykardie 52/min","GELB: Pathologische Q-Zacken / QS in ≥ 2 benachbarten Ableitungen (Hinweis auf abgelaufenen Infarkt)","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["III","aVF","V1","V2","Zeitstrahl","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_154.jpg","ampel":"GELB","regeln":["GELB: Bradykardie 55/min","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["II","III","aVF","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"myokardinfarkt/MI_011.jpg","ampel":"GELB","regeln":["GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["aVR","aVL","V2","V3","Zeitstrahl","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"myokardinfarkt/MI_041.jpg","ampel":"GELB","regeln":["GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["III","aVL","V5","V6","Zeitstrahl","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"myokardinfarkt/MI_214.jpg","ampel":"GELB","regeln":["GELB: Bradykardie 52/min","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["II","III","aVF","V2","V3","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"myokardinfarkt/MI_184.jpg","ampel":"ROT","regeln":["ROT: ST-Hebung in ≥ 2 benachbarten Ableitungen (≥ 1 mm, in V2–V3 ≥ 1,5 mm)","GELB: Bradykardie 52/min","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["II","III","aVF","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"ROT"}
+{"datei":"myokardinfarkt/MI_071.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVR","aVL","V2","Zeitstrahl","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"myokardinfarkt/MI_101.jpg","ampel":"GELB","regeln":["GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["aVL","V2","Zeitstrahl","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"myokardinfarkt/MI_131.jpg","ampel":"GELB","regeln":["GELB: Bradykardie 59/min"],"fehlt":["aVL","V2","V3","V4","Zeitstrahl","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"myokardinfarkt/MI_161.jpg","ampel":"GELB","regeln":["GELB: Bradykardie 59/min"],"fehlt":["aVL","V2","Zeitstrahl","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"myokardinfarkt/MI_191.jpg","ampel":"GELB","regeln":["GELB: Bradykardie 58/min","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["aVL","V2","Zeitstrahl","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"normal/Normal_043.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVL","V2","V3","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_185.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVL","V2","V3","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"myokardinfarkt/MI_221.jpg","ampel":"GELB","regeln":["GELB: Bradykardie 57/min","GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["III","aVL","V2","Zeitstrahl","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"normal/Normal_039.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","V2","V3","Zeitstrahl","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_181.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","V2","V3","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_129.jpg","ampel":"GELB","regeln":["GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["III","aVF","V2","V3","PQ","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"normal/Normal_271.jpg","ampel":"GELB","regeln":["GELB: R ≥ 40 ms mit R/S ≥ 1 und positivem T (Hinweis auf abgelaufenen Hinterwandinfarkt)"],"fehlt":["III","aVF","V2","QT"],"ampel_ohne_nachfrage":"GELB"}
+{"datei":"normal/Normal_067.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V2","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_209.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V2","V3","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_004.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_146.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVR","aVF","V1","V2","Zeitstrahl","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_247.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V2","V3","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_105.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V2","V3","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_088.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","V2","V3","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_230.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","V2","V3","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_029.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V1","V2","V3","Zeitstrahl","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_171.jpg","ampel":"OFFEN","regeln":[],"fehlt":["aVL","V2","V3","V4","Zeitstrahl","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_081.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","V2","V3","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_223.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVF","V1","V2","V3","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_069.jpg","ampel":"OFFEN","regeln":[],"fehlt":["III","aVL","aVF","V1","PQ","QT"],"ampel_ohne_nachfrage":"GRÜN"}
+{"datei":"normal/Normal_211.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_217.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_036.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_075.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_178.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_055.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_197.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_118.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_260.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_017.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_159.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_077.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_219.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_072.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_214.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_049.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_191.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_133.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_275.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_009.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_151.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_139.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_281.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_050.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_192.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_044.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_186.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_058.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_200.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_082.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_224.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_107.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_249.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_080.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_222.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_109.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_251.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_019.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_161.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_064.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_206.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_060.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_202.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_034.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_176.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_015.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_157.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_074.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_216.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_104.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_246.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_126.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_268.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_026.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_168.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_066.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_208.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_063.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_205.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_023.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_165.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_076.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_218.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_031.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_173.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_124.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_266.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_006.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_148.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_113.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_255.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_059.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_093.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_201.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_235.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_090.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_232.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_021.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_163.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_071.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_213.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_115.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_257.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_068.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_041.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_210.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_183.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_057.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_199.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_095.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_237.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_027.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_169.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_091.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_233.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_038.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_180.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_101.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_243.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_028.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_170.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_007.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_149.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_110.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_252.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_121.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_030.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_263.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_172.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_079.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_221.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_025.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_167.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_056.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_198.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_123.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"normal/Normal_265.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_039.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_125.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_034.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_005.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_120.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_091.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_014.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_100.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_023.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_109.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_028.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_114.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_060.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_146.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_010.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_096.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_022.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_108.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_045.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_033.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_131.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_119.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_086.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_172.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_066.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_152.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_026.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_112.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_044.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_130.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_003.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_089.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_021.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_107.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_072.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_158.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_048.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_134.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_064.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_150.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_079.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_165.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_080.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_166.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_013.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_099.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_001.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_087.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_035.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_121.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_078.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_164.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_027.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_113.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_077.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_163.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_056.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_142.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_007.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_093.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_043.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_129.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_047.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_133.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_037.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_123.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_068.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_154.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_055.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_141.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_069.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_155.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_058.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_144.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_038.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_124.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_065.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_151.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_075.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_161.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_041.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_127.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_042.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}
+{"datei":"zustand_nach_myokardinfarkt/PMI_128.jpg","fehler":"Die KI ist gerade nicht erreichbar. Bitte erneut versuchen."}

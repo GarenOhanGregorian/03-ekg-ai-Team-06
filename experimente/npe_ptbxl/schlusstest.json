@@ -1,0 +1,148 @@
+{
+ "bilder": 454,
+ "ekgs": 239,
+ "klassen": [
+  "normal",
+  "myokardinfarkt",
+  "zustand_nach_myokardinfarkt",
+  "abnormaler_herzschlag"
+ ],
+ "final": {
+  "name": "NPE-Ensemble + Entscheidungsschicht",
+  "genauigkeit_je_bild": 0.8612,
+  "genauigkeit_je_ekg": 0.8828,
+  "trefferquote_je_klasse_bild": {
+   "normal": 0.884,
+   "myokardinfarkt": 0.798,
+   "zustand_nach_myokardinfarkt": 0.857,
+   "abnormaler_herzschlag": 0.903
+  },
+  "trefferquote_je_klasse_ekg": {
+   "normal": 0.884,
+   "myokardinfarkt": 0.8,
+   "zustand_nach_myokardinfarkt": 0.857,
+   "abnormaler_herzschlag": 0.903
+  },
+  "konfusion_bild_zeile_wahr": [
+   [
+    122,
+    2,
+    8,
+    6
+   ],
+   [
+    8,
+    95,
+    8,
+    8
+   ],
+   [
+    6,
+    2,
+    72,
+    4
+   ],
+   [
+    4,
+    0,
+    7,
+    102
+   ]
+  ],
+  "konfusion_ekg_zeile_wahr": [
+   [
+    61,
+    1,
+    4,
+    3
+   ],
+   [
+    1,
+    12,
+    1,
+    1
+   ],
+   [
+    3,
+    1,
+    36,
+    2
+   ],
+   [
+    4,
+    0,
+    7,
+    102
+   ]
+  ]
+ },
+ "nur_npe": {
+  "name": "NPE allein (Null-Schuss)",
+  "genauigkeit_je_bild": 0.7291,
+  "genauigkeit_je_ekg": 0.6653,
+  "trefferquote_je_klasse_bild": {
+   "normal": 0.783,
+   "myokardinfarkt": 0.866,
+   "zustand_nach_myokardinfarkt": 0.667,
+   "abnormaler_herzschlag": 0.566
+  },
+  "trefferquote_je_klasse_ekg": {
+   "normal": 0.783,
+   "myokardinfarkt": 0.867,
+   "zustand_nach_myokardinfarkt": 0.667,
+   "abnormaler_herzschlag": 0.566
+  },
+  "konfusion_bild_zeile_wahr": [
+   [
+    108,
+    0,
+    28,
+    2
+   ],
+   [
+    0,
+    103,
+    8,
+    8
+   ],
+   [
+    0,
+    24,
+    56,
+    4
+   ],
+   [
+    10,
+    10,
+    29,
+    64
+   ]
+  ],
+  "konfusion_ekg_zeile_wahr": [
+   [
+    54,
+    0,
+    14,
+    1
+   ],
+   [
+    0,
+    13,
+    1,
+    1
+   ],
+   [
+    0,
+    12,
+    28,
+    2
+   ],
+   [
+    10,
+    10,
+    29,
+    64
+   ]
+  ]
+ }
+}

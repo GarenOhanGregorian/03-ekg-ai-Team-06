@@ -2,3 +2,12 @@
 node_modules
 _sicherung
 .DS_Store
+# Experimente: große Daten, Modelle und Zwischenstände nicht hochladen
+experimente/**/*.npz
+experimente/**/*.npy
+experimente/**/*.pt
+experimente/**/*.png
+experimente/**/*.log
+experimente/**/__pycache__/
+experimente/npe_minitest/bilder/
+experimente/**/sbi-logs/

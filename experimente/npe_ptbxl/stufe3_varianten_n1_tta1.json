@@ -1,0 +1,62 @@
+{
+ "A_wahrsch+kriterien_C0.1_misch0.0": [
+  0.738,
+  0.69
+ ],
+ "A_wahrsch+kriterien_C0.1_misch0.3": [
+  0.738,
+  0.643
+ ],
+ "A_wahrsch+kriterien_C0.1_misch0.5": [
+  0.741,
+  0.631
+ ],
+ "A_wahrsch+kriterien_C1_misch0.0": [
+  0.724,
+  0.698
+ ],
+ "A_wahrsch+kriterien_C1_misch0.3": [
+  0.722,
+  0.675
+ ],
+ "A_wahrsch+kriterien_C1_misch0.5": [
+  0.751,
+  0.643
+ ],
+ "B_posterior_C0.1_misch0.0": [
+  0.819,
+  0.849
+ ],
+ "B_posterior_C0.1_misch0.3": [
+  0.77,
+  0.782
+ ],
+ "B_posterior_C0.1_misch0.5": [
+  0.781,
+  0.73
+ ],
+ "B_posterior_C1_misch0.0": [
+  0.808,
+  0.845
+ ],
+ "B_posterior_C1_misch0.3": [
+  0.816,
+  0.849
+ ],
+ "B_posterior_C1_misch0.5": [
+  0.821,
+  0.782
+ ],
+ "C_posterior+einbettung_pca20_misch0.0": [
+  0.778,
+  0.825
+ ],
+ "C_posterior+einbettung_pca20_misch0.3": [
+  0.762,
+  0.798
+ ],
+ "C_posterior+einbettung_pca20_misch0.5": [
+  0.783,
+  0.754
+ ]
+}

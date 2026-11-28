@@ -1,0 +1,86 @@
+{
+ "normal": {
+  "HF (/min)": {
+   "MAE": 1.87,
+   "90%-Bereich enthält Wahrheit": 0.877,
+   "mittlere Breite 90%-Bereich": 7.19
+  },
+  "PQ (ms)": {
+   "MAE": 11.42,
+   "90%-Bereich enthält Wahrheit": 0.914,
+   "mittlere Breite 90%-Bereich": 48.28
+  },
+  "QRS (ms)": {
+   "MAE": 2.5,
+   "90%-Bereich enthält Wahrheit": 0.901,
+   "mittlere Breite 90%-Bereich": 10.05
+  },
+  "QTc (ms)": {
+   "MAE": 13.97,
+   "90%-Bereich enthält Wahrheit": 0.851,
+   "mittlere Breite 90%-Bereich": 50.16
+  },
+  "ST (mm)": {
+   "MAE": 0.46,
+   "90%-Bereich enthält Wahrheit": 0.865,
+   "mittlere Breite 90%-Bereich": 1.74
+  },
+  "T-Amplitude (mV)": {
+   "MAE": 0.05,
+   "90%-Bereich enthält Wahrheit": 0.86,
+   "mittlere Breite 90%-Bereich": 0.19
+  },
+  "Entscheidungen (Genauigkeit)": {
+   "Brady<60": 0.99,
+   "Tachy>100": 0.99,
+   "AV-Block I° (PQ>200)": 0.957,
+   "QRS breit ≥120": 0.98,
+   "QTc>460": 0.934,
+   "ST-Hebung ≥1 mm": 0.915,
+   "ST-Senkung ≤−0,5 mm": 0.933,
+   "T negativ ≤−0,1 mV": 0.957
+  }
+ },
+ "doppelte_stoerung": {
+  "HF (/min)": {
+   "MAE": 3.62,
+   "90%-Bereich enthält Wahrheit": 0.629,
+   "mittlere Breite 90%-Bereich": 9.12
+  },
+  "PQ (ms)": {
+   "MAE": 18.63,
+   "90%-Bereich enthält Wahrheit": 0.808,
+   "mittlere Breite 90%-Bereich": 64.92
+  },
+  "QRS (ms)": {
+   "MAE": 4.58,
+   "90%-Bereich enthält Wahrheit": 0.695,
+   "mittlere Breite 90%-Bereich": 12.97
+  },
+  "QTc (ms)": {
+   "MAE": 20.91,
+   "90%-Bereich enthält Wahrheit": 0.767,
+   "mittlere Breite 90%-Bereich": 65.32
+  },
+  "ST (mm)": {
+   "MAE": 0.63,
+   "90%-Bereich enthält Wahrheit": 0.723,
+   "mittlere Breite 90%-Bereich": 1.92
+  },
+  "T-Amplitude (mV)": {
+   "MAE": 0.09,
+   "90%-Bereich enthält Wahrheit": 0.675,
+   "mittlere Breite 90%-Bereich": 0.21
+  },
+  "Entscheidungen (Genauigkeit)": {
+   "Brady<60": 0.979,
+   "Tachy>100": 0.971,
+   "AV-Block I° (PQ>200)": 0.908,
+   "QRS breit ≥120": 0.961,
+   "QTc>460": 0.886,
+   "ST-Hebung ≥1 mm": 0.885,
+   "ST-Senkung ≤−0,5 mm": 0.895,
+   "T negativ ≤−0,1 mV": 0.936
+  }
+ }
+}
