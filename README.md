@@ -4,6 +4,8 @@
 
 **Bereich:** Präklinik
 
+📄 **Was gebaut wurde und wie es funktioniert: [`DOKUMENTATION.md`](DOKUMENTATION.md)**
+
 **Idee:** EKG fotografieren, die KI liefert in Sekunden einen strukturierten Befund mit Ampel-Einschätzung.
 
 ## Warum
