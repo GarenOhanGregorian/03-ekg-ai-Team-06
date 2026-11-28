@@ -45,6 +45,9 @@ Getestet auf **454 gesperrten Mendeley-Bildern = 239 verschiedenen EKGs**, die b
 
 Unterschied statistisch eindeutig (McNemar, p < 10⁻¹³). Details: `experimente/npe_ptbxl/ERGEBNIS.md`.
 
+**Gegenprobe auf allen 928 Bildern (491 EKGs):** NPE **91,5 %** · Sprach-KI-App 39 % mit Nachfrage / 61 % sofort · Fehlalarm ROT **8 von 461** vs. 86 von 461 · akuter Infarkt erkannt 22 vs. 21 von 30.
+(Entwicklungsbilder per Kreuzvalidierung bewertet – etwas weniger streng als die 454 gesperrten.)
+
 **So formulieren:** „Auf 239 ungesehenen EKGs lag unsere lokale Zweitauswertung bei 92 % richtiger Ampel, mit kaum Fehlalarmen.“
 **Nicht sagen:** „erkennt Infarkte zuverlässig“ – es sind nur 15 Infarkt-EKGs, 3 wurden übersehen.
 

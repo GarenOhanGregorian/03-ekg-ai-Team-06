@@ -1,0 +1,194 @@
+{
+ "bilder": 928,
+ "ekgs": 491,
+ "klassen_im_teil_je_ekg": {
+  "normal": 142,
+  "myokardinfarkt": 30,
+  "zustand_nach_myokardinfarkt": 86,
+  "abnormaler_herzschlag": 233
+ },
+ "NPE": {
+  "je_ekg_95%_bereich": [
+   88.6,
+   93.6
+  ],
+  "je_farbe_erkannt_je_ekg": {
+   "GRÜN": "130/142 (91.5 %)",
+   "GELB": "297/319 (93.1 %)",
+   "ROT": "22/30 (73.3 %)"
+  },
+  "je_mendeley_klasse_ampel_richtig_je_ekg": {
+   "normal": "130/142",
+   "myokardinfarkt": "22/30",
+   "zustand_nach_myokardinfarkt": "77/86",
+   "abnormaler_herzschlag": "220/233"
+  },
+  "ROT_uebersehen_je_ekg": "8/30",
+  "GELB_als_GRUEN_je_ekg": "16/319",
+  "fehlertabelle_je_ekg_zeile_wahr": {
+   "GRÜN": {
+    "GRÜN": 130,
+    "GELB": 10,
+    "ROT": 2,
+    "OFFEN": 0,
+    "GRAU": 0
+   },
+   "GELB": {
+    "GRÜN": 16,
+    "GELB": 297,
+    "ROT": 6,
+    "OFFEN": 0,
+    "GRAU": 0
+   },
+   "ROT": {
+    "GRÜN": 3,
+    "GELB": 5,
+    "ROT": 22,
+    "OFFEN": 0,
+    "GRAU": 0
+   }
+  },
+  "ampel_richtig_je_bild": 0.8718,
+  "ampel_richtig_je_ekg": 0.9145,
+  "akuter_infarkt_als_ROT_je_ekg": "22/30",
+  "faelschlich_ROT_je_ekg": "8/461",
+  "OFFEN_je_bild": 0,
+  "GRAU_je_bild": 0,
+  "FEHLER": 0,
+  "verteilung": {
+   "GELB": 434,
+   "GRÜN": 304,
+   "ROT": 190
+  }
+ },
+ "Sprach-KI (App, mit Nachfrage)": {
+  "je_ekg_95%_bereich": [
+   35.1,
+   43.7
+  ],
+  "je_farbe_erkannt_je_ekg": {
+   "GRÜN": "0/142 (0.0 %)",
+   "GELB": "172/319 (53.9 %)",
+   "ROT": "21/30 (70.0 %)"
+  },
+  "je_mendeley_klasse_ampel_richtig_je_ekg": {
+   "normal": "0/142",
+   "myokardinfarkt": "21/30",
+   "zustand_nach_myokardinfarkt": "36/86",
+   "abnormaler_herzschlag": "136/233"
+  },
+  "ROT_uebersehen_je_ekg": "9/30",
+  "GELB_als_GRUEN_je_ekg": "0/319",
+  "fehlertabelle_je_ekg_zeile_wahr": {
+   "GRÜN": {
+    "GRÜN": 0,
+    "GELB": 29,
+    "ROT": 9,
+    "OFFEN": 104,
+    "GRAU": 0
+   },
+   "GELB": {
+    "GRÜN": 0,
+    "GELB": 172,
+    "ROT": 77,
+    "OFFEN": 69,
+    "GRAU": 1
+   },
+   "ROT": {
+    "GRÜN": 0,
+    "GELB": 8,
+    "ROT": 21,
+    "OFFEN": 1,
+    "GRAU": 0
+   }
+  },
+  "ampel_richtig_je_bild": 0.3955,
+  "ampel_richtig_je_ekg": 0.3931,
+  "akuter_infarkt_als_ROT_je_ekg": "21/30",
+  "faelschlich_ROT_je_ekg": "86/461",
+  "OFFEN_je_bild": 330,
+  "GRAU_je_bild": 7,
+  "FEHLER": 0,
+  "verteilung": {
+   "GELB": 312,
+   "GRAU": 7,
+   "OFFEN": 330,
+   "ROT": 279
+  }
+ },
+ "Sprach-KI (App, ohne Nachfrage entschieden)": {
+  "je_ekg_95%_bereich": [
+   56.1,
+   64.7
+  ],
+  "je_farbe_erkannt_je_ekg": {
+   "GRÜN": "104/142 (73.2 %)",
+   "GELB": "172/319 (53.9 %)",
+   "ROT": "21/30 (70.0 %)"
+  },
+  "je_mendeley_klasse_ampel_richtig_je_ekg": {
+   "normal": "104/142",
+   "myokardinfarkt": "21/30",
+   "zustand_nach_myokardinfarkt": "36/86",
+   "abnormaler_herzschlag": "136/233"
+  },
+  "ROT_uebersehen_je_ekg": "9/30",
+  "GELB_als_GRUEN_je_ekg": "69/319",
+  "fehlertabelle_je_ekg_zeile_wahr": {
+   "GRÜN": {
+    "GRÜN": 104,
+    "GELB": 29,
+    "ROT": 9,
+    "OFFEN": 0,
+    "GRAU": 0
+   },
+   "GELB": {
+    "GRÜN": 69,
+    "GELB": 172,
+    "ROT": 77,
+    "OFFEN": 0,
+    "GRAU": 1
+   },
+   "ROT": {
+    "GRÜN": 1,
+    "GELB": 8,
+    "ROT": 21,
+    "OFFEN": 0,
+    "GRAU": 0
+   }
+  },
+  "ampel_richtig_je_bild": 0.6369,
+  "ampel_richtig_je_ekg": 0.6049,
+  "akuter_infarkt_als_ROT_je_ekg": "21/30",
+  "faelschlich_ROT_je_ekg": "86/461",
+  "OFFEN_je_bild": 0,
+  "GRAU_je_bild": 7,
+  "FEHLER": 0,
+  "verteilung": {
+   "GELB": 312,
+   "GRAU": 7,
+   "GRÜN": 330,
+   "ROT": 279
+  }
+ },
+ "McNemar NPE vs. Sprach-KI (mit Nachfrage), je Bild": {
+  "nur_NPE_richtig": 491,
+  "nur_SprachKI_richtig": 49,
+  "p": 8.279575526831367e-93
+ },
+ "McNemar NPE vs. Sprach-KI (mit Nachfrage), je EKG": {
+  "nur_NPE_richtig": 268,
+  "nur_SprachKI_richtig": 12,
+  "p": 4.1127094381903254e-64
+ },
+ "McNemar NPE vs. Sprach-KI (ohne Nachfrage), je Bild": {
+  "nur_NPE_richtig": 285,
+  "nur_SprachKI_richtig": 67,
+  "p": 3.9087498186826186e-33
+ },
+ "McNemar NPE vs. Sprach-KI (ohne Nachfrage), je EKG": {
+  "nur_NPE_richtig": 172,
+  "nur_SprachKI_richtig": 20,
+  "p": 2.4604497446499028e-31
+ }
+}

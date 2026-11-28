@@ -47,6 +47,32 @@ McNemar (gepaart, je EKG): nur NPE richtig 124 vs. nur Sprach-KI richtig 4 (mit 
 **Lesart:** Die App mit Foto-Nachfrage gibt bei normalen EKGs nie GRÜN – fast immer meldet die KI etwas als fehlend/unsicher, die Ampel bleibt OFFEN.
 Sofort entschieden unterschätzt sie häufiger GELB (32-mal GRÜN) und hat 37 Fehlalarme ROT. Das NPE ist in allen Ampelfarben besser, übersieht aber ebenfalls 3 von 15 akuten Infarkten.
 
+## Gegenprobe auf allen 928 Mendeley-Bildern (491 EKGs)
+
+Zusätzlich alle 474 Entwicklungsbilder durch die App geschickt. Damit das NPE dort fair bleibt, wurde jedes Entwicklungsbild von einer Entscheidungsschicht bewertet,
+die dieses EKG beim Lernen nicht gesehen hat (5-fache Kreuzvalidierung nach EKG, `npe_alle.py`). Die 454 gesperrten Bilder wie oben. Auswertung: `vergleich_alle.py` → `vergleich_ampel_alle.json`.
+491 EKGs: 142 normal, 30 akuter Infarkt, 86 Zustand nach Infarkt, 233 abnormaler Herzschlag.
+
+| je EKG | **NPE** | Sprach-KI-App (mit Foto-Nachfrage) | Sprach-KI-App (sofort entschieden) |
+|---|---|---|---|
+| **Ampel richtig** | **91,5 %** (95 %: 88,6–93,6) | 39,3 % (35,1–43,7) | 60,5 % (56,1–64,7) |
+| je Bild | 87,2 % | 39,6 % | 63,7 % |
+| GRÜN erkannt | **130/142 (92 %)** | 0/142 | 104/142 (73 %) |
+| GELB erkannt | **297/319 (93 %)** | 172/319 (54 %) | 172/319 (54 %) |
+| ROT erkannt | **22/30 (73 %)** | 21/30 (70 %) | 21/30 (70 %) |
+| **ROT übersehen** | 8/30 | 9/30 | 9/30 |
+| **Fehlalarm ROT** | **8/461** | 86/461 | 86/461 |
+| GELB als GRÜN unterschätzt | 16/319 | 0/319 | 69/319 |
+| keine Entscheidung (OFFEN, Bilder) | 0 | 330 | 0 |
+
+Je Mendeley-Klasse (je EKG): NPE normal 130/142, akuter Infarkt 22/30, Zustand nach Infarkt 77/86, abnormaler Herzschlag 220/233 ·
+Sprach-KI (sofort) 104/142, 21/30, 36/86, 136/233.
+
+McNemar je EKG: 268 vs. 12 (mit Nachfrage), **p ≈ 4·10⁻⁶⁴**; 172 vs. 20 (sofort entschieden), **p ≈ 2·10⁻³¹**.
+
+**Lesart:** Das Bild der 454 gesperrten Bilder bestätigt sich auf allen Daten (91,5 % statt 92,0 %). Beim akuten Infarkt ist das NPE aber **kaum besser** als die Sprach-KI
+(22 vs. 21 von 30) – der Vorsprung kommt von GRÜN, GELB und den viel selteneren Fehlalarmen. Entwicklungsbilder per Kreuzvalidierung sind etwas weniger streng als die gesperrten Bilder.
+
 ## Wichtige Befunde unterwegs
 
 1. **Der Mendeley-Datensatz hat massenhaft Doppelungen.** 928 Bilder = nur **491 verschiedene EKGs**. Die 239 Infarkt-Bilder sind nur **30 EKGs, jedes 8-mal**.
