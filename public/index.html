@@ -1446,12 +1446,12 @@
     { leads: ['I', 'aVL', 'V5', 'V6'], region: 'lateral', gefaess: 'RCX oder Diagonalast' },
     { leads: ['II', 'III', 'aVF'], region: 'inferior', gefaess: 'meist RCA, seltener RCX' },
   ];
-  const HANDLUNG = { // spec 8
-    ROT: 'Zeitkritischer Befund. Sofortige ärztliche Beurteilung und Vorgehen nach lokalem Protokoll (z. B. Voranmeldung Klinik mit Herzkatheterlabor bei Verdacht auf STEMI).',
-    GELB: 'Auffälliger Befund. Ärztliche Beurteilung im klinischen Zusammenhang, Verlauf kontrollieren (Monitoring, Kontroll-EKG).',
-    GRÜN: 'Keine akut kritischen Zeichen erkennbar. Ein unauffälliges EKG schließt eine akute Erkrankung nicht aus; klinische Beurteilung bleibt entscheidend.',
+  const HANDLUNG = { // spec 8 (lokale SOP)
+    ROT: 'Akut potenziell lebensbedrohlicher EKG- oder klinischer Befund. Sofortige Notfalltherapie, kontinuierliches Monitoring und unverzügliche Eskalation in die geeignete Schockraum-, Reanimations- oder invasive Versorgungsstruktur.',
+    GELB: 'Potenziell relevanter EKG-Befund ohne aktuelle hämodynamische Instabilität. Ärztliche Reevaluation, Monitoring und zeitnahe weiterführende Diagnostik beziehungsweise kardiologische Abklärung.',
+    GRÜN: 'Kein akuter behandlungsbedürftiger EKG-Befund. Bei klinischer Stabilität hausärztliche Kontrolle bzw. Wiedervorstellung innerhalb von 7 Tagen. Bei neuen oder zunehmenden Beschwerden sofortige Wiedervorstellung.',
     OFFEN: 'Noch keine Entscheidung möglich. Bitte die angeforderten Fotos aufnehmen – erst dann ist die Einstufung vollständig.',
-    GRAU: 'EKG nicht beurteilbar. Neues Foto aufnehmen (gut beleuchtet, gerade von oben, ganzes EKG im Bild) oder EKG direkt am Gerät beurteilen.',
+    GRAU: 'Nicht beurteilbar, bitte ergänze fehlende Angaben',
   };
   const RANG = { GRAU: 4, ROT: 3, GELB: 2, GRÜN: 1, OFFEN: 0 };
 
@@ -1506,11 +1506,13 @@
 
     // --- GRAU-Gründe (spec 4) ---
     const grau = [];
-    if (bild.ekg_erkennbar === false) grau.push('Kein EKG im Bild erkennbar');
-    if (bild.qualitaet === 'schlecht') grau.push('Bildqualität schlecht (unscharf, verzerrt oder angeschnitten)');
+    const grauFoto = []; // Gründe, für die ein neues Foto nötig ist (Rest: fehlende Angaben ergänzen)
+    if (bild.ekg_erkennbar === false) grau.push('Kein EKG im Bild erkennbar'), grauFoto.push('Kein EKG im Bild erkennbar');
+    if (bild.qualitaet === 'schlecht') grau.push('Bildqualität schlecht (unscharf, verzerrt oder angeschnitten)'), grauFoto.push('Bildqualität schlecht (unscharf, verzerrt oder angeschnitten)');
     if (bild.ekg_erkennbar !== false && auswertbar.length < REGEL.min_auswertbar) grau.push(`Nur ${auswertbar.length} von 12 Ableitungen auswertbar`);
     if (!m._demo && bildCheck && bildCheck.gesamt === 'fail') {
-      grau.push('Lokale Bildprüfung nicht bestanden: ' + bildCheck.punkte.filter((x) => x.status === 'fail').map((x) => `${x.titel} (${x.text})`).join(', '));
+      const g = 'Lokale Bildprüfung nicht bestanden: ' + bildCheck.punkte.filter((x) => x.status === 'fail').map((x) => `${x.titel} (${x.text})`).join(', ');
+      grau.push(g); grauFoto.push(g);
     }
 
     // --- ROT (spec 6.1) ---
@@ -1589,7 +1591,7 @@
 
     treffer.sort((a, b) => RANG[b.farbe] - RANG[a.farbe]);
     return {
-      ampel, vorlaeufig, eingeschraenkt, bedarf: bed, treffer, grau, hinweise, lokal, abl, schlaege, rr,
+      ampel, vorlaeufig, eingeschraenkt, bedarf: bed, treffer, grau, grauFoto, hinweise, lokal, abl, schlaege, rr,
       werte: { hf, rrMed, pq, qrs, qt, qtc, achse, lagetyp: lt, schenkelblock: sb, auswertbar: auswertbar.length },
       markiert: new Set(treffer.flatMap((x) => x.ableitungen)),
     };
@@ -1770,9 +1772,30 @@
       box.appendChild(bpl);
     }
 
+    // GRAU: genau sagen, WAS fehlt – neues Foto oder fehlende Angaben ergänzen
+    if (e.ampel === 'GRAU') {
+      const wf = txt('div', '', 'nachbessern anforderung block');
+      if (e.grauFoto.length) {
+        wf.appendChild(txt('h3', 'Was fehlt? – Neues Foto nötig'));
+        const u = document.createElement('ul');
+        e.grauFoto.forEach((g) => u.appendChild(txt('li', g)));
+        wf.appendChild(u);
+        wf.appendChild(txt('p', 'Gut beleuchtet, gerade von oben, ganzes EKG im Bild.', 'leise'));
+        const kn = txt('button', '📷 Neues Foto aufnehmen', 'knopf haupt');
+        kn.style.marginTop = '10px';
+        kn.addEventListener('click', () => el.anderesBild.click());
+        wf.appendChild(kn);
+      } else {
+        wf.appendChild(txt('h3', 'Was fehlt? – Angaben ergänzen'));
+        wf.appendChild(txt('p', 'Fehlende Angaben: ' + (e.bedarf.wesentlich.join(', ') || '—'), 'schritt-text'));
+        wf.appendChild(txt('div', 'Per Detailfoto oder von Hand ergänzen (siehe unten).', 'leise'));
+      }
+      box.appendChild(wf);
+    }
+
     // Gezielte Foto-Anforderung: ein Foto nach dem anderen, bis entschieden werden kann
     const gr = e.bedarf.gruppen;
-    if (gr.length && e.ampel !== 'ROT' && e.ampel !== 'GRAU' && m.bild?.ekg_erkennbar !== false && !(m._ohne && !gr.some((g) => g.wesentlich))) {
+    if (gr.length && e.ampel !== 'ROT' && (e.ampel !== 'GRAU' || !e.grauFoto.length) && m.bild?.ekg_erkennbar !== false && !(m._ohne && !gr.some((g) => g.wesentlich))) {
       const g = gr[0];
       const wes = gr.filter((x) => x.wesentlich).length;
       const nb = txt('div', '', 'nachbessern anforderung block');
@@ -1795,7 +1818,7 @@
       const hand = txt('button', '✍ Werte selbst eingeben', 'knopf ' + (g.versuche >= 1 ? 'haupt' : 'klein'));
       hand.addEventListener('click', () => eingabeFormular(gr, formular));
       reihe.appendChild(hand);
-      if (g.wesentlich && !m._ohne) {
+      if (g.wesentlich && !m._ohne && e.ampel !== 'GRAU') {
         const ohne = txt('button', 'Ohne diese Punkte entscheiden', 'knopf klein');
         ohne.addEventListener('click', () => { letzteMessung._ohne = true; zeigeBefund(letzteMessung); });
         reihe.appendChild(ohne);

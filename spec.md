@@ -138,13 +138,13 @@ Hinweis auf RCA bei inferiorem Infarkt: ST-Hebung in III größer als in II, ST-
 ⚠️ [Doku]: LITFL ordnet V1–2 dem Septum und V3–4 der Vorderwand zu, das Lehrbuch V1–V2 der Vorderwand und V3–V4 anteroseptal → **entschieden für LITFL**.
 ⚠️ [Doku]: ECGpedia nennt für RCA-Zeichen unterschiedliche Treffsicherheiten – daher nur als „Hinweis“ formuliert.
 
-## 8. Handlungshinweis [Claude]
+## 8. Handlungshinweis [Team · lokale SOP]
 | Farbe | Text |
 |---|---|
-| ROT | „Zeitkritischer Befund. Sofortige ärztliche Beurteilung und Vorgehen nach lokalem Protokoll (z. B. Voranmeldung Klinik mit Herzkatheterlabor bei Verdacht auf STEMI).“ |
-| GELB | „Auffälliger Befund. Ärztliche Beurteilung im klinischen Zusammenhang, Verlauf kontrollieren (Monitoring, Kontroll-EKG).“ |
-| GRÜN | „Keine akut kritischen Zeichen erkennbar. Ein unauffälliges EKG schließt eine akute Erkrankung nicht aus; klinische Beurteilung bleibt entscheidend.“ |
-| GRAU | „EKG nicht beurteilbar. Neues Foto aufnehmen (gut beleuchtet, gerade von oben, ganzes EKG im Bild) oder EKG direkt am Gerät beurteilen.“ |
+| ROT | „Akut potenziell lebensbedrohlicher EKG- oder klinischer Befund. Sofortige Notfalltherapie, kontinuierliches Monitoring und unverzügliche Eskalation in die geeignete Schockraum-, Reanimations- oder invasive Versorgungsstruktur.“ |
+| GELB | „Potenziell relevanter EKG-Befund ohne aktuelle hämodynamische Instabilität. Ärztliche Reevaluation, Monitoring und zeitnahe weiterführende Diagnostik beziehungsweise kardiologische Abklärung.“ |
+| GRÜN | „Kein akuter behandlungsbedürftiger EKG-Befund. Bei klinischer Stabilität hausärztliche Kontrolle bzw. Wiedervorstellung innerhalb von 7 Tagen. Bei neuen oder zunehmenden Beschwerden sofortige Wiedervorstellung.“ |
+| GRAU | „Nicht beurteilbar, bitte ergänze fehlende Angaben“ – darunter zeigt die App, WAS fehlt: entweder ein neues Foto (mit Grund, z. B. kein EKG erkennbar, Bildqualität schlecht, Bildprüfung nicht bestanden) oder die fehlenden Angaben (Ableitungen, Zeitstrahl, PQ/QRS/QT), die per Detailfoto oder von Hand ergänzt werden. |
 
 ## 9. Ausgabe und Formulierung
 - Die KI liefert **keine Ampel und keine Diagnose**, sondern Messwerte (JSON): Bildqualität, Zeitstrahl der Schläge im Rhythmusstreifen (R-Zeitpunkte, P-Wellen, PQ, QRS), Rhythmus-Beobachtungen, Intervalle, Achse, Schenkelblock, je Ableitung ST (mm), T-Negativierung (mm), Q-Zacke (ms/mm), Muster, Unsicherheiten.
